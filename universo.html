@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="it">
+<!-- Area Universo Aghetto Server89.com -->
+<head>
+    <meta charset="utf-8">
+    <title>diablo video</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Codystar&family=Lato:wght@300&family=Oswald:wght@300&family=Raleway+Dots&display=swap" rel="stylesheet">
+
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            /* Sfondo universo profondo */
+            background: radial-gradient(circle at 20% 35%, #161d33 0%, #070913 55%, #020308 100%);
+        }
+
+        #universo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Mantenuta la tua classe chat sopra lo sfondo */
+        .chat { 
+            position: absolute; 
+            width: 620px; 
+            height: 410px; 
+            z-index: 99999; 
+            left: 1px; 
+            top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="universo"></canvas>
+
+    <script>
+        const canvas = document.getElementById('universo');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let stelleFisse = [];
+        let particelleCadenti = [];
+
+        // Colori ben visibili ma armoniosi con l'universo
+        const colori = [
+            'rgba(255, 255, 255, ', // Bianco brillante
+            'rgba(125, 211, 252, ', // Azzurro cielo
+            'rgba(216, 180, 254, ', // Viola chiaro
+            'rgba(253, 224, 71, ',  // Oro luminoso
+            'rgba(244, 114, 182, '  // Rosa cosmico tenue
+        ];
+
+        function ridimensiona() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', ridimensiona);
+        ridimensiona();
+
+        // Funzione per disegnare la Luna Piena a sinistra, non troppo alta
+        function disegnaLuna() {
+            const lunaX = width * 0.12;  // 12% da sinistra
+            const lunaY = height * 0.34; // 34% dall'alto (non troppo alta)
+            const raggio = Math.min(width, height) * 0.055; // Dimensione proporzionata
+
+            ctx.save();
+
+            // Alone luminoso esterno attorno alla luna
+            const alone = ctx.createRadialGradient(lunaX, lunaY, raggio * 0.8, lunaX, lunaY, raggio * 3.5);
+            alone.addColorStop(0, 'rgba(255, 250, 230, 0.25)');
+            alone.addColorStop(0.5, 'rgba(180, 210, 255, 0.08)');
+            alone.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = alone;
+            ctx.beginPath();
+            ctx.arc(lunaX, lunaY, raggio * 3.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Corpo principale della luna piena
+            const gradienteLuna = ctx.createRadialGradient(
+                lunaX - raggio * 0.25, lunaY - raggio * 0.25, raggio * 0.1,
+                lunaX, lunaY, raggio
+            );
+            gradienteLuna.addColorStop(0, '#fffdf5');
+            gradienteLuna.addColorStop(0.8, '#f0e9d2');
+            gradienteLuna.addColorStop(1, '#d4cab0');
+
+            ctx.shadowBlur = 25;
+            ctx.shadowColor = 'rgba(255, 250, 220, 0.6)';
+            ctx.fillStyle = gradienteLuna;
+            ctx.beginPath();
+            ctx.arc(lunaX, lunaY, raggio, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Crateri delicati per renderla realistica
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = 'rgba(160, 150, 130, 0.18)';
+            
+            const crateri = [
+                { dx: -0.3, dy: -0.2, r: 0.18 },
+                { dx: 0.25, dy: 0.15, r: 0.22 },
+                { dx: -0.1, dy: 0.35, r: 0.14 },
+                { dx: 0.35, dy: -0.3, r: 0.12 },
+                { dx: -0.45, dy: 0.15, r: 0.1 }
+            ];
+
+            crateri.forEach(c => {
+                ctx.beginPath();
+                ctx.arc(lunaX + raggio * c.dx, lunaY + raggio * c.dy, raggio * c.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            ctx.restore();
+        }
+
+        // 1. Stelline piccole e molto lucenti
+        class StellaLucente {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.raggio = Math.random() * 1.4 + 0.5;
+                this.opacita = Math.random();
+                this.velocitaBrillio = (Math.random() * 0.03) + 0.01;
+                this.haRaggi = Math.random() > 0.75; // Il 25% delle stelle ha uno scintillio a croce
+            }
+
+            aggiorna() {
+                this.opacita += this.velocitaBrillio;
+                if (this.opacita >= 1 || this.opacita <= 0.15) {
+                    this.velocitaBrillio = -this.velocitaBrillio;
+                }
+            }
+
+            disegna() {
+                ctx.save();
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacita})`;
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = '#ffffff';
+
+                // Puntino centrale
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.raggio, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Scintillio a croce per farle sembrare davvero lucenti
+                if (this.haRaggi && this.opacita > 0.6) {
+                    const lunghezza = this.raggio * 4;
+                    ctx.strokeStyle = `rgba(255, 255, 255, ${this.opacita * 0.7})`;
+                    ctx.lineWidth = 0.7;
+                    ctx.beginPath();
+                    ctx.moveTo(this.x - lunghezza, this.y);
+                    ctx.lineTo(this.x + lunghezza, this.y);
+                    ctx.moveTo(this.x, this.y - lunghezza);
+                    ctx.lineTo(this.x, this.y + lunghezza);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+        }
+
+        // 2. Piccole particelle colorate che cadono (ora ben visibili)
+        class ParticellaColorata {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(inizioCasuale = false) {
+                this.x = Math.random() * width;
+                this.y = inizioCasuale ? Math.random() * height : -15;
+                this.raggio = Math.random() * 2.2 + 1.3; // Leggermente più grandi per vederle bene
+                this.velocitaY = Math.random() * 0.9 + 0.4; // Velocità dolce ma percepibile
+                this.velocitaX = (Math.random() - 0.5) * 0.35;
+                this.coloreBase = colori[Math.floor(Math.random() * colori.length)];
+                this.opacita = Math.random() * 0.4 + 0.6; // Più luminose (tra 0.6 e 1.0)
+            }
+
+            aggiorna() {
+                this.y += this.velocitaY;
+                this.x += this.velocitaX;
+
+                if (this.y > height + 15) {
+                    this.reset(false);
+                }
+            }
+
+            disegna() {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.raggio, 0, Math.PI * 2);
+                ctx.fillStyle = this.coloreBase + this.opacita + ')';
+                
+                // Bagliore colorato ben visibile
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.coloreBase + '1)';
+                
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function inizializza() {
+            stelleFisse = [];
+            particelleCadenti = [];
+
+            // 130 stelline lucenti
+            for (let i = 0; i < 130; i++) {
+                stelleFisse.push(new StellaLucente());
+            }
+
+            // 55 particelle colorate che cadono
+            for (let i = 0; i < 55; i++) {
+                particelleCadenti.push(new ParticellaColorata());
+            }
+        }
+
+        function anima() {
+            ctx.clearRect(0, 0, width, height);
+
+            // 1. Disegna la luna
+            disegnaLuna();
+
+            // 2. Disegna le stelle lucenti
+            stelleFisse.forEach(stella => {
+                stella.aggiorna();
+                stella.disegna();
+            });
+
+            // 3. Disegna le particelle colorate che cadono
+            particelleCadenti.forEach(particella => {
+                particella.aggiorna();
+                particella.disegna();
+            });
+
+            requestAnimationFrame(anima);
+        }
+
+        inizializza();
+        anima();
+    </script>
+
+</body>
+</html>
