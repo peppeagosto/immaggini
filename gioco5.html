@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL CARTAIO — DIABLO GAMES 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  /* ==========================================
+     RETTANGOLO SINISTRO (286x520): GIOCHI & LOGIN
+  ========================================== */
+  .panel-left {
+    position: fixed;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 286px;
+    height: 520px;
+    border-radius: 14px;
+    border: 2px solid #ff0000;
+    background: linear-gradient(180deg, rgba(36, 36, 44, 0.97), rgba(14, 14, 20, 0.99));
+    box-shadow: 0 0 14px #ff0000, 0 0 26px rgba(255, 255, 0, 0.45);
+    animation: borderGlow 2s infinite alternate;
+    z-index: 9998;
+    padding: 18px 14px 12px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ==========================================
+     RETTANGOLO DESTRO (286x520): SOLO UN NOKIA
+  ========================================== */
+  .panel-right {
+    position: fixed;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 286px;
+    height: 520px;
+    border-radius: 14px;
+    border: 2px solid #ff0000;
+    background: linear-gradient(180deg, rgba(16, 18, 24, 0.96), rgba(6, 7, 10, 0.99));
+    box-shadow: 0 0 14px #ff0000, 0 0 26px rgba(255, 255, 0, 0.45);
+    animation: borderGlow 2s infinite alternate;
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Share Tech Mono', monospace;
+    --nokia-rainbow: #00f2ff;
+    --default-gif: url('https://xatimg.com/image/belzQs84dtwK.gif');
+  }
+
+  @keyframes borderGlow {
+    0% {
+      box-shadow: 0 0 10px #ff0000, 0 0 20px #ffff00;
+    }
+    100% {
+      box-shadow: 0 0 20px #ff0000, 0 0 38px #ffff00;
+    }
+  }
+
+  /* 5 Smile in alto a sinistra: ognuno = 1 gioco */
+  .avatars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .face-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 48px;
+  }
+
+  .face-btn {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+    animation: floatFace 3s ease-in-out infinite;
+    transition: transform 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+    opacity: 0.68;
+  }
+
+  .face-btn.selected {
+    opacity: 1;
+    border-color: #ffd24d;
+    box-shadow: 0 0 0 2px rgba(255, 210, 77, 0.65), 0 8px 18px rgba(0, 0, 0, 0.75);
+    transform: scale(1.08) translateY(-2px);
+  }
+
+  @keyframes floatFace {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .face-label {
+    font-size: 8px;
+    font-weight: 700;
+    color: #d6d6de;
+    max-width: 48px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .face-btn.selected + .face-label {
+    color: #ffd24d;
+  }
+
+  .brand {
+    font-size: 18px;
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.1;
+    margin-bottom: 4px;
+    letter-spacing: 0.4px;
+  }
+
+  .brand span {
+    background: linear-gradient(115deg, #ff3b30 0%, #ff7ad9 25%, #b38cff 50%, #6ff0e0 75%, #ffe27a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .selected-game {
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    color: #ffe699;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Tasto principale IN ALTO */
+  .btn-play-top {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+    color: #0b0b10;
+    background: linear-gradient(115deg, #ff3b30 0%, #ff7ad9 22%, #b38cff 45%, #6ff0e0 68%, #ffe27a 90%);
+    cursor: pointer;
+    margin-bottom: 6px;
+  }
+
+  .status {
+    min-height: 14px;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    color: #ff9a7a;
+    margin-bottom: 6px;
+  }
+
+  .field-box {
+    width: 100%;
+    height: 38px;
+    margin-bottom: 8px;
+    padding: 0 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .input-field {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #f2f2f7;
+    font-size: 12px;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  /* ==========================================
+     NOKIA SINGOLO DENTRO IL RETTANGOLO DESTRO
+  ========================================== */
+  .nokia-scaler {
+    transform: scale(0.56);
+    transform-origin: center 44%;
+    perspective: 2200px;
+  }
+
+  .nokia-container {
+    position: relative;
+    width: 320px;
+    height: 720px;
+    transform-style: preserve-3d;
+  }
+
+  .screw {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, #eee, #777);
+    border-radius: 50%;
+    border: 1px solid #444;
+    box-shadow: inset 1px 1px 2px #fff, 1px 1px 3px #000;
+    z-index: 100;
+  }
+  .screw::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 1px;
+    background: #444;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  .s-tl { top: 15px; left: 15px; }
+  .s-tr { top: 15px; right: 15px; }
+  .s-bl { bottom: 15px; left: 15px; }
+  .s-br { bottom: 15px; right: 15px; }
+
+  .panel-right.ghost-on .nokia-base {
+    background: rgba(0, 0, 0, 0.25) !important;
+    backdrop-filter: blur(10px);
+    border-color: var(--nokia-rainbow);
+  }
+  .panel-right.ghost-on .woofer-flap {
+    background: rgba(0, 0, 0, 0.2) !important;
+  }
+
+  .nokia-base {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #0c0d12, #000);
+    border: 4px solid #222;
+    border-radius: 45px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+    transition: all 0.5s;
+  }
+
+  .screen-internal {
+    position: absolute;
+    top: 25px;
+    width: 270px;
+    height: 390px;
+    background: #000;
+    border: 2px solid #111;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.5s 0.4s;
+    z-index: 2;
+  }
+  .nokia-container.open .screen-internal {
+    opacity: 1;
+  }
+
+  .info-layer {
+    position: absolute;
+    inset: 6px;
+    background: rgba(5, 8, 15, 0.97);
+    color: #ffffff;
+    border: 2px solid var(--nokia-rainbow);
+    border-radius: 10px;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9), 0 0 14px var(--nokia-rainbow);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 14px 12px;
+    z-index: 25;
+    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 700;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+  }
+
+  .info-layer .info-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--nokia-rainbow);
+    color: var(--nokia-rainbow);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .info-layer .info-main {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+
+  .info-layer .info-sub {
+    color: #e6f7ff;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .woofer-flap {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 60%;
+    background: #050505;
+    border: 3px solid #111;
+    z-index: 1;
+    transition: all 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    visibility: hidden;
+  }
+  .flap-left { left: 0; border-radius: 45px 0 0 15px; transform-origin: left; }
+  .flap-right { right: 0; border-radius: 0 45px 15px 0; transform-origin: right; }
+
+  .nokia-container.open .woofer-flap {
+    visibility: visible;
+    z-index: 20;
+    border-color: var(--nokia-rainbow);
+    box-shadow: inset 0 0 25px var(--nokia-rainbow);
+  }
+  .nokia-container.open .flap-left { transform: rotateY(-115deg); }
+  .nokia-container.open .flap-right { transform: rotateY(115deg); }
+
+  .woofer-cone {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    border: 2px solid var(--nokia-rainbow);
+    background: radial-gradient(circle, #1a1a1a, #000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.05s;
+  }
+  .woofer-core {
+    width: 22px;
+    height: 22px;
+    background: var(--nokia-rainbow);
+    border-radius: 50%;
+    box-shadow: 0 0 20px var(--nokia-rainbow);
+  }
+
+  .keypad-grid {
+    margin-top: auto;
+    margin-bottom: 55px;
+    display: grid;
+    grid-template-columns: repeat(3, 75px);
+    gap: 12px;
+    z-index: 15;
+    position: relative;
+  }
+
+  .volume-container {
+    grid-column: 1 / span 3;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    padding: 0 5px;
+    margin-bottom: 5px;
+  }
+  input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+  input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    background: #111;
+    border-radius: 2px;
+    border: 1px solid var(--nokia-rainbow);
+    box-shadow: 0 0 5px var(--nokia-rainbow);
+  }
+  input[type=range]::-webkit-slider-thumb {
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: var(--nokia-rainbow);
+    cursor: pointer;
+    -webkit-appearance: none;
+    margin-top: -6px;
+    box-shadow: 0 0 10px var(--nokia-rainbow);
+    border: 1px solid #fff;
+  }
+
+  .n-key {
+    height: 45px;
+    background: #0c0c0c;
+    border: 1.5px solid #222;
+    border-radius: 10px;
+    color: #9aa0a6;
+    font-size: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #000;
+    transition: 0.2s;
+  }
+  .n-key:active { transform: translateY(4px); box-shadow: 0 0 0 #000; }
+  .n-key span {
+    font-size: 8px;
+    color: var(--nokia-rainbow);
+    font-weight: bold;
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+
+  .btn-red-mini {
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle, #900, #300);
+    border-radius: 50%;
+    border: 2px solid #500;
+    cursor: pointer;
+    z-index: 30;
+    box-shadow: 0 0 15px rgba(153, 0, 0, 0.5);
+  }
+
+  .album-cover {
+    width: 100%;
+    height: 205px;
+    background-size: cover;
+    background-position: center;
+    border-bottom: 2px solid var(--nokia-rainbow);
+    background-image: var(--default-gif);
+  }
+  .eq-visualizer {
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    height: 55px;
+    margin-top: 15px;
+  }
+  .eq-bar {
+    width: 8px;
+    background: var(--nokia-rainbow);
+    box-shadow: 0 0 10px var(--nokia-rainbow);
+  }
+
+  /* Scroller CSS fluttuante in basso a destra (come gli smile di sinistra) */
+  .right-scroller-wrap {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 8px;
+    height: 26px;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 999px;
+    border: 1.5px solid var(--nokia-rainbow);
+    background: rgba(10, 12, 18, 0.94);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.75), 0 0 10px var(--nokia-rainbow);
+    animation: floatFace 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .right-scroller-track {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.95), 0 0 8px var(--nokia-rainbow);
+    animation: scrollTitle 9s linear infinite;
+  }
+
+  @keyframes scrollTitle {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ==========================================
+     FINESTRA GRANDE DI GIOCO
+  ========================================== */
+  .game-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.84);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .game-overlay.open { display: flex; }
+
+  .game-window {
+    width: 100%;
+    max-width: 680px;
+    max-height: 92vh;
+    background: #0b0f18;
+    border: 2px solid #6ff0e0;
+    border-radius: 14px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.9), 0 0 20px rgba(111, 240, 224, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .win-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #121926;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .close-win-btn {
+    border: 1px solid #ff5252;
+    background: rgba(255, 82, 82, 0.16);
+    color: #ff8a80;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .win-content {
+    flex: 1;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+  }
+
+  #hanoiBox, #memoryBox, #fifteenBox, #lightsBox, #trisBox {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hanoi-rules { font-size: 12px; color: #bbb; text-align: center; margin-bottom: 8px; }
+  #hanoiInfo { margin-bottom: 10px; font-size: 13px; color: #ffca28; font-weight: bold; }
+  #hanoiBoard { display: flex; gap: 16px; background: #1e1e1e; padding: 16px; border-radius: 8px; }
+  .peg-wrap { display: flex; flex-direction: column; align-items: center; }
+  .peg-label { margin-top: 8px; font-size: 12px; color: #888; }
+  .peg {
+    width: 100px; height: 140px; background: #252525; border-radius: 6px;
+    display: flex; flex-direction: column-reverse; align-items: center;
+    position: relative; cursor: pointer; border: 2px solid #333;
+  }
+  .peg.selected { border-color: #ffca28; }
+  .rod { position: absolute; width: 6px; height: 110px; background: #555; bottom: 0; border-radius: 3px; z-index: 1; }
+  .disk { height: 20px; border-radius: 4px; margin-bottom: 3px; z-index: 2; transition: transform 0.2s; }
+  .disk.lifted { transform: translateY(-25px); box-shadow: 0 0 10px rgba(255, 202, 40, 0.8); }
+  .d1 { width: 35px; background: #e91e63; }
+  .d2 { width: 55px; background: #00bcd4; }
+  .d3 { width: 75px; background: #4caf50; }
+  .d4 { width: 95px; background: #ff9800; }
+
+  #memoryGrid { display: grid; grid-template-columns: repeat(4, 74px); gap: 10px; background: #242424; padding: 14px; border-radius: 10px; }
+  .mem-card { width: 74px; height: 74px; background: #333; display: flex; align-items: center; justify-content: center; font-size: 32px; border-radius: 8px; cursor: pointer; }
+  .mem-card.revealed { background: #ff9800; }
+  .mem-card.matched { background: #4caf50; cursor: default; }
+
+  #fifteenBoard { display: grid; grid-template-columns: repeat(4, 72px); gap: 8px; background: #222; padding: 14px; border-radius: 10px; }
+  .tile15 { width: 72px; height: 72px; background: #00bcd4; color: #111; font-weight: bold; font-size: 24px; display: flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer; }
+  .tile15.empty { background: #222; cursor: default; }
+
+  #lightsBoard { display: grid; grid-template-columns: repeat(4, 70px); gap: 10px; background: #222; padding: 14px; border-radius: 10px; }
+  .light-cell { width: 70px; height: 70px; background: #333; border-radius: 8px; cursor: pointer; }
+  .light-cell.on { background: #e91e63; box-shadow: 0 0 14px #e91e63; }
+
+  #trisStatus { font-size: 14px; color: #ccc; margin-bottom: 10px; }
+  #trisBoard { display: grid; grid-template-columns: repeat(3, 88px); gap: 10px; background: #1e1e1e; padding: 14px; border-radius: 10px; }
+  .tris-cell { width: 88px; height: 88px; background: #2a2a2a; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: bold; border-radius: 8px; cursor: pointer; }
+  .tris-cell.x { color: #00e676; }
+  .tris-cell.o { color: #ff5252; }
+
+  .action-btn { margin-top: 14px; padding: 9px 18px; border: none; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- RETTANGOLO SINISTRO (286x520) -->
+<div class="panel-left">
+  <div class="avatars" id="avatarsBar"></div>
+  <div class="brand">DIABLO <span>GAMES 5</span></div>
+  <div class="selected-game" id="selectedLabel">Gioco: Hanoi</div>
+
+  <button type="button" class="btn-play-top" id="openBtn">▶ APRI GIOCO</button>
+  <div class="status" id="statusMsg"></div>
+
+  <div class="field-box" id="nickBox">
+    <span>👤</span>
+    <input type="text" id="nickInput" class="input-field" placeholder="Nick" autocomplete="off">
+  </div>
+
+  <div class="field-box" id="passBox">
+    <span>🔑</span>
+    <input type="password" id="passInput" class="input-field" placeholder="Password" autocomplete="off">
+  </div>
+</div>
+
+<!-- RETTANGOLO DESTRO (286x520): SOLO UN NOKIA COLLEGATO AL TUO SERVER -->
+<div class="panel-right" id="rightPanel">
+  <div class="nokia-scaler">
+    <div class="nokia-container" id="nokiaBox">
+      <div class="screw s-tl"></div><div class="screw s-tr"></div>
+      <div class="screw s-bl"></div><div class="screw s-br"></div>
+
+      <div class="woofer-flap flap-left" onclick="toggleNokia()">
+        <div class="woofer-cone w-vib"><div class="woofer-core"></div></div>
+        <div class="woofer-cone w-vib"><div class="woofer-core"></div></div>
+      </div>
+      <div class="woofer-flap flap-right" onclick="toggleNokia()">
+        <div class="woofer-cone w-vib"><div class="woofer-core"></div></div>
+        <div class="woofer-cone w-vib"><div class="woofer-core"></div></div>
+      </div>
+
+      <div class="nokia-base">
+        <div class="screen-internal">
+          <div class="info-layer" id="nokiaInfoLayer"></div>
+          <div class="album-cover"></div>
+          <div class="eq-visualizer"></div>
+        </div>
+
+        <div class="keypad-grid">
+          <div class="volume-container">
+            <input type="range" id="volControl" min="0" max="1" step="0.1" value="0.5">
+          </div>
+          <div class="n-key" onclick="showNokiaInfo(1)">1<span>OROSCOPO</span></div>
+          <div class="n-key" onclick="showNokiaInfo(2)">2<span>CITTA</span></div>
+          <div class="n-key" onclick="showNokiaInfo(3)">3<span>DATA</span></div>
+          <div class="n-key" onclick="showNokiaInfo(4)">4<span>HISTORY</span></div>
+          <div class="n-key" onclick="showNokiaInfo(5)">5<span>RADIO</span></div>
+          <div class="n-key" onclick="showNokiaInfo(6)">6<span>EQ</span></div>
+          <div class="n-key" onclick="toggleBoom()">7<span>BOOM</span></div>
+          <div class="n-key" onclick="toggleGhost()">8<span>GHOST</span></div>
+          <div class="n-key" onclick="toggleTurbo()">9<span>TURBO</span></div>
+          <div class="n-key" style="opacity:0.4">*</div>
+          <div class="n-key" onclick="resetNokia()">0<span>RESET</span></div>
+          <div class="n-key" style="opacity:0.4">#</div>
+          <div class="btn-red-mini" onclick="toggleNokia()"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right-scroller-wrap">
+    <div class="right-scroller-track" id="rightScrollerTrack">DIABLO GAMES 5 LIVE — RADIO IN ASCOLTO</div>
+  </div>
+</div>
+
+<!-- FINESTRA GRANDE PER GIOCARE -->
+<div class="game-overlay" id="gameOverlay">
+  <div class="game-window">
+    <div class="win-bar">
+      <span id="winTitle">Torre di Hanoi</span>
+      <span id="winPlayer" style="color:#6ff0e0; font-size:11px;"></span>
+      <button type="button" class="close-win-btn" id="closeWinBtn">✕ Chiudi</button>
+    </div>
+    <div class="win-content">
+      <div id="hanoiBox">
+        <div class="hanoi-rules">Sposta tutti i blocchi dalla <b>Colonna 1</b> alla <b>Colonna 3</b>.<br>Regola: Non mettere un blocco più grande su uno più piccolo!</div>
+        <div id="hanoiInfo">Mosse effettuate: <span id="hanoiMoves">0</span></div>
+        <div id="hanoiBoard">
+          <div class="peg-wrap" onclick="handlePeg(0)">
+            <div class="peg" id="p0"><div class="rod"></div></div>
+            <div class="peg-label">Colonna 1</div>
+          </div>
+          <div class="peg-wrap" onclick="handlePeg(1)">
+            <div class="peg" id="p1"><div class="rod"></div></div>
+            <div class="peg-label">Colonna 2</div>
+          </div>
+          <div class="peg-wrap" onclick="handlePeg(2)">
+            <div class="peg" id="p2"><div class="rod"></div></div>
+            <div class="peg-label">Colonna 3</div>
+          </div>
+        </div>
+        <button type="button" class="action-btn" style="background:#ffca28; color:#111;" onclick="resetHanoi()">Ricomincia</button>
+      </div>
+
+      <div id="memoryBox">
+        <div id="memoryGrid"></div>
+        <button type="button" class="action-btn" style="background:#ff9800; color:#111;" onclick="initMemory()">Ricomincia</button>
+      </div>
+
+      <div id="fifteenBox">
+        <div id="fifteenBoard"></div>
+        <button type="button" class="action-btn" style="background:#00bcd4; color:#111;" onclick="shuffle15()">Mischia</button>
+      </div>
+
+      <div id="lightsBox">
+        <div style="font-size:13px; color:#ccc; margin-bottom:10px;">Spegni tutti i quadrati per vincere!</div>
+        <div id="lightsBoard"></div>
+        <button type="button" class="action-btn" style="background:#e91e63; color:#fff;" onclick="newLights()">Nuova Partita</button>
+      </div>
+
+      <div id="trisBox">
+        <div id="trisStatus">Tocca a te (X)</div>
+        <div id="trisBoard"></div>
+        <button type="button" class="action-btn" style="background:#00e676; color:#111;" onclick="resetTris()">Nuova Partita</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  const games = [
+    { id: 'hanoi', short: 'Hanoi', name: 'Torre di Hanoi', color: '#ffca28' },
+    { id: 'memory', short: 'Memory', name: 'Memory Match', color: '#ff9800' },
+    { id: 'fifteen', short: '15', name: 'Gioco del 15', color: '#00bcd4' },
+    { id: 'lights', short: 'Lights', name: 'Lights Out', color: '#e91e63' },
+    { id: 'tris', short: 'Tris', name: 'Tris vs CPU', color: '#00e676' }
+  ];
+
+  let selectedId = games[0].id;
+  const avatarsBar = document.getElementById('avatarsBar');
+  const selectedLabel = document.getElementById('selectedLabel');
+  const openBtn = document.getElementById('openBtn');
+  const closeWinBtn = document.getElementById('closeWinBtn');
+  const statusMsg = document.getElementById('statusMsg');
+  const nickBox = document.getElementById('nickBox');
+  const nickInput = document.getElementById('nickInput');
+  const passBox = document.getElementById('passBox');
+  const passInput = document.getElementById('passInput');
+  const gameOverlay = document.getElementById('gameOverlay');
+  const winTitle = document.getElementById('winTitle');
+  const winPlayer = document.getElementById('winPlayer');
+
+  const boxes = {
+    hanoi: document.getElementById('hanoiBox'),
+    memory: document.getElementById('memoryBox'),
+    fifteen: document.getElementById('fifteenBox'),
+    lights: document.getElementById('lightsBox'),
+    tris: document.getElementById('trisBox')
+  };
+
+  function faceSvg(color) {
+    return `
+      <svg viewBox="0 0 80 80" width="100%" height="100%">
+        <path d="M16 76 C16 58, 64 58, 64 76" fill="#18181b"/>
+        <circle cx="40" cy="40" r="17" fill="#8d5524"/>
+        <path d="M22 36 C22 17, 58 17, 58 36" fill="none" stroke="#ffffff" stroke-width="5"/>
+        <rect x="18" y="32" width="6" height="13" rx="3" fill="${color}"/>
+        <rect x="56" y="32" width="6" height="13" rx="3" fill="${color}"/>
+        <circle cx="34" cy="39" r="2.2" fill="#111"/>
+        <circle cx="46" cy="39" r="2.2" fill="#111"/>
+        <path d="M34 46 Q40 51 46 46" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+
+  function selectGame(id) {
+    selectedId = id;
+    const g = games.find(x => x.id === id) || games[0];
+    selectedLabel.textContent = `Gioco: ${g.short}`;
+    statusMsg.textContent = '';
+    renderSmiles();
+  }
+
+  function renderSmiles() {
+    avatarsBar.innerHTML = games.map((g, idx) => `
+      <div class="face-item">
+        <button
+          type="button"
+          class="face-btn ${g.id === selectedId ? 'selected' : ''}"
+          style="background: radial-gradient(circle at 30% 30%, ${g.color}, #1e1e26); animation-delay: ${idx * 0.22}s;"
+          title="${g.name}"
+          onclick="selectGame('${g.id}')"
+        >${faceSvg(g.color)}</button>
+        <span class="face-label">${g.short}</span>
+      </div>
+    `).join('');
+  }
+
+  function bindFocus(box, input) {
+    ['pointerdown', 'mousedown', 'click'].forEach(evt => {
+      box.addEventListener(evt, (e) => {
+        if (e.target !== input) e.preventDefault();
+        input.focus({ preventScroll: true });
+      });
+    });
+  }
+  bindFocus(nickBox, nickInput);
+  bindFocus(passBox, passInput);
+
+  function openBigGame(id, nick) {
+    const g = games.find(x => x.id === id) || games[0];
+    winTitle.textContent = g.name;
+    winPlayer.textContent = `Nick: ${nick}`;
+    gameOverlay.classList.add('open');
+
+    Object.keys(boxes).forEach(k => {
+      boxes[k].style.display = (k === id) ? 'flex' : 'none';
+    });
+
+    if (id === 'hanoi') resetHanoi();
+    if (id === 'memory') initMemory();
+    if (id === 'fifteen') shuffle15();
+    if (id === 'lights') newLights();
+    if (id === 'tris') resetTris();
+  }
+
+  openBtn.addEventListener('click', () => {
+    const nick = nickInput.value.trim();
+    const pass = passInput.value.trim();
+    if (!nick) {
+      statusMsg.textContent = 'Inserisci il nick.';
+      nickInput.focus();
+      return;
+    }
+    if (!pass) {
+      statusMsg.textContent = 'Inserisci la password.';
+      passInput.focus();
+      return;
+    }
+    statusMsg.textContent = '';
+    openBigGame(selectedId, nick);
+  });
+
+  closeWinBtn.addEventListener('click', () => {
+    gameOverlay.classList.remove('open');
+  });
+
+  // --- NOKIA SINGOLO A DESTRA ---
+  const ST = "https://stm2.srvif.com:7198/stats?sid=1&json=1&callback=?";
+  const aud = new Audio("https://stm2.srvif.com:7198/;");
+  aud.crossOrigin = "anonymous";
+  let audioCtx, analyser, dataArray, nokiaLaunched = false;
+  let historyList = [];
+  let eqMode = false, boomMode = false, turboMode = false;
+  let activeInfoKey = null, clockTimer = null, boomBadgeTimer = null;
+  let currentNokiaColor = '#00f2ff';
+
+  const zodiacSigns = [
+    "Capricorno", "Acquario", "Pesci", "Ariete", "Toro", "Gemelli",
+    "Cancro", "Leone", "Vergine", "Bilancia", "Scorpione", "Sagittario"
+  ];
+
+  const oroscopoFrasi = [
+    "Spinta decisiva in arrivo: chiudi una scelta rimandata.",
+    "Nuovo contatto interessante: tieni aperto il dialogo.",
+    "Ritmo alto e idee chiare: ottima giornata per creare.",
+    "Equilibrio e calma: non farti trascinare dalle fretta.",
+    "Intuito forte sul lavoro e sui progetti personali.",
+    "Energia in crescita: momento ideale per metterti in gioco."
+  ];
+
+  $('#volControl').on('input', function() {
+    aud.volume = this.value;
+  });
+
+  function setNokiaColor(colorStr) {
+    currentNokiaColor = colorStr;
+    document.getElementById('rightPanel').style.setProperty('--nokia-rainbow', colorStr);
+  }
+
+  function renderInfoBox(tag, mainText, subText) {
+    const layer = $('.info-layer');
+    layer.html(
+      `<div class="info-tag">${tag}</div>` +
+      `<div class="info-main">${mainText}</div>` +
+      `<div class="info-sub">${subText || ''}</div>`
+    );
+  }
+
+  function openInfoPanel(key, tag, mainText, subText, stayOpen) {
+    activeInfoKey = key;
+    $('.eq-visualizer').hide();
+    eqMode = false;
+    renderInfoBox(tag, mainText, subText);
+    $('.info-layer').stop(true, true).fadeIn(140);
+    clearTimeout(window._nokiaInfoTimer);
+    if (!stayOpen) {
+      window._nokiaInfoTimer = setTimeout(() => {
+        if (activeInfoKey === key) {
+          activeInfoKey = null;
+          $('.info-layer').fadeOut(200);
+        }
+      }, 6500);
+    }
+  }
+
+  function getDynamicHoroscope() {
+    const now = new Date();
+    const sign = zodiacSigns[now.getMonth()];
+    const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    const frase = oroscopoFrasi[(dayOfYear + now.getMonth()) % oroscopoFrasi.length];
+    const luckyNum = ((dayOfYear * 7 + now.getDate() * 3) % 89) + 1;
+    return { sign, frase, luckyNum };
+  }
+
+  function formatLiveDateTime() {
+    const now = new Date();
+    const dataStr = now.toLocaleDateString('it-IT', {
+      weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric'
+    }).toUpperCase();
+    const oraStr = now.toLocaleTimeString('it-IT', {
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+    return { dataStr, oraStr };
+  }
+
+  function refreshActiveLiveInfo() {
+    if (activeInfoKey === 'date') {
+      const { dataStr, oraStr } = formatLiveDateTime();
+      renderInfoBox('DATA & ORA LIVE', dataStr, `ORA: ${oraStr}`);
+    } else if (activeInfoKey === 'boom') {
+      const modes = [
+        `BOOM: ${boomMode ? 'ON' : 'OFF'}`,
+        `GHOST: ${$('#rightPanel').hasClass('ghost-on') ? 'ON' : 'OFF'}`,
+        `TURBO: ${turboMode ? 'ON' : 'OFF'}`
+      ].join(' • ');
+      renderInfoBox('COLORE & STATO', currentNokiaColor.toUpperCase(), modes);
+    }
+  }
+
+  function toggleNokia() {
+    $('#nokiaBox').toggleClass('open');
+    if ($('#nokiaBox').hasClass('open')) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        setupVisualizer();
+      }
+      audioCtx.resume();
+      aud.play().catch(() => {});
+      nokiaLaunched = true;
+      updateRadio();
+      if (!window._radioTimer) window._radioTimer = setInterval(updateRadio, 10000);
+    } else {
+      aud.pause();
+      nokiaLaunched = false;
+    }
+  }
+
+  function resetNokia() {
+    boomMode = false;
+    turboMode = false;
+    eqMode = false;
+    activeInfoKey = null;
+    $('#rightPanel').removeClass('ghost-on');
+    $('.eq-visualizer').hide();
+    setNokiaColor('#00f2ff');
+    openInfoPanel('reset', 'RESET SISTEMA', 'COLORE: #00F2FF', 'BOOM • GHOST • TURBO: OFF', false);
+  }
+
+  function toggleGhost() {
+    $('#rightPanel').toggleClass('ghost-on');
+    const isGhost = $('#rightPanel').hasClass('ghost-on');
+    openInfoPanel('ghost', 'MODALITA GHOST', isGhost ? 'GHOST ATTIVO' : 'GHOST DISATTIVATO', 'TRASPARENZA VETRO NOKIA', false);
+  }
+
+  function toggleBoom() {
+    boomMode = !boomMode;
+    if (!boomMode) {
+      setNokiaColor('#00f2ff');
+    } else {
+      const hue = Math.floor((Date.now() / 20) % 360);
+      setNokiaColor(`hsl(${hue}, 100%, 50%)`);
+    }
+    openInfoPanel('boom', 'BOOM & COLORE', boomMode ? 'BOOM RAINBOW ON' : 'BOOM OFF', `TEMA: ${currentNokiaColor.toUpperCase()}`, false);
+    clearInterval(boomBadgeTimer);
+    if (boomMode) {
+      boomBadgeTimer = setInterval(() => {
+        if (!boomMode || activeInfoKey !== 'boom') {
+          clearInterval(boomBadgeTimer);
+          return;
+        }
+        refreshActiveLiveInfo();
+      }, 250);
+    }
+  }
+
+  function toggleTurbo() {
+    turboMode = !turboMode;
+    openInfoPanel('turbo', 'MODALITA TURBO', turboMode ? 'TURBO BASS ON' : 'TURBO BASS OFF', turboMode ? 'VIBRAZIONE WOOFER AL 90%' : 'VIBRAZIONE WOOFER STANDARD', false);
+  }
+
+  function showNokiaInfo(num) {
+    const layer = $('.info-layer');
+    $('.eq-visualizer').hide();
+    eqMode = false;
+    layer.hide();
+
+    switch (num) {
+      case 1: {
+        const { sign, frase, luckyNum } = getDynamicHoroscope();
+        openInfoPanel('zodiac', `OROSCOPO • ${sign.toUpperCase()}`, frase, `NUMERO FORTUNATO: ${luckyNum}`, false);
+        break;
+      }
+      case 2: {
+        openInfoPanel('city', 'CITTA & METEO', 'RILEVAMENTO CITTA...', 'CONTROLLO RETE IN CORSO', false);
+        $.ajax({
+          url: 'https://ipapi.co/json/',
+          dataType: 'json',
+          timeout: 4500,
+          success: (d) => {
+            const city = (d && d.city) ? d.city.toUpperCase() : 'CITTA NON DISPONIBILE';
+            const region = (d && d.region) ? d.region.toUpperCase() : '';
+            const lat = d && d.latitude;
+            const lon = d && d.longitude;
+            if (typeof lat === 'number' && typeof lon === 'number') {
+              $.ajax({
+                url: `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`,
+                dataType: 'json',
+                timeout: 4500,
+                success: (w) => {
+                  const temp = (w && w.current_weather && typeof w.current_weather.temperature === 'number')
+                    ? `${w.current_weather.temperature}°C`
+                    : 'METEO LIVE';
+                  if (activeInfoKey === 'city') {
+                    openInfoPanel('city', 'CITTA & METEO LIVE', `${city} (${temp})`, region || 'POSIZIONE REALE', false);
+                  }
+                },
+                error: () => {
+                  if (activeInfoKey === 'city') {
+                    openInfoPanel('city', 'CITTA RILEVATA', city, region || 'DATI IP REALI', false);
+                  }
+                }
+              });
+            } else if (activeInfoKey === 'city') {
+              openInfoPanel('city', 'CITTA RILEVATA', city, region || 'DATI IP REALI', false);
+            }
+          },
+          error: () => {
+            if (activeInfoKey === 'city') {
+              openInfoPanel('city', 'CITTA NON DISPONIBILE', 'IMPOSSIBILE LEGGERE CITTA', 'VERIFICA CONNESSIONE O BLOCCO RETE', false);
+            }
+          }
+        });
+        break;
+      }
+      case 3: {
+        const { dataStr, oraStr } = formatLiveDateTime();
+        openInfoPanel('date', 'DATA & ORA LIVE', dataStr, `ORA: ${oraStr}`, false);
+        break;
+      }
+      case 4: {
+        const lastTracks = historyList.slice(-3).reverse();
+        const mainStr = lastTracks.length ? lastTracks[0] : 'NESSUN BRANO IN CRONOLOGIA';
+        const subStr = lastTracks.length > 1 ? lastTracks.slice(1).join(' • ') : 'APRI IL NOKIA PER AGGIORNARE';
+        openInfoPanel('history', 'HISTORY BRANI', mainStr, subStr, false);
+        break;
+      }
+      case 5: {
+        openInfoPanel('radio', 'RADIO SERVER 7198', 'STATO STREAM...', 'LETTURA ASCOLTATORI LIVE', false);
+        $.ajax({
+          url: ST,
+          dataType: 'jsonp',
+          timeout: 4500,
+          success: (d) => {
+            const listeners = (d && typeof d.uniquelisteners !== 'undefined') ? d.uniquelisteners : 0;
+            const bitrate = (d && d.bitrate) ? `${d.bitrate} KBPS` : 'STREAM ATTIVO';
+            if (activeInfoKey === 'radio') {
+              openInfoPanel('radio', 'RADIO LIVE', `${listeners} ASCOLTATORI`, bitrate, false);
+            }
+          },
+          error: () => {
+            if (activeInfoKey === 'radio') {
+              openInfoPanel('radio', 'RADIO SERVER 7198', 'STATO NON DISPONIBILE', 'CONTROLLA STREAM STM2.SRVIF.COM', false);
+            }
+          }
+        });
+        break;
+      }
+      case 6: {
+        activeInfoKey = 'eq';
+        clearTimeout(window._nokiaInfoTimer);
+        $('.info-layer').hide();
+        eqMode = true;
+        $('.eq-visualizer').css('display', 'flex').show();
+        break;
+      }
+    }
+  }
+
+  function setupVisualizer() {
+    analyser = audioCtx.createAnalyser();
+    const src = audioCtx.createMediaElementSource(aud);
+    src.connect(analyser);
+    analyser.connect(audioCtx.destination);
+    analyser.fftSize = 64;
+    dataArray = new Uint8Array(analyser.frequencyBinCount);
+    for (let i = 0; i < 32; i++) $('.eq-visualizer').append('<div class="eq-bar"></div>');
+    renderNokiaLoop();
+  }
+
+  function renderNokiaLoop() {
+    requestAnimationFrame(renderNokiaLoop);
+    if (boomMode) {
+      const hue = Math.floor((Date.now() / 20) % 360);
+      setNokiaColor(`hsl(${hue}, 100%, 50%)`);
+    }
+    if (nokiaLaunched && analyser) {
+      analyser.getByteFrequencyData(dataArray);
+      if (eqMode) {
+        $('.eq-visualizer .eq-bar').each((i, bar) => {
+          $(bar).css('height', (dataArray[i] / 255) * 55 + "px");
+        });
+      }
+      const bass = (dataArray[0] + dataArray[1] + dataArray[2]) / 3;
+      const p = bass / 255;
+      const power = turboMode ? 0.9 : 0.45;
+      $(".w-vib").css("transform", `scale(${1 + (p * power)})`);
+    }
+  }
+
+  function updateRadio() {
+    $.getJSON(ST, d => {
+      if (d && d.songtitle) {
+        const t = d.songtitle.toUpperCase();
+        if ($("#rightScrollerTrack").text() !== t) {
+          historyList.push(t);
+          $("#rightScrollerTrack").text(t);
+          $.getJSON(`https://itunes.apple.com/search?term=${encodeURIComponent(t)}&limit=1&callback=?`, r => {
+            if (r && r.results && r.results[0]) {
+              $(".album-cover").css("background-image", `url(${r.results[0].artworkUrl100.replace('100x100', '600x600')})`);
+            } else {
+              $(".album-cover").css("background-image", "var(--default-gif)");
+            }
+          });
+        }
+      }
+    });
+  }
+
+  clockTimer = setInterval(refreshActiveLiveInfo, 1000);
+
+  // --- GIOCHI ---
+  let towers = [[4, 3, 2, 1], [], []], selectedPeg = null, hanoiMoves = 0;
+  function renderHanoi() {
+    for (let i = 0; i < 3; i++) {
+      const pegEl = document.getElementById('p' + i);
+      pegEl.className = 'peg' + (selectedPeg === i ? ' selected' : '');
+      pegEl.querySelectorAll('.disk').forEach(d => d.remove());
+      towers[i].forEach((val, idx) => {
+        const disk = document.createElement('div');
+        disk.className = `disk d${val}`;
+        if (selectedPeg === i && idx === towers[i].length - 1) disk.classList.add('lifted');
+        pegEl.appendChild(disk);
+      });
+    }
+    document.getElementById('hanoiMoves').textContent = hanoiMoves;
+  }
+  function handlePeg(idx) {
+    if (selectedPeg === null) {
+      if (towers[idx].length > 0) { selectedPeg = idx; renderHanoi(); }
+    } else {
+      if (selectedPeg === idx) { selectedPeg = null; renderHanoi(); return; }
+      const fromPeg = towers[selectedPeg], toPeg = towers[idx];
+      const movingDisk = fromPeg[fromPeg.length - 1], targetDisk = toPeg[toPeg.length - 1];
+      if (!targetDisk || movingDisk < targetDisk) {
+        toPeg.push(fromPeg.pop()); hanoiMoves++; selectedPeg = null; renderHanoi();
+        if (towers[2].length === 4) setTimeout(() => alert(`Grande! Hai completato la Torre di Hanoi in ${hanoiMoves} mosse! 🏆`), 200);
+      } else {
+        alert('Mossa non valida!'); selectedPeg = null; renderHanoi();
+      }
+    }
+  }
+  function resetHanoi() { towers = [[4, 3, 2, 1], [], []]; selectedPeg = null; hanoiMoves = 0; renderHanoi(); }
+
+  const memIcons = ['🔥', '⚡', '💎', '⭐', '🍎', '👑'];
+  const memGrid = document.getElementById('memoryGrid');
+  let memOpen = [], memLock = false;
+  function initMemory() {
+    memGrid.innerHTML = ''; memOpen = []; memLock = false;
+    const deck = [...memIcons, ...memIcons].sort(() => Math.random() - 0.5);
+    deck.forEach(ic => {
+      const el = document.createElement('div');
+      el.className = 'mem-card'; el.dataset.icon = ic;
+      el.onclick = () => {
+        if (memLock || el.classList.contains('revealed') || el.classList.contains('matched')) return;
+        el.classList.add('revealed'); el.textContent = ic; memOpen.push(el);
+        if (memOpen.length === 2) {
+          const [a, b] = memOpen;
+          if (a.dataset.icon === b.dataset.icon) {
+            a.className = 'mem-card matched'; b.className = 'mem-card matched'; memOpen = [];
+          } else {
+            memLock = true;
+            setTimeout(() => { a.className = 'mem-card'; b.className = 'mem-card'; a.textContent = ''; b.textContent = ''; memOpen = []; memLock = false; }, 650);
+          }
+        }
+      };
+      memGrid.appendChild(el);
+    });
+  }
+
+  let tiles15 = [...Array(15).keys()].map(x => x + 1).concat([0]);
+  const board15 = document.getElementById('fifteenBoard');
+  function render15() {
+    board15.innerHTML = '';
+    tiles15.forEach((v, idx) => {
+      const el = document.createElement('div');
+      el.className = 'tile15' + (v === 0 ? ' empty' : '');
+      el.textContent = v !== 0 ? v : '';
+      el.onclick = () => {
+        const eIdx = tiles15.indexOf(0);
+        if (Math.abs(Math.floor(idx / 4) - Math.floor(eIdx / 4)) + Math.abs((idx % 4) - (eIdx % 4)) === 1) {
+          [tiles15[idx], tiles15[eIdx]] = [tiles15[eIdx], tiles15[idx]]; render15();
+        }
+      };
+      board15.appendChild(el);
+    });
+  }
+  function shuffle15() {
+    for (let i = 0; i < 250; i++) {
+      const eIdx = tiles15.indexOf(0);
+      const r = Math.floor(eIdx / 4), c = eIdx % 4, opts = [];
+      if (r > 0) opts.push(eIdx - 4); if (r < 3) opts.push(eIdx + 4);
+      if (c > 0) opts.push(eIdx - 1); if (c < 3) opts.push(eIdx + 1);
+      const sw = opts[Math.floor(Math.random() * opts.length)];
+      [tiles15[eIdx], tiles15[sw]] = [tiles15[sw], tiles15[eIdx]];
+    }
+    render15();
+  }
+
+  let lightsState = Array(16).fill(false);
+  const lightsBoard = document.getElementById('lightsBoard');
+  function renderLights() {
+    lightsBoard.innerHTML = '';
+    lightsState.forEach((on, idx) => {
+      const el = document.createElement('div');
+      el.className = 'light-cell' + (on ? ' on' : '');
+      el.onclick = () => toggleLight(idx);
+      lightsBoard.appendChild(el);
+    });
+  }
+  function toggleLight(idx) {
+    const r = Math.floor(idx / 4), c = idx % 4;
+    lightsState[idx] = !lightsState[idx];
+    if (r > 0) lightsState[idx - 4] = !lightsState[idx - 4];
+    if (r < 3) lightsState[idx + 4] = !lightsState[idx + 4];
+    if (c > 0) lightsState[idx - 1] = !lightsState[idx - 1];
+    if (c < 3) lightsState[idx + 1] = !lightsState[idx + 1];
+    renderLights();
+  }
+  function newLights() {
+    lightsState = Array(16).fill(false);
+    for (let i = 0; i < 6; i++) toggleLight(Math.floor(Math.random() * 16));
+    if (lightsState.every(v => !v)) toggleLight(0);
+    renderLights();
+  }
+
+  let trisState = Array(9).fill(''), trisOver = false;
+  const trisBoard = document.getElementById('trisBoard');
+  const trisStatus = document.getElementById('trisStatus');
+  const trisWins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  function checkTrisWin(b) {
+    for (const [a, m, e] of trisWins) if (b[a] && b[a] === b[m] && b[a] === b[e]) return b[a];
+    return b.includes('') ? null : 'Pareggio';
+  }
+  function renderTris() {
+    trisBoard.innerHTML = '';
+    trisState.forEach((v, idx) => {
+      const el = document.createElement('div');
+      el.className = 'tris-cell ' + (v === 'X' ? 'x' : (v === 'O' ? 'o' : ''));
+      el.textContent = v;
+      el.onclick = () => {
+        if (trisState[idx] !== '' || trisOver) return;
+        trisState[idx] = 'X'; renderTris();
+        const w1 = checkTrisWin(trisState);
+        if (w1) { trisOver = true; trisStatus.textContent = w1 === 'Pareggio' ? 'Pareggio!' : 'Hai vinto!'; return; }
+        trisStatus.textContent = 'CPU...';
+        setTimeout(() => {
+          if (trisOver) return;
+          const empties = trisState.map((val, i) => val === '' ? i : null).filter(x => x !== null);
+          if (!empties.length) return;
+          trisState[empties[Math.floor(Math.random() * empties.length)]] = 'O'; renderTris();
+          const w2 = checkTrisWin(trisState);
+          if (w2) { trisOver = true; trisStatus.textContent = w2 === 'Pareggio' ? 'Pareggio!' : 'Ha vinto CPU!'; }
+          else trisStatus.textContent = 'Tocca a te (X)';
+        }, 350);
+      };
+      trisBoard.appendChild(el);
+    });
+  }
+  function resetTris() { trisState = Array(9).fill(''); trisOver = false; trisStatus.textContent = 'Tocca a te (X)'; renderTris(); }
+
+  renderSmiles();
+</script>
+</body>
+</html>
