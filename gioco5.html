@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EL CARTAIO — DIABLO GAMES 5</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   * {
@@ -21,6 +22,7 @@
     font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
     color: #fff;
     overflow: hidden;
+    pointer-events: none;
   }
 
   /* ==========================================
@@ -38,10 +40,11 @@
     background: linear-gradient(180deg, rgba(36, 36, 44, 0.97), rgba(14, 14, 20, 0.99));
     box-shadow: 0 0 14px #ff0000, 0 0 26px rgba(255, 255, 0, 0.45);
     animation: borderGlow 2s infinite alternate;
-    z-index: 9998;
-    padding: 18px 14px 12px;
+    z-index: 999998;
+    padding: 12px 12px 10px;
     display: flex;
     flex-direction: column;
+    pointer-events: auto;
   }
 
   /* ==========================================
@@ -59,12 +62,13 @@
     background: linear-gradient(180deg, rgba(16, 18, 24, 0.96), rgba(6, 7, 10, 0.99));
     box-shadow: 0 0 14px #ff0000, 0 0 26px rgba(255, 255, 0, 0.45);
     animation: borderGlow 2s infinite alternate;
-    z-index: 9998;
+    z-index: 999998;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     font-family: 'Share Tech Mono', monospace;
+    pointer-events: auto;
     --nokia-rainbow: #00f2ff;
     --default-gif: url('https://xatimg.com/image/belzQs84dtwK.gif');
   }
@@ -78,68 +82,13 @@
     }
   }
 
-  /* 5 Smile in alto a sinistra: ognuno = 1 gioco */
-  .avatars {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 5px;
-    margin-bottom: 8px;
-  }
-
-  .face-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    width: 48px;
-  }
-
-  .face-btn {
-    width: 42px;
-    height: 42px;
-    padding: 0;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.25);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
-    animation: floatFace 3s ease-in-out infinite;
-    transition: transform 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
-    opacity: 0.68;
-  }
-
-  .face-btn.selected {
-    opacity: 1;
-    border-color: #ffd24d;
-    box-shadow: 0 0 0 2px rgba(255, 210, 77, 0.65), 0 8px 18px rgba(0, 0, 0, 0.75);
-    transform: scale(1.08) translateY(-2px);
-  }
-
   @keyframes floatFace {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-5px); }
-  }
-
-  .face-label {
-    font-size: 8px;
-    font-weight: 700;
-    color: #d6d6de;
-    max-width: 48px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .face-btn.selected + .face-label {
-    color: #ffd24d;
+    50% { transform: translateY(-4px); }
   }
 
   .brand {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 900;
     text-align: center;
     line-height: 1.1;
@@ -155,50 +104,27 @@
 
   .selected-game {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     text-align: center;
     color: #ffe699;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  /* Tasto principale IN ALTO */
-  .btn-play-top {
-    width: 100%;
-    height: 40px;
-    border: none;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 0.3px;
-    color: #0b0b10;
-    background: linear-gradient(115deg, #ff3b30 0%, #ff7ad9 22%, #b38cff 45%, #6ff0e0 68%, #ffe27a 90%);
-    cursor: pointer;
-    margin-bottom: 6px;
-  }
-
-  .status {
-    min-height: 14px;
-    font-size: 10px;
-    font-weight: 600;
-    text-align: center;
-    color: #ff9a7a;
-    margin-bottom: 6px;
-  }
-
   .field-box {
     width: 100%;
-    height: 38px;
-    margin-bottom: 8px;
-    padding: 0 10px;
+    height: 34px;
+    margin-bottom: 5px;
+    padding: 0 9px;
     border-radius: 9px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.06);
     display: flex;
     align-items: center;
     gap: 6px;
+    pointer-events: auto;
   }
 
   .input-field {
@@ -211,6 +137,100 @@
     font-size: 12px;
     user-select: text;
     -webkit-user-select: text;
+    pointer-events: auto;
+  }
+
+  /* Tasto principale IN ALTO (subito sotto Nick & Password) */
+  #btn-apri-gioco {
+    width: 100%;
+    height: 36px;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    color: #0b0b10;
+    background: linear-gradient(115deg, #ff3b30 0%, #ff7ad9 22%, #b38cff 45%, #6ff0e0 68%, #ffe27a 90%);
+    cursor: pointer;
+    margin-top: 2px;
+    margin-bottom: 4px;
+    pointer-events: auto;
+    z-index: 999999;
+    position: relative;
+  }
+
+  #btn-apri-gioco:active {
+    transform: scale(0.98);
+  }
+
+  .status {
+    min-height: 14px;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    color: #ff9a7a;
+    margin-bottom: 5px;
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 2px;
+    pointer-events: auto;
+  }
+
+  .games-grid::-webkit-scrollbar {
+    width: 4px;
+  }
+  .games-grid::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 4px;
+  }
+
+  .game-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 7px;
+    border-radius: 8px;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e6e6ee;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    pointer-events: auto;
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    animation: floatFace 3s ease-in-out infinite;
+  }
+
+  .game-chip.full-row {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .game-chip.selected {
+    border-color: #ffd24d;
+    background: rgba(255, 210, 77, 0.16);
+    color: #fff3c4;
+    box-shadow: 0 0 10px rgba(255, 210, 77, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .game-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
   }
 
   /* ==========================================
@@ -220,6 +240,7 @@
     transform: scale(0.56);
     transform-origin: center 44%;
     perspective: 2200px;
+    pointer-events: auto;
   }
 
   .nokia-container {
@@ -227,6 +248,7 @@
     width: 320px;
     height: 720px;
     transform-style: preserve-3d;
+    pointer-events: auto;
   }
 
   .screw {
@@ -276,6 +298,7 @@
     align-items: center;
     z-index: 10;
     transition: all 0.5s;
+    pointer-events: auto;
   }
 
   .screen-internal {
@@ -360,6 +383,7 @@
     align-items: center;
     justify-content: space-evenly;
     visibility: hidden;
+    pointer-events: auto;
   }
   .flap-left { left: 0; border-radius: 45px 0 0 15px; transform-origin: left; }
   .flap-right { right: 0; border-radius: 0 45px 15px 0; transform-origin: right; }
@@ -400,6 +424,7 @@
     gap: 12px;
     z-index: 15;
     position: relative;
+    pointer-events: auto;
   }
 
   .volume-container {
@@ -409,8 +434,9 @@
     align-items: center;
     padding: 0 5px;
     margin-bottom: 5px;
+    pointer-events: auto;
   }
-  input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+  input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; pointer-events: auto; }
   input[type=range]::-webkit-slider-runnable-track {
     width: 100%;
     height: 4px;
@@ -446,6 +472,7 @@
     cursor: pointer;
     box-shadow: 0 4px 0 #000;
     transition: 0.2s;
+    pointer-events: auto;
   }
   .n-key:active { transform: translateY(4px); box-shadow: 0 0 0 #000; }
   .n-key span {
@@ -469,6 +496,7 @@
     cursor: pointer;
     z-index: 30;
     box-shadow: 0 0 15px rgba(153, 0, 0, 0.5);
+    pointer-events: auto;
   }
 
   .album-cover {
@@ -493,7 +521,6 @@
     box-shadow: 0 0 10px var(--nokia-rainbow);
   }
 
-  /* Scroller CSS fluttuante in basso a destra (come gli smile di sinistra) */
   .right-scroller-wrap {
     position: absolute;
     left: 12px;
@@ -538,10 +565,11 @@
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.84);
-    z-index: 10000;
+    z-index: 1000000;
     align-items: center;
     justify-content: center;
     padding: 14px;
+    pointer-events: auto;
   }
   .game-overlay.open { display: flex; }
 
@@ -556,6 +584,7 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    pointer-events: auto;
   }
 
   .win-bar {
@@ -579,6 +608,7 @@
     font-size: 11px;
     font-weight: 800;
     cursor: pointer;
+    pointer-events: auto;
   }
 
   .win-content {
@@ -589,12 +619,14 @@
     align-items: center;
     justify-content: center;
     overflow: auto;
+    pointer-events: auto;
   }
 
-  #hanoiBox, #memoryBox, #fifteenBox, #lightsBox, #trisBox {
+  .game-stage {
     display: none;
     flex-direction: column;
     align-items: center;
+    width: 100%;
   }
 
   .hanoi-rules { font-size: 12px; color: #bbb; text-align: center; margin-bottom: 8px; }
@@ -635,19 +667,33 @@
   .tris-cell.x { color: #00e676; }
   .tris-cell.o { color: #ff5252; }
 
-  .action-btn { margin-top: 14px; padding: 9px 18px; border: none; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; }
+  .dj-canvas { border: 2px solid #ff4b6e; border-radius: 10px; background: #090d16; cursor: pointer; }
+  .bj-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .bj-card { background: #1c2436; border: 1px solid #6ff0e0; border-radius: 8px; padding: 8px 12px; font-weight: 800; font-size: 15px; }
+  #animalesGrid { display: grid; grid-template-columns: repeat(4, 68px); gap: 8px; background: #1c2230; padding: 12px; border-radius: 10px; }
+  .ani-cell { width: 68px; height: 68px; border-radius: 8px; background: #2a3346; display: flex; align-items: center; justify-content: center; font-size: 28px; cursor: pointer; border: 2px solid transparent; }
+  .ani-cell.sel { border-color: #ffd24d; background: #3a4763; }
+  .ani-cell.done { background: #245c3b; border-color: #00e676; cursor: default; }
+  #bingoBoard { display: grid; grid-template-columns: repeat(5, 48px); gap: 6px; background: #1c2230; padding: 10px; border-radius: 10px; margin-top: 8px; }
+  .bingo-num { width: 48px; height: 42px; border-radius: 6px; background: #293245; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .bingo-num.hit { background: #e91e63; color: #fff; }
+  .billiards-canvas { border: 3px solid #1e7f4b; border-radius: 12px; background: #0f5132; cursor: pointer; }
+  #bomberGrid { display: grid; grid-template-columns: repeat(7, 42px); gap: 4px; background: #181d28; padding: 10px; border-radius: 10px; }
+  .bomb-cell { width: 42px; height: 42px; border-radius: 6px; background: #242b3b; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; }
+  .bomb-cell.wall { background: #4a5568; cursor: default; }
+  .bomb-cell.box { background: #8d5524; }
+  .bomb-cell.blast { background: #ff5252; }
+
+  .action-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .action-btn { padding: 8px 14px; border: none; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; pointer-events: auto; }
 </style>
 </head>
 <body>
 
 <!-- RETTANGOLO SINISTRO (286x520) -->
 <div class="panel-left">
-  <div class="avatars" id="avatarsBar"></div>
   <div class="brand">DIABLO <span>GAMES 5</span></div>
-  <div class="selected-game" id="selectedLabel">Gioco: Hanoi</div>
-
-  <button type="button" class="btn-play-top" id="openBtn">▶ APRI GIOCO</button>
-  <div class="status" id="statusMsg"></div>
+  <div class="selected-game" id="selectedLabel">Gioco: Flappy DJ</div>
 
   <div class="field-box" id="nickBox">
     <span>👤</span>
@@ -658,6 +704,11 @@
     <span>🔑</span>
     <input type="password" id="passInput" class="input-field" placeholder="Password" autocomplete="off">
   </div>
+
+  <button type="button" id="btn-apri-gioco">▶ APRI GIOCO</button>
+  <div class="status" id="statusMsg"></div>
+
+  <div class="games-grid" id="gamesGrid"></div>
 </div>
 
 <!-- RETTANGOLO DESTRO (286x520): SOLO UN NOKIA COLLEGATO AL TUO SERVER -->
@@ -667,11 +718,11 @@
       <div class="screw s-tl"></div><div class="screw s-tr"></div>
       <div class="screw s-bl"></div><div class="screw s-br"></div>
 
-      <div class="woofer-flap flap-left" onclick="toggleNokia()">
+      <div class="woofer-flap flap-left" id="flapLeft">
         <div class="woofer-cone w-vib"><div class="woofer-core"></div></div>
         <div class="woofer-cone w-vib"><div class="woofer-core"></div></div>
       </div>
-      <div class="woofer-flap flap-right" onclick="toggleNokia()">
+      <div class="woofer-flap flap-right" id="flapRight">
         <div class="woofer-cone w-vib"><div class="woofer-core"></div></div>
         <div class="woofer-cone w-vib"><div class="woofer-core"></div></div>
       </div>
@@ -687,19 +738,19 @@
           <div class="volume-container">
             <input type="range" id="volControl" min="0" max="1" step="0.1" value="0.5">
           </div>
-          <div class="n-key" onclick="showNokiaInfo(1)">1<span>OROSCOPO</span></div>
-          <div class="n-key" onclick="showNokiaInfo(2)">2<span>CITTA</span></div>
-          <div class="n-key" onclick="showNokiaInfo(3)">3<span>DATA</span></div>
-          <div class="n-key" onclick="showNokiaInfo(4)">4<span>HISTORY</span></div>
-          <div class="n-key" onclick="showNokiaInfo(5)">5<span>RADIO</span></div>
-          <div class="n-key" onclick="showNokiaInfo(6)">6<span>EQ</span></div>
-          <div class="n-key" onclick="toggleBoom()">7<span>BOOM</span></div>
-          <div class="n-key" onclick="toggleGhost()">8<span>GHOST</span></div>
-          <div class="n-key" onclick="toggleTurbo()">9<span>TURBO</span></div>
+          <div class="n-key" data-nokia-info="1">1<span>OROSCOPO</span></div>
+          <div class="n-key" data-nokia-info="2">2<span>CITTA</span></div>
+          <div class="n-key" data-nokia-info="3">3<span>DATA</span></div>
+          <div class="n-key" data-nokia-info="4">4<span>HISTORY</span></div>
+          <div class="n-key" data-nokia-info="5">5<span>RADIO</span></div>
+          <div class="n-key" data-nokia-info="6">6<span>EQ</span></div>
+          <div class="n-key" id="keyBoom">7<span>BOOM</span></div>
+          <div class="n-key" id="keyGhost">8<span>GHOST</span></div>
+          <div class="n-key" id="keyTurbo">9<span>TURBO</span></div>
           <div class="n-key" style="opacity:0.4">*</div>
-          <div class="n-key" onclick="resetNokia()">0<span>RESET</span></div>
+          <div class="n-key" id="keyReset">0<span>RESET</span></div>
           <div class="n-key" style="opacity:0.4">#</div>
-          <div class="btn-red-mini" onclick="toggleNokia()"></div>
+          <div class="btn-red-mini" id="btnRedMini"></div>
         </div>
       </div>
     </div>
@@ -714,12 +765,72 @@
 <div class="game-overlay" id="gameOverlay">
   <div class="game-window">
     <div class="win-bar">
-      <span id="winTitle">Torre di Hanoi</span>
+      <span id="winTitle">Flappy DJ</span>
       <span id="winPlayer" style="color:#6ff0e0; font-size:11px;"></span>
       <button type="button" class="close-win-btn" id="closeWinBtn">✕ Chiudi</button>
     </div>
     <div class="win-content">
-      <div id="hanoiBox">
+      <div id="flappyBox" class="game-stage">
+        <div style="font-size:12px; color:#ffd24d; font-weight:800; margin-bottom:6px;">Punti: <span id="flappyScore">0</span> • Clicca o premi Spazio per volare!</div>
+        <canvas id="flappyCanvas" width="380" height="320" class="dj-canvas"></canvas>
+        <div class="action-row">
+          <button type="button" class="action-btn" style="background:#ff4b6e; color:#fff;" onclick="resetFlappy()">Nuovo Volo</button>
+        </div>
+      </div>
+
+      <div id="blackjackBox" class="game-stage">
+        <div id="bjStatus" style="font-size:13px; color:#ffe699; font-weight:800; margin-bottom:6px;">Fai 21 o avvicinati senza sballare!</div>
+        <div style="font-size:12px; color:#aaa;">Banco (<span id="bjDealerSum">0</span>)</div>
+        <div class="bj-row" id="bjDealerCards"></div>
+        <div style="font-size:12px; color:#6ff0e0;">Tu (<span id="bjPlayerSum">0</span>)</div>
+        <div class="bj-row" id="bjPlayerCards"></div>
+        <div class="action-row">
+          <button type="button" class="action-btn" style="background:#00e676; color:#111;" onclick="bjHit()">Pesca Carta</button>
+          <button type="button" class="action-btn" style="background:#ffca28; color:#111;" onclick="bjStand()">Stai</button>
+          <button type="button" class="action-btn" style="background:#ff7ad9; color:#111;" onclick="resetBlackjack()">Nuova Mano</button>
+        </div>
+      </div>
+
+      <div id="animalesBox" class="game-stage">
+        <div id="aniStatus" style="font-size:13px; color:#ffd24d; font-weight:800; margin-bottom:8px;">Abbina tutte le coppie di animali!</div>
+        <div id="animalesGrid"></div>
+        <div class="action-row">
+          <button type="button" class="action-btn" style="background:#4caf50; color:#fff;" onclick="initAnimales()">Ricomincia</button>
+        </div>
+      </div>
+
+      <div id="bingoBox" class="game-stage">
+        <div style="font-size:13px; color:#6ff0e0; font-weight:800;">Numero estratto: <span id="bingoDraw" style="color:#ffd24d; font-size:16px;">--</span></div>
+        <div style="font-size:11px; color:#bbb; margin-top:2px;">Segna i numeri sulla cartella (5 di fila per vincere)</div>
+        <div id="bingoBoard"></div>
+        <div class="action-row">
+          <button type="button" class="action-btn" style="background:#e91e63; color:#fff;" onclick="drawBingoNumber()">Estrai Numero</button>
+          <button type="button" class="action-btn" style="background:#6ff0e0; color:#111;" onclick="initBingo()">Nuova Cartella</button>
+        </div>
+      </div>
+
+      <div id="bilharBox" class="game-stage">
+        <div id="bilharStatus" style="font-size:12px; color:#ffd24d; font-weight:800; margin-bottom:6px;">Clicca sul tavolo per lanciare la bianca verso una biglia!</div>
+        <canvas id="bilharCanvas" width="420" height="240" class="billiards-canvas"></canvas>
+        <div class="action-row">
+          <button type="button" class="action-btn" style="background:#6ff0e0; color:#111;" onclick="resetBilhar()">Reset Tavolo</button>
+        </div>
+      </div>
+
+      <div id="bomberBox" class="game-stage">
+        <div id="bomberStatus" style="font-size:12px; color:#ff9a7a; font-weight:800; margin-bottom:6px;">Muovi il player con Frecce e premi Spazio per piazzare una bomba!</div>
+        <div id="bomberGrid"></div>
+        <div class="action-row">
+          <button type="button" class="action-btn" style="background:#ff9800; color:#111;" onclick="moveBomber(0,-1)">↑</button>
+          <button type="button" class="action-btn" style="background:#ff9800; color:#111;" onclick="moveBomber(0,1)">↓</button>
+          <button type="button" class="action-btn" style="background:#ff9800; color:#111;" onclick="moveBomber(-1,0)">←</button>
+          <button type="button" class="action-btn" style="background:#ff9800; color:#111;" onclick="moveBomber(1,0)">→</button>
+          <button type="button" class="action-btn" style="background:#ff5252; color:#fff;" onclick="placeBomb()">💣 Bomba</button>
+          <button type="button" class="action-btn" style="background:#6ff0e0; color:#111;" onclick="initBomber()">Reset</button>
+        </div>
+      </div>
+
+      <div id="hanoiBox" class="game-stage">
         <div class="hanoi-rules">Sposta tutti i blocchi dalla <b>Colonna 1</b> alla <b>Colonna 3</b>.<br>Regola: Non mettere un blocco più grande su uno più piccolo!</div>
         <div id="hanoiInfo">Mosse effettuate: <span id="hanoiMoves">0</span></div>
         <div id="hanoiBoard">
@@ -739,23 +850,23 @@
         <button type="button" class="action-btn" style="background:#ffca28; color:#111;" onclick="resetHanoi()">Ricomincia</button>
       </div>
 
-      <div id="memoryBox">
+      <div id="memoryBox" class="game-stage">
         <div id="memoryGrid"></div>
         <button type="button" class="action-btn" style="background:#ff9800; color:#111;" onclick="initMemory()">Ricomincia</button>
       </div>
 
-      <div id="fifteenBox">
+      <div id="fifteenBox" class="game-stage">
         <div id="fifteenBoard"></div>
         <button type="button" class="action-btn" style="background:#00bcd4; color:#111;" onclick="shuffle15()">Mischia</button>
       </div>
 
-      <div id="lightsBox">
+      <div id="lightsBox" class="game-stage">
         <div style="font-size:13px; color:#ccc; margin-bottom:10px;">Spegni tutti i quadrati per vincere!</div>
         <div id="lightsBoard"></div>
         <button type="button" class="action-btn" style="background:#e91e63; color:#fff;" onclick="newLights()">Nuova Partita</button>
       </div>
 
-      <div id="trisBox">
+      <div id="trisBox" class="game-stage">
         <div id="trisStatus">Tocca a te (X)</div>
         <div id="trisBoard"></div>
         <button type="button" class="action-btn" style="background:#00e676; color:#111;" onclick="resetTris()">Nuova Partita</button>
@@ -764,31 +875,38 @@
   </div>
 </div>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
   const games = [
-    { id: 'hanoi', short: 'Hanoi', name: 'Torre di Hanoi', color: '#ffca28' },
-    { id: 'memory', short: 'Memory', name: 'Memory Match', color: '#ff9800' },
-    { id: 'fifteen', short: '15', name: 'Gioco del 15', color: '#00bcd4' },
-    { id: 'lights', short: 'Lights', name: 'Lights Out', color: '#e91e63' },
-    { id: 'tris', short: 'Tris', name: 'Tris vs CPU', color: '#00e676' }
+    { id: 'flappy', short: 'Flappy DJ', name: 'Flappy DJ', icon: '🎧', color: '#ff4b6e' },
+    { id: 'blackjack', short: '21', name: 'Gioco del 21', icon: '🃏', color: '#00e676' },
+    { id: 'memory', short: 'Memória', name: 'Memória Match', icon: '🧠', color: '#ff9800' },
+    { id: 'animales', short: 'Animales', name: 'Animales Match', icon: '🐸', color: '#8bc34a' },
+    { id: 'bingo', short: 'Bingo', name: 'Bingo Live', icon: '🎱', color: '#e91e63' },
+    { id: 'bilhar', short: 'Bilhar', name: 'Bilhar Club', icon: '🎱', color: '#00bcd4' },
+    { id: 'bomber', short: 'Bomber Blast', name: 'Bomber Blast', icon: '💣', color: '#ff5252', fullRow: true },
+    { id: 'hanoi', short: 'Hanoi', name: 'Torre di Hanoi', icon: '🗼', color: '#ffca28' },
+    { id: 'fifteen', short: '15', name: 'Gioco del 15', icon: '🔢', color: '#6ff0e0' },
+    { id: 'lights', short: 'Lights', name: 'Lights Out', icon: '💡', color: '#b38cff' },
+    { id: 'tris', short: 'Tris', name: 'Tris vs CPU', icon: '❌', color: '#ffe27a' }
   ];
 
   let selectedId = games[0].id;
-  const avatarsBar = document.getElementById('avatarsBar');
+  const gamesGrid = document.getElementById('gamesGrid');
   const selectedLabel = document.getElementById('selectedLabel');
-  const openBtn = document.getElementById('openBtn');
-  const closeWinBtn = document.getElementById('closeWinBtn');
   const statusMsg = document.getElementById('statusMsg');
-  const nickBox = document.getElementById('nickBox');
   const nickInput = document.getElementById('nickInput');
-  const passBox = document.getElementById('passBox');
   const passInput = document.getElementById('passInput');
   const gameOverlay = document.getElementById('gameOverlay');
   const winTitle = document.getElementById('winTitle');
   const winPlayer = document.getElementById('winPlayer');
 
   const boxes = {
+    flappy: document.getElementById('flappyBox'),
+    blackjack: document.getElementById('blackjackBox'),
+    animales: document.getElementById('animalesBox'),
+    bingo: document.getElementById('bingoBox'),
+    bilhar: document.getElementById('bilharBox'),
+    bomber: document.getElementById('bomberBox'),
     hanoi: document.getElementById('hanoiBox'),
     memory: document.getElementById('memoryBox'),
     fifteen: document.getElementById('fifteenBox'),
@@ -796,65 +914,52 @@
     tris: document.getElementById('trisBox')
   };
 
-  function faceSvg(color) {
-    return `
-      <svg viewBox="0 0 80 80" width="100%" height="100%">
-        <path d="M16 76 C16 58, 64 58, 64 76" fill="#18181b"/>
-        <circle cx="40" cy="40" r="17" fill="#8d5524"/>
-        <path d="M22 36 C22 17, 58 17, 58 36" fill="none" stroke="#ffffff" stroke-width="5"/>
-        <rect x="18" y="32" width="6" height="13" rx="3" fill="${color}"/>
-        <rect x="56" y="32" width="6" height="13" rx="3" fill="${color}"/>
-        <circle cx="34" cy="39" r="2.2" fill="#111"/>
-        <circle cx="46" cy="39" r="2.2" fill="#111"/>
-        <path d="M34 46 Q40 51 46 46" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-      </svg>
-    `;
-  }
-
   function selectGame(id) {
     selectedId = id;
     const g = games.find(x => x.id === id) || games[0];
     selectedLabel.textContent = `Gioco: ${g.short}`;
     statusMsg.textContent = '';
-    renderSmiles();
+    renderGamesGrid();
   }
 
-  function renderSmiles() {
-    avatarsBar.innerHTML = games.map((g, idx) => `
-      <div class="face-item">
-        <button
-          type="button"
-          class="face-btn ${g.id === selectedId ? 'selected' : ''}"
-          style="background: radial-gradient(circle at 30% 30%, ${g.color}, #1e1e26); animation-delay: ${idx * 0.22}s;"
-          title="${g.name}"
-          onclick="selectGame('${g.id}')"
-        >${faceSvg(g.color)}</button>
-        <span class="face-label">${g.short}</span>
-      </div>
+  function renderGamesGrid() {
+    gamesGrid.innerHTML = games.map((g, idx) => `
+      <button
+        type="button"
+        class="game-chip ${g.id === selectedId ? 'selected' : ''} ${g.fullRow ? 'full-row' : ''}"
+        style="animation-delay: ${(idx % 5) * 0.18}s;"
+        data-game-id="${g.id}"
+      >
+        <span class="game-dot" style="background: radial-gradient(circle at 30% 30%, ${g.color}, #181820);">${g.icon}</span>
+        <span>${g.short}</span>
+      </button>
     `).join('');
   }
 
-  function bindFocus(box, input) {
-    ['pointerdown', 'mousedown', 'click'].forEach(evt => {
-      box.addEventListener(evt, (e) => {
-        if (e.target !== input) e.preventDefault();
-        input.focus({ preventScroll: true });
-      });
-    });
+  function stopBackgroundLoops() {
+    clearInterval(flappyTimer);
+    flappyTimer = null;
+    clearInterval(bilharTimer);
+    bilharTimer = null;
   }
-  bindFocus(nickBox, nickInput);
-  bindFocus(passBox, passInput);
 
   function openBigGame(id, nick) {
+    stopBackgroundLoops();
     const g = games.find(x => x.id === id) || games[0];
     winTitle.textContent = g.name;
     winPlayer.textContent = `Nick: ${nick}`;
-    gameOverlay.classList.add('open');
+    $(gameOverlay).addClass('open').show();
 
     Object.keys(boxes).forEach(k => {
       boxes[k].style.display = (k === id) ? 'flex' : 'none';
     });
 
+    if (id === 'flappy') resetFlappy();
+    if (id === 'blackjack') resetBlackjack();
+    if (id === 'animales') initAnimales();
+    if (id === 'bingo') initBingo();
+    if (id === 'bilhar') resetBilhar();
+    if (id === 'bomber') initBomber();
     if (id === 'hanoi') resetHanoi();
     if (id === 'memory') initMemory();
     if (id === 'fifteen') shuffle15();
@@ -862,25 +967,34 @@
     if (id === 'tris') resetTris();
   }
 
-  openBtn.addEventListener('click', () => {
-    const nick = nickInput.value.trim();
-    const pass = passInput.value.trim();
+  $(document).on('click', '.game-chip', function(e) {
+    e.stopPropagation();
+    const id = $(this).data('game-id');
+    if (id) selectGame(String(id));
+  });
+
+  $('#btn-apri-gioco').on('click', function(e) {
+    e.stopPropagation();
+    const nick = $(nickInput).val().trim();
+    const pass = $(passInput).val().trim();
     if (!nick) {
-      statusMsg.textContent = 'Inserisci il nick.';
+      $(statusMsg).text('Inserisci il nick.');
       nickInput.focus();
       return;
     }
     if (!pass) {
-      statusMsg.textContent = 'Inserisci la password.';
+      $(statusMsg).text('Inserisci la password.');
       passInput.focus();
       return;
     }
-    statusMsg.textContent = '';
+    $(statusMsg).text('');
     openBigGame(selectedId, nick);
   });
 
-  closeWinBtn.addEventListener('click', () => {
-    gameOverlay.classList.remove('open');
+  $('#closeWinBtn').on('click', function(e) {
+    e.stopPropagation();
+    stopBackgroundLoops();
+    $(gameOverlay).removeClass('open').hide();
   });
 
   // --- NOKIA SINGOLO A DESTRA ---
@@ -902,7 +1016,7 @@
     "Spinta decisiva in arrivo: chiudi una scelta rimandata.",
     "Nuovo contatto interessante: tieni aperto il dialogo.",
     "Ritmo alto e idee chiare: ottima giornata per creare.",
-    "Equilibrio e calma: non farti trascinare dalle fretta.",
+    "Equilibrio e calma: non farti trascinare dalla fretta.",
     "Intuito forte sul lavoro e sui progetti personali.",
     "Energia in crescita: momento ideale per metterti in gioco."
   ];
@@ -917,8 +1031,7 @@
   }
 
   function renderInfoBox(tag, mainText, subText) {
-    const layer = $('.info-layer');
-    layer.html(
+    $('.info-layer').html(
       `<div class="info-tag">${tag}</div>` +
       `<div class="info-main">${mainText}</div>` +
       `<div class="info-sub">${subText || ''}</div>`
@@ -1038,10 +1151,8 @@
   }
 
   function showNokiaInfo(num) {
-    const layer = $('.info-layer');
     $('.eq-visualizer').hide();
     eqMode = false;
-    layer.hide();
 
     switch (num) {
       case 1: {
@@ -1135,6 +1246,21 @@
     }
   }
 
+  $('#flapLeft, #flapRight, #btnRedMini').on('click', function(e) {
+    e.stopPropagation();
+    toggleNokia();
+  });
+
+  $(document).on('click', '[data-nokia-info]', function(e) {
+    e.stopPropagation();
+    showNokiaInfo(Number($(this).attr('data-nokia-info')));
+  });
+
+  $('#keyBoom').on('click', function(e) { e.stopPropagation(); toggleBoom(); });
+  $('#keyGhost').on('click', function(e) { e.stopPropagation(); toggleGhost(); });
+  $('#keyTurbo').on('click', function(e) { e.stopPropagation(); toggleTurbo(); });
+  $('#keyReset').on('click', function(e) { e.stopPropagation(); resetNokia(); });
+
   function setupVisualizer() {
     analyser = audioCtx.createAnalyser();
     const src = audioCtx.createMediaElementSource(aud);
@@ -1187,7 +1313,429 @@
 
   clockTimer = setInterval(refreshActiveLiveInfo, 1000);
 
-  // --- GIOCHI ---
+  // --- 1. FLAPPY DJ ---
+  const flappyCanvas = document.getElementById('flappyCanvas');
+  const fCtx = flappyCanvas.getContext('2d');
+  let flappyTimer = null, djY = 150, djVy = 0, pipes = [], flappyScore = 0, flappyOver = false;
+
+  function flapJump() {
+    if (!gameOverlay.classList.contains('open') || selectedId !== 'flappy') return;
+    if (flappyOver) { resetFlappy(); return; }
+    djVy = -6.2;
+  }
+
+  flappyCanvas.addEventListener('pointerdown', flapJump);
+
+  function resetFlappy() {
+    clearInterval(flappyTimer);
+    djY = 150; djVy = 0; pipes = []; flappyScore = 0; flappyOver = false;
+    document.getElementById('flappyScore').textContent = '0';
+    pipes.push({ x: 380, gapY: 130, passed: false });
+    flappyTimer = setInterval(stepFlappy, 24);
+  }
+
+  function stepFlappy() {
+    fCtx.clearRect(0, 0, flappyCanvas.width, flappyCanvas.height);
+    djVy += 0.36;
+    djY += djVy;
+
+    if (pipes.length === 0 || pipes[pipes.length - 1].x < 210) {
+      const gapY = 75 + Math.random() * 140;
+      pipes.push({ x: 380, gapY, passed: false });
+    }
+
+    const gapSize = 86;
+    for (let i = pipes.length - 1; i >= 0; i--) {
+      const p = pipes[i];
+      p.x -= 3.2;
+
+      fCtx.fillStyle = '#ff4b6e';
+      fCtx.fillRect(p.x, 0, 36, p.gapY - gapSize / 2);
+      fCtx.fillRect(p.x, p.gapY + gapSize / 2, 36, flappyCanvas.height);
+
+      if (!p.passed && p.x + 36 < 70) {
+        p.passed = true;
+        flappyScore++;
+        document.getElementById('flappyScore').textContent = String(flappyScore);
+      }
+
+      if (70 + 13 > p.x && 70 - 13 < p.x + 36) {
+        if (djY - 13 < p.gapY - gapSize / 2 || djY + 13 > p.gapY + gapSize / 2) {
+          flappyOver = true;
+        }
+      }
+
+      if (p.x < -45) pipes.splice(i, 1);
+    }
+
+    if (djY < 14 || djY > flappyCanvas.height - 14) flappyOver = true;
+
+    fCtx.fillStyle = '#ffd24d';
+    fCtx.beginPath();
+    fCtx.arc(70, djY, 13, 0, Math.PI * 2);
+    fCtx.fill();
+    fCtx.strokeStyle = '#6ff0e0';
+    fCtx.lineWidth = 3;
+    fCtx.beginPath();
+    fCtx.arc(70, djY, 15, Math.PI, 0);
+    fCtx.stroke();
+
+    if (flappyOver) {
+      clearInterval(flappyTimer);
+      fCtx.fillStyle = 'rgba(0,0,0,0.72)';
+      fCtx.fillRect(0, 120, 380, 76);
+      fCtx.fillStyle = '#ff8a80';
+      fCtx.font = 'bold 18px Poppins, sans-serif';
+      fCtx.textAlign = 'center';
+      fCtx.fillText(`GAME OVER • Punti: ${flappyScore}`, 190, 152);
+      fCtx.fillStyle = '#ffe699';
+      fCtx.font = '12px Poppins, sans-serif';
+      fCtx.fillText('Clicca per riprovare', 190, 176);
+    }
+  }
+
+  // --- 2. GIOCO DEL 21 (BLACKJACK) ---
+  const cardRanks = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+  const cardSuits = ['♠','♥','♦','♣'];
+  let bjDeck = [], bjPlayer = [], bjDealer = [], bjOver = false;
+
+  function drawBjCard() {
+    if (!bjDeck.length) {
+      bjDeck = [];
+      for (const s of cardSuits) for (const r of cardRanks) bjDeck.push({ r, s });
+      bjDeck.sort(() => Math.random() - 0.5);
+    }
+    return bjDeck.pop();
+  }
+
+  function calcBjSum(hand) {
+    let sum = 0, aces = 0;
+    for (const c of hand) {
+      if (c.r === 'A') { sum += 11; aces++; }
+      else if (['K','Q','J'].includes(c.r)) sum += 10;
+      else sum += parseInt(c.r, 10);
+    }
+    while (sum > 21 && aces > 0) { sum -= 10; aces--; }
+    return sum;
+  }
+
+  function renderBlackjack(revealDealer) {
+    const pSum = calcBjSum(bjPlayer);
+    const dShown = revealDealer ? bjDealer : bjDealer.slice(0, 1);
+    const dSum = calcBjSum(dShown);
+    document.getElementById('bjPlayerSum').textContent = String(pSum);
+    document.getElementById('bjDealerSum').textContent = revealDealer ? String(calcBjSum(bjDealer)) : `${dSum}+?`;
+    document.getElementById('bjPlayerCards').innerHTML = bjPlayer.map(c => `<div class="bj-card">${c.r}${c.s}</div>`).join('');
+    document.getElementById('bjDealerCards').innerHTML = revealDealer
+      ? bjDealer.map(c => `<div class="bj-card">${c.r}${c.s}</div>`).join('')
+      : `<div class="bj-card">${bjDealer[0].r}${bjDealer[0].s}</div><div class="bj-card">🂠</div>`;
+  }
+
+  function resetBlackjack() {
+    bjDeck = []; bjOver = false;
+    bjPlayer = [drawBjCard(), drawBjCard()];
+    bjDealer = [drawBjCard(), drawBjCard()];
+    document.getElementById('bjStatus').textContent = 'Tocca a te: Pesca Carta o Stai.';
+    renderBlackjack(false);
+    if (calcBjSum(bjPlayer) === 21) bjStand();
+  }
+
+  function bjHit() {
+    if (bjOver) return;
+    bjPlayer.push(drawBjCard());
+    const pSum = calcBjSum(bjPlayer);
+    renderBlackjack(false);
+    if (pSum > 21) {
+      bjOver = true;
+      renderBlackjack(true);
+      document.getElementById('bjStatus').textContent = `Hai sballato (${pSum})! Vince il banco.`;
+    } else if (pSum === 21) {
+      bjStand();
+    }
+  }
+
+  function bjStand() {
+    if (bjOver) return;
+    bjOver = true;
+    while (calcBjSum(bjDealer) < 17) bjDealer.push(drawBjCard());
+    renderBlackjack(true);
+    const pSum = calcBjSum(bjPlayer), dSum = calcBjSum(bjDealer);
+    if (dSum > 21 || pSum > dSum) document.getElementById('bjStatus').textContent = `Hai vinto! (${pSum} vs ${dSum})`;
+    else if (pSum < dSum) document.getElementById('bjStatus').textContent = `Ha vinto il banco (${dSum} vs ${pSum})`;
+    else document.getElementById('bjStatus').textContent = `Pareggio (${pSum} - ${dSum})`;
+  }
+
+  // --- 3. ANIMALES ---
+  const aniPool = ['🐶','🐱','🦊','🐼','🦁','🐸','🐵','🦄'];
+  const animalesGrid = document.getElementById('animalesGrid');
+  let aniPick = null, aniLock = false;
+
+  function initAnimales() {
+    animalesGrid.innerHTML = ''; aniPick = null; aniLock = false;
+    document.getElementById('aniStatus').textContent = 'Abbina tutte le coppie di animali!';
+    const cards = [...aniPool, ...aniPool].sort(() => Math.random() - 0.5);
+    cards.forEach(emoji => {
+      const el = document.createElement('div');
+      el.className = 'ani-cell';
+      el.textContent = emoji;
+      el.dataset.emoji = emoji;
+      el.onclick = () => {
+        if (aniLock || el.classList.contains('done') || el === aniPick) return;
+        if (!aniPick) {
+          aniPick = el;
+          el.classList.add('sel');
+        } else {
+          if (aniPick.dataset.emoji === el.dataset.emoji) {
+            aniPick.classList.remove('sel');
+            aniPick.classList.add('done');
+            el.classList.add('done');
+            aniPick = null;
+            if (animalesGrid.querySelectorAll('.ani-cell:not(.done)').length === 0) {
+              document.getElementById('aniStatus').textContent = 'Completato! Tutti gli animali abbinati!';
+            }
+          } else {
+            aniLock = true;
+            el.classList.add('sel');
+            const prev = aniPick;
+            setTimeout(() => {
+              prev.classList.remove('sel');
+              el.classList.remove('sel');
+              aniPick = null;
+              aniLock = false;
+            }, 500);
+          }
+        }
+      };
+      animalesGrid.appendChild(el);
+    });
+  }
+
+  // --- 4. BINGO ---
+  const bingoBoard = document.getElementById('bingoBoard');
+  let bingoDrawn = [];
+
+  function initBingo() {
+    bingoDrawn = [];
+    document.getElementById('bingoDraw').textContent = '--';
+    const pool = [...Array(75).keys()].map(n => n + 1).sort(() => Math.random() - 0.5).slice(0, 25);
+    bingoBoard.innerHTML = '';
+    pool.forEach((num, idx) => {
+      const el = document.createElement('div');
+      el.className = 'bingo-num';
+      if (idx === 12) {
+        el.textContent = '★';
+        el.classList.add('hit');
+      } else {
+        el.textContent = String(num);
+        el.onclick = () => {
+          if (bingoDrawn.includes(num)) el.classList.toggle('hit');
+        };
+      }
+      bingoBoard.appendChild(el);
+    });
+  }
+
+  function drawBingoNumber() {
+    const rem = [...Array(75).keys()].map(n => n + 1).filter(n => !bingoDrawn.includes(n));
+    if (!rem.length) return;
+    const picked = rem[Math.floor(Math.random() * rem.length)];
+    bingoDrawn.push(picked);
+    document.getElementById('bingoDraw').textContent = String(picked);
+  }
+
+  // --- 5. BILHAR ---
+  const bilharCanvas = document.getElementById('bilharCanvas');
+  const bCtx = bilharCanvas.getContext('2d');
+  let bilharTimer = null, cueBall = null, targetBalls = [];
+
+  function resetBilhar() {
+    clearInterval(bilharTimer);
+    cueBall = { x: 105, y: 120, vx: 0, vy: 0, r: 9 };
+    targetBalls = [
+      { x: 280, y: 120, vx: 0, vy: 0, r: 9, color: '#ffd24d', potted: false },
+      { x: 300, y: 108, vx: 0, vy: 0, r: 9, color: '#ff4b6e', potted: false },
+      { x: 300, y: 132, vx: 0, vy: 0, r: 9, color: '#00f2ff', potted: false },
+      { x: 320, y: 96, vx: 0, vy: 0, r: 9, color: '#b38cff', potted: false },
+      { x: 320, y: 120, vx: 0, vy: 0, r: 9, color: '#00e676', potted: false },
+      { x: 320, y: 144, vx: 0, vy: 0, r: 9, color: '#ff9800', potted: false }
+    ];
+    document.getElementById('bilharStatus').textContent = 'Clicca sul tavolo per lanciare la bianca!';
+    bilharTimer = setInterval(stepBilhar, 20);
+  }
+
+  bilharCanvas.addEventListener('pointerdown', (e) => {
+    if (!gameOverlay.classList.contains('open') || selectedId !== 'bilhar') return;
+    const rect = bilharCanvas.getBoundingClientRect();
+    const tx = e.clientX - rect.left;
+    const ty = e.clientY - rect.top;
+    const dx = tx - cueBall.x;
+    const dy = ty - cueBall.y;
+    const dist = Math.hypot(dx, dy) || 1;
+    cueBall.vx = (dx / dist) * 8.5;
+    cueBall.vy = (dy / dist) * 8.5;
+  });
+
+  function stepBilhar() {
+    bCtx.clearRect(0, 0, bilharCanvas.width, bilharCanvas.height);
+
+    const pockets = [[0,0],[210,0],[420,0],[0,240],[210,240],[420,240]];
+    pockets.forEach(([px, py]) => {
+      bCtx.fillStyle = '#07140d';
+      bCtx.beginPath();
+      bCtx.arc(px, py, 15, 0, Math.PI * 2);
+      bCtx.fill();
+    });
+
+    const allBalls = [cueBall, ...targetBalls.filter(b => !b.potted)];
+    allBalls.forEach(b => {
+      b.x += b.vx;
+      b.y += b.vy;
+      b.vx *= 0.985;
+      b.vy *= 0.985;
+      if (Math.abs(b.vx) < 0.04) b.vx = 0;
+      if (Math.abs(b.vy) < 0.04) b.vy = 0;
+
+      if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx); }
+      if (b.x + b.r > bilharCanvas.width) { b.x = bilharCanvas.width - b.r; b.vx = -Math.abs(b.vx); }
+      if (b.y - b.r < 0) { b.y = b.r; b.vy = Math.abs(b.vy); }
+      if (b.y + b.r > bilharCanvas.height) { b.y = bilharCanvas.height - b.r; b.vy = -Math.abs(b.vy); }
+    });
+
+    for (let i = 0; i < allBalls.length; i++) {
+      for (let j = i + 1; j < allBalls.length; j++) {
+        const a = allBalls[i], b = allBalls[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 0 && dist < a.r + b.r) {
+          const nx = dx / dist, ny = dy / dist;
+          const overlap = (a.r + b.r - dist) / 2;
+          a.x -= nx * overlap; a.y -= ny * overlap;
+          b.x += nx * overlap; b.y += ny * overlap;
+          const dvx = b.vx - a.vx, dvy = b.vy - a.vy;
+          const imp = dvx * nx + dvy * ny;
+          if (imp < 0) {
+            a.vx += imp * nx; a.vy += imp * ny;
+            b.vx -= imp * nx; b.vy -= imp * ny;
+          }
+        }
+      }
+    }
+
+    targetBalls.forEach(b => {
+      if (!b.potted && pockets.some(([px, py]) => Math.hypot(b.x - px, b.y - py) < 18)) {
+        b.potted = true;
+      }
+    });
+    if (pockets.some(([px, py]) => Math.hypot(cueBall.x - px, cueBall.y - py) < 18)) {
+      cueBall.x = 105; cueBall.y = 120; cueBall.vx = 0; cueBall.vy = 0;
+    }
+
+    const left = targetBalls.filter(b => !b.potted).length;
+    document.getElementById('bilharStatus').textContent = left === 0
+      ? 'Tutte le biglie imbucate! Grande tiro!'
+      : `Biglie rimaste: ${left} • Clicca per tirare`;
+
+    targetBalls.filter(b => !b.potted).forEach(b => {
+      bCtx.fillStyle = b.color;
+      bCtx.beginPath();
+      bCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      bCtx.fill();
+    });
+
+    bCtx.fillStyle = '#ffffff';
+    bCtx.beginPath();
+    bCtx.arc(cueBall.x, cueBall.y, cueBall.r, 0, Math.PI * 2);
+    bCtx.fill();
+  }
+
+  // --- 6. BOMBER BLAST ---
+  const bomberGrid = document.getElementById('bomberGrid');
+  const B_COLS = 7, B_ROWS = 7;
+  let bMap = [], bPlayer = { x: 1, y: 1 }, bBomb = null, bBlast = [];
+
+  function initBomber() {
+    bMap = [];
+    bPlayer = { x: 1, y: 1 };
+    bBomb = null;
+    bBlast = [];
+    document.getElementById('bomberStatus').textContent = 'Rompi i blocchi marroni con le bombe!';
+    for (let y = 0; y < B_ROWS; y++) {
+      const row = [];
+      for (let x = 0; x < B_COLS; x++) {
+        if (x === 0 || y === 0 || x === B_COLS - 1 || y === B_ROWS - 1 || (x % 2 === 0 && y % 2 === 0)) {
+          row.push('wall');
+        } else if ((x === 1 && y === 1) || (x === 2 && y === 1) || (x === 1 && y === 2)) {
+          row.push('empty');
+        } else {
+          row.push(Math.random() < 0.55 ? 'box' : 'empty');
+        }
+      }
+      bMap.push(row);
+    }
+    renderBomber();
+  }
+
+  function renderBomber() {
+    bomberGrid.innerHTML = '';
+    for (let y = 0; y < B_ROWS; y++) {
+      for (let x = 0; x < B_COLS; x++) {
+        const el = document.createElement('div');
+        const cell = bMap[y][x];
+        const isBlast = bBlast.some(pt => pt.x === x && pt.y === y);
+        el.className = 'bomb-cell' + (cell === 'wall' ? ' wall' : (cell === 'box' ? ' box' : '')) + (isBlast ? ' blast' : '');
+        if (bPlayer.x === x && bPlayer.y === y) el.textContent = '😎';
+        else if (bBomb && bBomb.x === x && bBomb.y === y) el.textContent = '💣';
+        else if (isBlast) el.textContent = '💥';
+        else if (cell === 'box') el.textContent = '📦';
+        bomberGrid.appendChild(el);
+      }
+    }
+  }
+
+  function moveBomber(dx, dy) {
+    if (!gameOverlay.classList.contains('open') || selectedId !== 'bomber') return;
+    const nx = bPlayer.x + dx, ny = bPlayer.y + dy;
+    if (nx < 0 || ny < 0 || nx >= B_COLS || ny >= B_ROWS) return;
+    if (bMap[ny][nx] === 'empty' && !(bBomb && bBomb.x === nx && bBomb.y === ny)) {
+      bPlayer.x = nx; bPlayer.y = ny;
+      renderBomber();
+    }
+  }
+
+  function placeBomb() {
+    if (!gameOverlay.classList.contains('open') || selectedId !== 'bomber' || bBomb) return;
+    const bx = bPlayer.x, by = bPlayer.y;
+    bBomb = { x: bx, y: by };
+    renderBomber();
+    setTimeout(() => {
+      bBomb = null;
+      const dirs = [[0,0],[1,0],[-1,0],[0,1],[0,-1]];
+      bBlast = [];
+      dirs.forEach(([dx, dy]) => {
+        const tx = bx + dx, ty = by + dy;
+        if (tx >= 0 && ty >= 0 && tx < B_COLS && ty < B_ROWS && bMap[ty][tx] !== 'wall') {
+          bBlast.push({ x: tx, y: ty });
+          if (bMap[ty][tx] === 'box') bMap[ty][tx] = 'empty';
+        }
+      });
+      renderBomber();
+      setTimeout(() => { bBlast = []; renderBomber(); }, 350);
+    }, 900);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!gameOverlay.classList.contains('open')) return;
+    if (selectedId === 'flappy' && e.code === 'Space') { e.preventDefault(); flapJump(); }
+    if (selectedId === 'bomber') {
+      if (e.key === 'ArrowUp') { e.preventDefault(); moveBomber(0, -1); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveBomber(0, 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); moveBomber(-1, 0); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); moveBomber(1, 0); }
+      if (e.code === 'Space') { e.preventDefault(); placeBomb(); }
+    }
+  });
+
+  // --- 7. HANOI ---
   let towers = [[4, 3, 2, 1], [], []], selectedPeg = null, hanoiMoves = 0;
   function renderHanoi() {
     for (let i = 0; i < 3; i++) {
@@ -1201,7 +1749,7 @@
         pegEl.appendChild(disk);
       });
     }
-    document.getElementById('hanoiMoves').textContent = hanoiMoves;
+    document.getElementById('hanoiMoves').textContent = String(hanoiMoves);
   }
   function handlePeg(idx) {
     if (selectedPeg === null) {
@@ -1220,6 +1768,7 @@
   }
   function resetHanoi() { towers = [[4, 3, 2, 1], [], []]; selectedPeg = null; hanoiMoves = 0; renderHanoi(); }
 
+  // --- 8. MEMORIA ---
   const memIcons = ['🔥', '⚡', '💎', '⭐', '🍎', '👑'];
   const memGrid = document.getElementById('memoryGrid');
   let memOpen = [], memLock = false;
@@ -1246,6 +1795,7 @@
     });
   }
 
+  // --- 9. GIOCO DEL 15 ---
   let tiles15 = [...Array(15).keys()].map(x => x + 1).concat([0]);
   const board15 = document.getElementById('fifteenBoard');
   function render15() {
@@ -1253,7 +1803,7 @@
     tiles15.forEach((v, idx) => {
       const el = document.createElement('div');
       el.className = 'tile15' + (v === 0 ? ' empty' : '');
-      el.textContent = v !== 0 ? v : '';
+      el.textContent = v !== 0 ? String(v) : '';
       el.onclick = () => {
         const eIdx = tiles15.indexOf(0);
         if (Math.abs(Math.floor(idx / 4) - Math.floor(eIdx / 4)) + Math.abs((idx % 4) - (eIdx % 4)) === 1) {
@@ -1275,6 +1825,7 @@
     render15();
   }
 
+  // --- 10. LIGHTS OUT ---
   let lightsState = Array(16).fill(false);
   const lightsBoard = document.getElementById('lightsBoard');
   function renderLights() {
@@ -1302,6 +1853,7 @@
     renderLights();
   }
 
+  // --- 11. TRIS ---
   let trisState = Array(9).fill(''), trisOver = false;
   const trisBoard = document.getElementById('trisBoard');
   const trisStatus = document.getElementById('trisStatus');
@@ -1337,7 +1889,7 @@
   }
   function resetTris() { trisState = Array(9).fill(''); trisOver = false; trisStatus.textContent = 'Tocca a te (X)'; renderTris(); }
 
-  renderSmiles();
+  renderGamesGrid();
 </script>
 </body>
 </html>
