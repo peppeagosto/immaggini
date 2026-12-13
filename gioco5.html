@@ -139,31 +139,53 @@
     text-overflow: ellipsis;
   }
 
-  .field-box {
-    width: 100%;
-    height: 34px;
-    margin-bottom: 5px;
-    padding: 0 9px;
-    border-radius: 9px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.06);
-    display: flex;
-    align-items: center;
+  /* DUE RETTANGOLINI AFFIANCATI SULLA STESSA RIGA: NOME A SX, PASSW ACCANTO A DX */
+  .login-row {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
     gap: 6px;
+    width: 100%;
+    margin-bottom: 5px;
+    position: relative;
+    z-index: 30;
     pointer-events: auto;
   }
 
-  .input-field {
+  .mini-box {
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 8px;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.09);
+    display: flex;
+    align-items: center;
+    cursor: text;
+    pointer-events: auto;
+  }
+
+  .mini-box:focus-within {
+    border-color: #ffd24d;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 8px rgba(255, 210, 77, 0.4);
+  }
+
+  .mini-input {
     width: 100%;
     height: 100%;
     border: none;
     outline: none;
     background: transparent;
-    color: #f2f2f7;
+    color: #ffffff;
     font-size: 12px;
+    font-weight: 700;
     user-select: text;
     -webkit-user-select: text;
     pointer-events: auto;
+  }
+
+  .mini-input::placeholder {
+    color: rgba(255, 255, 255, 0.65);
+    font-weight: 600;
   }
 
   .status {
@@ -182,6 +204,8 @@
     flex: 1;
     overflow-y: auto;
     padding-right: 2px;
+    position: relative;
+    z-index: 20;
     pointer-events: auto;
   }
 
@@ -207,8 +231,14 @@
     cursor: pointer;
     text-align: left;
     pointer-events: auto;
+    position: relative;
+    z-index: 25;
     transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     animation: floatFace 3s ease-in-out infinite;
+  }
+
+  .game-chip * {
+    pointer-events: none;
   }
 
   .game-chip.full-row {
@@ -490,7 +520,6 @@
     text-transform: uppercase;
   }
 
-  /* Tasto rosso play del Nokia nel rettangolo destro (in alto poco fuori) */
   .btn-red-mini {
     position: absolute;
     top: -14px;
@@ -708,14 +737,14 @@
   <div class="brand">DIABLO <span>GAMES 5</span></div>
   <div class="selected-game" id="selectedLabel">Gioco: Flappy DJ</div>
 
-  <div class="field-box" id="nickBox">
-    <span>👤</span>
-    <input type="text" id="nickInput" class="input-field" placeholder="Nick" autocomplete="off">
-  </div>
-
-  <div class="field-box" id="passBox">
-    <span>🔑</span>
-    <input type="password" id="passInput" class="input-field" placeholder="Password" autocomplete="off">
+  <!-- NOME A SINISTRA E RETTANGOLINO PASSW SUBITO ACCANTO A DESTRA -->
+  <div class="login-row">
+    <div class="mini-box" id="nickBox" onclick="document.getElementById('nickInput').focus()">
+      <input type="text" id="nickInput" class="mini-input" placeholder="Nome" autocomplete="off">
+    </div>
+    <div class="mini-box" id="passBox" onclick="document.getElementById('passInput').focus()">
+      <input type="text" id="passInput" class="mini-input" placeholder="Passw" maxlength="8" autocomplete="off">
+    </div>
   </div>
 
   <div class="status" id="statusMsg"></div>
@@ -928,10 +957,11 @@
   };
 
   function selectGame(id) {
-    selectedId = id;
-    const g = games.find(x => x.id === id) || games[0];
+    if (!id) return;
+    selectedId = String(id);
+    const g = games.find(x => x.id === selectedId) || games[0];
     selectedLabel.textContent = `Gioco: ${g.short}`;
-    statusMsg.textContent = '';
+    statusMsg.textContent = `Selezionato: ${g.short}`;
     renderGamesGrid();
   }
 
@@ -948,6 +978,13 @@
       </button>
     `).join('');
   }
+
+  gamesGrid.addEventListener('click', function(e) {
+    const chip = e.target.closest('.game-chip');
+    if (!chip) return;
+    e.stopPropagation();
+    selectGame(chip.dataset.gameId);
+  });
 
   function stopBackgroundLoops() {
     clearInterval(flappyTimer);
@@ -980,23 +1017,17 @@
     if (id === 'tris') resetTris();
   }
 
-  $(document).on('click', '.game-chip', function(e) {
-    e.stopPropagation();
-    const id = $(this).data('game-id');
-    if (id) selectGame(String(id));
-  });
-
   $('#btn-apri-gioco').on('click', function(e) {
     e.stopPropagation();
     const nick = $(nickInput).val().trim();
     const pass = $(passInput).val().trim();
     if (!nick) {
-      $(statusMsg).text('Inserisci il nick.');
+      $(statusMsg).text('Inserisci il nome.');
       nickInput.focus();
       return;
     }
     if (!pass) {
-      $(statusMsg).text('Inserisci la password.');
+      $(statusMsg).text('Inserisci la passw.');
       passInput.focus();
       return;
     }
