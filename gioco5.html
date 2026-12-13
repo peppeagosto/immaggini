@@ -66,7 +66,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    overflow: visible;
     font-family: 'Share Tech Mono', monospace;
     pointer-events: auto;
     --nokia-rainbow: #00f2ff;
@@ -241,6 +241,7 @@
     transform-origin: center 44%;
     perspective: 2200px;
     pointer-events: auto;
+    overflow: visible;
   }
 
   .nokia-container {
@@ -249,6 +250,7 @@
     height: 720px;
     transform-style: preserve-3d;
     pointer-events: auto;
+    overflow: visible;
   }
 
   .screw {
@@ -299,6 +301,7 @@
     z-index: 10;
     transition: all 0.5s;
     pointer-events: auto;
+    overflow: visible;
   }
 
   .screen-internal {
@@ -425,6 +428,7 @@
     z-index: 15;
     position: relative;
     pointer-events: auto;
+    overflow: visible;
   }
 
   .volume-container {
@@ -483,20 +487,24 @@
     text-transform: uppercase;
   }
 
+  /* Tasto rosso play del Nokia IN ALTO, poco poco fuori dal bordo superiore del rettangolo */
   .btn-red-mini {
     position: absolute;
-    bottom: -35px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 28px;
-    height: 28px;
-    background: radial-gradient(circle, #900, #300);
+    top: -14px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    background: radial-gradient(circle, #ff2a2a, #7a0000);
     border-radius: 50%;
-    border: 2px solid #500;
+    border: 2px solid #ff8a80;
     cursor: pointer;
-    z-index: 30;
-    box-shadow: 0 0 15px rgba(153, 0, 0, 0.5);
+    z-index: 999999;
+    box-shadow: 0 0 16px rgba(255, 42, 42, 0.85), 0 4px 10px rgba(0, 0, 0, 0.9);
     pointer-events: auto;
+    transition: transform 0.15s ease;
+  }
+  .btn-red-mini:active {
+    transform: scale(0.92);
   }
 
   .album-cover {
@@ -713,6 +721,8 @@
 
 <!-- RETTANGOLO DESTRO (286x520): SOLO UN NOKIA COLLEGATO AL TUO SERVER -->
 <div class="panel-right" id="rightPanel">
+  <div class="btn-red-mini" id="btnRedMini" title="Play / Apri Nokia"></div>
+
   <div class="nokia-scaler">
     <div class="nokia-container" id="nokiaBox">
       <div class="screw s-tl"></div><div class="screw s-tr"></div>
@@ -750,7 +760,6 @@
           <div class="n-key" style="opacity:0.4">*</div>
           <div class="n-key" id="keyReset">0<span>RESET</span></div>
           <div class="n-key" style="opacity:0.4">#</div>
-          <div class="btn-red-mini" id="btnRedMini"></div>
         </div>
       </div>
     </div>
