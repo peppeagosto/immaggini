@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -416,12 +417,12 @@
   }
 
   /* ==========================================
-     COLONNA DESTRA: MISURE ORIGINALI + SCENDE PIÙ GIÙ
+     COLONNA DESTRA: RETTANGOLO NOKIA PIÙ IN GIÙ E TASTO ROSSO VISIBILE
   ========================================== */
   .panel-right {
     width: 256px;
-    min-height: 454px;
-    margin-top: 62px;
+    min-height: 462px;
+    margin-top: 68px;
     border-radius: 16px;
     border: 2px solid #05d9e8;
     background: linear-gradient(170deg, rgba(16, 22, 42, 0.97), rgba(28, 12, 36, 0.99));
@@ -430,7 +431,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: 8px 8px 34px 8px;
+    padding: 12px 8px 34px 8px;
     position: relative;
     overflow: hidden;
     flex-shrink: 0;
@@ -441,22 +442,25 @@
 
   .right-top-controls {
     width: 100%;
+    min-height: 28px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 5px;
-    z-index: 30;
+    z-index: 35;
   }
 
   .btn-red-mini {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     background: radial-gradient(circle, #ff2a2a, #7a0000);
     border-radius: 50%;
     border: 2px solid #ff8a80;
     cursor: pointer;
     box-shadow: 0 0 12px rgba(255, 42, 42, 0.9), 0 2px 6px rgba(0, 0, 0, 0.95);
     transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    flex-shrink: 0;
   }
   .btn-red-mini.playing {
     background: radial-gradient(circle, #00e676, #006938);
@@ -524,7 +528,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: -2px;
+    margin-top: 2px;
     position: relative;
     z-index: 10;
   }
