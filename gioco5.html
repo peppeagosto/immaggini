@@ -21,17 +21,25 @@
   .main-layout {
     width: 100% !important; min-height: 100vh; display: flex !important;
     align-items: flex-start !important; justify-content: space-between !important;
-    gap: 6px !important; padding: 0 !important; margin: 0 !important; position: relative;
+    gap: 6px !important; padding: 0 0 40px 0 !important; margin: 0 !important; position: relative;
   }
   @keyframes rainbowShift { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
   @keyframes avatarFloat { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-4px) scale(1.02); } }
   @keyframes scrollTitle { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-  /* SINISTRA: TUTTO A SX E UN PO' PIÙ IN BASSO */
-  .left-cluster {
-    display: flex; align-items: flex-start; gap: 4px; flex: 0 0 274px;
-    width: 274px; min-width: 0; margin: 64px 0 0 0 !important; padding: 0 !important;
+  /* SINISTRA: TUTTO A SX E SPINTO GIÙ CON SPESSORE REALE */
+  .left-col-wrap {
+    display: flex; flex-direction: column; flex: 0 0 274px;
+    width: 274px; min-width: 0; margin: 0 !important; padding: 0 !important;
     position: relative; z-index: 20;
+  }
+  .top-spacer {
+    width: 100%; height: 70px; min-height: 70px; flex-shrink: 0;
+    background: transparent; pointer-events: none;
+  }
+  .left-cluster {
+    display: flex; align-items: flex-start; gap: 4px;
+    width: 274px; min-width: 0; margin: 0 !important; padding: 0 !important;
   }
   .side-icon-rail {
     width: 24px; padding: 5px 2px; border-radius: 10px; background: rgba(24,26,34,.94);
@@ -213,75 +221,78 @@
 </head>
 <body>
 <div class="main-layout">
-  <div class="left-cluster">
-    <div class="side-icon-rail" id="sideIconRail"></div>
-    <div class="panel-left">
-      <div class="top-header-bar"><span class="brand-pill">DIABLO 5</span><button type="button" class="btn-sair" id="btnSairTop">Sair</button></div>
-      <div class="crowd-avatars" aria-hidden="true">
-        <div class="av-badge"><div class="av-headphones">🎧</div><div class="av-face">😎</div><div class="av-shirt"></div></div>
-        <div class="av-badge"><div class="av-headphones">🎧</div><div class="av-face">🕶️</div><div class="av-shirt"></div></div>
-        <div class="av-badge center-hero"><div class="av-headphones">🎧</div><div class="av-face">😊</div><div class="av-shirt"></div></div>
-        <div class="av-badge"><div class="av-headphones">🎧</div><div class="av-face">🙂</div><div class="av-shirt"></div></div>
-        <div class="av-badge"><div class="av-headphones">🎧</div><div class="av-face">🤓</div><div class="av-shirt"></div></div>
-      </div>
-      <div class="hub-title">DIABLO.<span class="grad">GAMES</span></div>
-      <div class="hub-sub">Entra e scegli il tuo gioco</div>
-      <div class="field-card" id="nickBox"><span class="field-icon">👤</span><input type="text" id="nickInput" class="field-input" placeholder="Il tuo nome" autocomplete="off"></div>
-      <div class="pin-card" id="passBox">
-        <span class="pin-label">🔒 PIN</span>
-        <div class="pin-boxes">
-          <input type="text" class="pin-digit" maxlength="1" inputmode="numeric" autocomplete="off">
-          <input type="text" class="pin-digit" maxlength="1" inputmode="numeric" autocomplete="off">
-          <input type="text" class="pin-digit" maxlength="1" inputmode="numeric" autocomplete="off">
-          <input type="text" class="pin-digit" maxlength="1" inputmode="numeric" autocomplete="off">
+  <div class="left-col-wrap">
+    <div class="top-spacer"></div>
+    <div class="left-cluster">
+      <div class="side-icon-rail" id="sideIconRail"></div>
+      <div class="panel-left">
+        <div class="top-header-bar"><span class="brand-pill">DIABLO 5</span><button type="button" class="btn-sair" id="btnSairTop">Sair</button></div>
+        <div class="crowd-avatars" aria-hidden="true">
+          <div class="av-badge"><div class="av-headphones">🎧</div><div class="av-face">😎</div><div class="av-shirt"></div></div>
+          <div class="av-badge"><div class="av-headphones">🎧</div><div class="av-face">🕶️</div><div class="av-shirt"></div></div>
+          <div class="av-badge center-hero"><div class="av-headphones">🎧</div><div class="av-face">😊</div><div class="av-shirt"></div></div>
+          <div class="av-badge"><div class="av-headphones">🎧</div><div class="av-face">🙂</div><div class="av-shirt"></div></div>
+          <div class="av-badge"><div class="av-headphones">🎧</div><div class="av-face">🤓</div><div class="av-shirt"></div></div>
         </div>
-      </div>
-      <button type="button" id="btn-apri-gioco">▶ ENTRA</button>
-      <div class="helper-copy">Prima volta? Scegli un nome e un PIN di 4 cifre per giocare subito.</div>
-      <div class="status" id="statusMsg"></div>
-      <div class="record-footer">🏆 Record: <strong id="recordValue">41</strong> · <span id="recordAuthor">EL CARTAIO</span></div>
-      <div class="games-vertical-list" id="gamesVerticalList"></div>
+        <div class="hub-title">DIABLO.<span class="grad">GAMES</span></div>
+        <div class="hub-sub">Entra e scegli il tuo gioco</div>
+        <div class="field-card" id="nickBox"><span class="field-icon">👤</span><input type="text" id="nickInput" class="field-input" placeholder="Il tuo nome" autocomplete="off"></div>
+        <div class="pin-card" id="passBox">
+          <span class="pin-label">🔒 PIN</span>
+          <div class="pin-boxes">
+            <input type="text" class="pin-digit" maxlength="1" inputmode="numeric" autocomplete="off">
+            <input type="text" class="pin-digit" maxlength="1" inputmode="numeric" autocomplete="off">
+            <input type="text" class="pin-digit" maxlength="1" inputmode="numeric" autocomplete="off">
+            <input type="text" class="pin-digit" maxlength="1" inputmode="numeric" autocomplete="off">
+          </div>
+        </div>
+        <button type="button" id="btn-apri-gioco">▶ ENTRA</button>
+        <div class="helper-copy">Prima volta? Scegli un nome e un PIN di 4 cifre per giocare subito.</div>
+        <div class="status" id="statusMsg"></div>
+        <div class="record-footer">🏆 Record: <strong id="recordValue">41</strong> · <span id="recordAuthor">EL CARTAIO</span></div>
+        <div class="games-vertical-list" id="gamesVerticalList"></div>
 
-      <div class="inline-game-box" id="gameOverlay">
-        <div class="win-bar"><span id="winTitle">🎮 Simon Says</span><button type="button" class="close-win-btn" id="closeWinBtn">✕</button></div>
-        <div class="win-content">
-          <div id="simonBox" class="game-stage">
-            <div class="simon-info" id="simonStatus">Round: <span id="simonRound">0</span> • Osserva la sequenza</div>
-            <div class="simon-grid">
-              <button type="button" class="simon-pad pad-red" data-pad="0"></button>
-              <button type="button" class="simon-pad pad-cyan" data-pad="1"></button>
-              <button type="button" class="simon-pad pad-yellow" data-pad="2"></button>
-              <button type="button" class="simon-pad pad-green" data-pad="3"></button>
+        <div class="inline-game-box" id="gameOverlay">
+          <div class="win-bar"><span id="winTitle">🎮 Simon Says</span><button type="button" class="close-win-btn" id="closeWinBtn">✕</button></div>
+          <div class="win-content">
+            <div id="simonBox" class="game-stage">
+              <div class="simon-info" id="simonStatus">Round: <span id="simonRound">0</span> • Osserva la sequenza</div>
+              <div class="simon-grid">
+                <button type="button" class="simon-pad pad-red" data-pad="0"></button>
+                <button type="button" class="simon-pad pad-cyan" data-pad="1"></button>
+                <button type="button" class="simon-pad pad-yellow" data-pad="2"></button>
+                <button type="button" class="simon-pad pad-green" data-pad="3"></button>
+              </div>
+              <div class="action-row"><button type="button" class="action-btn" style="background:#b38cff;color:#111;" onclick="startSimonGame()">Nuova Sequenza</button></div>
             </div>
-            <div class="action-row"><button type="button" class="action-btn" style="background:#b38cff;color:#111;" onclick="startSimonGame()">Nuova Sequenza</button></div>
-          </div>
-          <div id="blackjackBox" class="game-stage">
-            <div id="bjStatus" style="font-size:10px;color:#ffe699;font-weight:800;margin-bottom:4px;text-align:center;">Fai 21 senza sballare!</div>
-            <div style="font-size:10px;color:#aaa;">Banco (<span id="bjDealerSum">0</span>)</div><div class="bj-row" id="bjDealerCards"></div>
-            <div style="font-size:10px;color:#6ff0e0;">Tu (<span id="bjPlayerSum">0</span>)</div><div class="bj-row" id="bjPlayerCards"></div>
-            <div class="action-row">
-              <button type="button" class="action-btn" style="background:#00e676;color:#111;" onclick="bjHit()">Pesca Carta</button>
-              <button type="button" class="action-btn" style="background:#ffca28;color:#111;" onclick="bjStand()">Stai</button>
-              <button type="button" class="action-btn" style="background:#ff7ad9;color:#111;" onclick="resetBlackjack()">Nuova Mano</button>
+            <div id="blackjackBox" class="game-stage">
+              <div id="bjStatus" style="font-size:10px;color:#ffe699;font-weight:800;margin-bottom:4px;text-align:center;">Fai 21 senza sballare!</div>
+              <div style="font-size:10px;color:#aaa;">Banco (<span id="bjDealerSum">0</span>)</div><div class="bj-row" id="bjDealerCards"></div>
+              <div style="font-size:10px;color:#6ff0e0;">Tu (<span id="bjPlayerSum">0</span>)</div><div class="bj-row" id="bjPlayerCards"></div>
+              <div class="action-row">
+                <button type="button" class="action-btn" style="background:#00e676;color:#111;" onclick="bjHit()">Pesca Carta</button>
+                <button type="button" class="action-btn" style="background:#ffca28;color:#111;" onclick="bjStand()">Stai</button>
+                <button type="button" class="action-btn" style="background:#ff7ad9;color:#111;" onclick="resetBlackjack()">Nuova Mano</button>
+              </div>
             </div>
-          </div>
-          <div id="trisBox" class="game-stage">
-            <div id="trisStatus">Tocca a te (X)</div><div id="trisBoard"></div>
-            <div class="action-row"><button type="button" class="action-btn" style="background:#00e676;color:#111;" onclick="resetTris()">Nuova Partita</button></div>
-          </div>
-          <div id="lightsBox" class="game-stage">
-            <div id="lightsStatus" style="font-size:10px;color:#ccc;margin-bottom:5px;">Spegni tutti i quadrati!</div><div id="lightsBoard"></div>
-            <div class="action-row"><button type="button" class="action-btn" style="background:#e91e63;color:#fff;" onclick="newLights()">Nuova Partita</button></div>
-          </div>
-          <div id="slotBox" class="game-stage">
-            <div class="slot-machine">
-              <div class="slot-credits"><span>🪙 Crediti: <strong id="slotCredits">100</strong></span><span>Puntata: <strong>10</strong></span></div>
-              <div class="slot-reels"><div class="slot-reel" id="reel0">7️⃣</div><div class="slot-reel" id="reel1">🍒</div><div class="slot-reel" id="reel2">💎</div></div>
-              <div class="slot-msg" id="slotMsg">Premi GIRA per tentare la fortuna!</div>
+            <div id="trisBox" class="game-stage">
+              <div id="trisStatus">Tocca a te (X)</div><div id="trisBoard"></div>
+              <div class="action-row"><button type="button" class="action-btn" style="background:#00e676;color:#111;" onclick="resetTris()">Nuova Partita</button></div>
             </div>
-            <div class="action-row">
-              <button type="button" class="action-btn" id="btnSpinSlot" style="background:#ffd24d;color:#111;" onclick="spinSlot()">🎰 GIRA (10)</button>
-              <button type="button" class="action-btn" style="background:#6ff0e0;color:#111;" onclick="resetSlot()">Ricarica 100 Crediti</button>
+            <div id="lightsBox" class="game-stage">
+              <div id="lightsStatus" style="font-size:10px;color:#ccc;margin-bottom:5px;">Spegni tutti i quadrati!</div><div id="lightsBoard"></div>
+              <div class="action-row"><button type="button" class="action-btn" style="background:#e91e63;color:#fff;" onclick="newLights()">Nuova Partita</button></div>
+            </div>
+            <div id="slotBox" class="game-stage">
+              <div class="slot-machine">
+                <div class="slot-credits"><span>🪙 Crediti: <strong id="slotCredits">100</strong></span><span>Puntata: <strong>10</strong></span></div>
+                <div class="slot-reels"><div class="slot-reel" id="reel0">7️⃣</div><div class="slot-reel" id="reel1">🍒</div><div class="slot-reel" id="reel2">💎</div></div>
+                <div class="slot-msg" id="slotMsg">Premi GIRA per tentare la fortuna!</div>
+              </div>
+              <div class="action-row">
+                <button type="button" class="action-btn" id="btnSpinSlot" style="background:#ffd24d;color:#111;" onclick="spinSlot()">🎰 GIRA (10)</button>
+                <button type="button" class="action-btn" style="background:#6ff0e0;color:#111;" onclick="resetSlot()">Ricarica 100 Crediti</button>
+              </div>
             </div>
           </div>
         </div>
