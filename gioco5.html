@@ -102,55 +102,55 @@
   .win-content, .game-stage { display: none; flex-direction: column; align-items: center; width: 100%; }
   .win-content { display: flex; }
 
-  /* DESTRA: NOKIA N90 STRETTO E INCOLLATO A DX */
+  /* DESTRA: NOKIA N90 STRETTO, CORTO IN VERTICALE E INCOLLATO A DX */
   .panel-right {
-    width: 276px; min-width: 276px; min-height: 576px;
-    margin: 10px 0 0 auto !important; padding: 8px 5px 28px !important;
+    width: 276px; min-width: 276px; min-height: 495px;
+    margin: 10px 0 0 auto !important; padding: 8px 5px 26px !important;
     border-radius: 16px; border: 6px solid transparent;
     background: linear-gradient(170deg, rgba(14,18,32,.96), rgba(22,10,28,.98)) padding-box,
       linear-gradient(135deg, #ff2a6d, #ff9800, #ffd24d, #00e676, #05d9e8, #b38cff, #ff2a6d) border-box;
     animation: rainbowShift 6s linear infinite; display: flex; flex-direction: column; align-items: center; justify-content: center;
     position: relative; overflow: visible; flex-shrink: 0; z-index: 15; font-family: 'Share Tech Mono', monospace !important;
   }
-  .nokia-stage-wrap { width: 100%; height: 532px; display: flex; align-items: center; justify-content: center; perspective: 2000px; position: relative; }
-  .nokia-container { position: relative; width: 244px; height: 532px; transform-style: preserve-3d; flex-shrink: 0; }
+  .nokia-stage-wrap { width: 100%; height: 450px; display: flex; align-items: center; justify-content: center; perspective: 2000px; position: relative; }
+  .nokia-container { position: relative; width: 244px; height: 450px; transform-style: preserve-3d; flex-shrink: 0; }
   .screw { position: absolute; width: 10px; height: 10px; background: radial-gradient(circle, #eee, #777); border-radius: 50%; border: 1px solid #444; z-index: 100; }
-  .s-tl { top: 12px; left: 11px; } .s-tr { top: 12px; right: 11px; } .s-bl { bottom: 12px; left: 11px; } .s-br { bottom: 12px; right: 11px; }
+  .s-tl { top: 10px; left: 11px; } .s-tr { top: 10px; right: 11px; } .s-bl { bottom: 10px; left: 11px; } .s-br { bottom: 10px; right: 11px; }
   .ghost-on .nokia-base { background: rgba(0,0,0,.2) !important; backdrop-filter: blur(12px); border-color: var(--rainbow); }
   .ghost-on .woofer-flap { background: rgba(0,0,0,.15) !important; }
   .nokia-base {
     position: absolute; width: 100%; height: 100%; background: linear-gradient(145deg, #0a0a0a, #000);
-    border: 4px solid #222; border-radius: 38px; box-shadow: 0 40px 100px rgba(0,0,0,.9);
+    border: 4px solid #222; border-radius: 36px; box-shadow: 0 40px 100px rgba(0,0,0,.9);
     display: flex; flex-direction: column; align-items: center; z-index: 10; transition: all .6s;
   }
   .screen-internal {
-    position: absolute; top: 18px; width: 208px; height: 258px; background: #000; border: 2px solid #111; border-radius: 12px;
+    position: absolute; top: 14px; width: 208px; height: 212px; background: #000; border: 2px solid #111; border-radius: 12px;
     overflow: hidden; display: flex; flex-direction: column; opacity: 0; transition: opacity .5s .7s; z-index: 2;
   }
   .power-on .screen-internal { opacity: 1; }
-  #info-layer { position: absolute; inset: 0; background: rgba(0,0,0,.95); color: var(--rainbow); display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 14px; z-index: 20; font-size: 11px; }
+  #info-layer { position: absolute; inset: 0; background: rgba(0,0,0,.95); color: var(--rainbow); display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 12px; z-index: 20; font-size: 11px; }
   .woofer-flap { position: absolute; top: 0; width: 50%; height: 60%; background: #050505; border: 3px solid #111; z-index: 1; transition: all 1.2s cubic-bezier(.4,0,.2,1); display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; visibility: hidden; }
-  .flap-left { left: 0; border-radius: 38px 0 0 15px; transform-origin: left; }
-  .flap-right { right: 0; border-radius: 0 38px 15px 0; transform-origin: right; }
+  .flap-left { left: 0; border-radius: 36px 0 0 15px; transform-origin: left; }
+  .flap-right { right: 0; border-radius: 0 36px 15px 0; transform-origin: right; }
   .open .woofer-flap { visibility: visible; z-index: 20; border-color: var(--rainbow); box-shadow: inset 0 0 25px var(--rainbow); }
   .open .flap-left { transform: rotateY(-135deg); }
   .open .flap-right { transform: rotateY(135deg); }
-  .woofer-cone { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--rainbow); background: radial-gradient(circle, #1a1a1a, #000); display: flex; align-items: center; justify-content: center; transition: transform .05s; }
-  .woofer-core { width: 16px; height: 16px; background: var(--rainbow); border-radius: 50%; box-shadow: 0 0 20px var(--rainbow); }
-  .keypad-grid { margin-top: auto; margin-bottom: 34px; display: grid; grid-template-columns: repeat(3, 58px); gap: 5px; z-index: 15; position: relative; }
-  .volume-container { grid-column: 1 / span 3; height: 16px; display: flex; align-items: center; padding: 0 4px; margin-bottom: 2px; }
+  .woofer-cone { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--rainbow); background: radial-gradient(circle, #1a1a1a, #000); display: flex; align-items: center; justify-content: center; transition: transform .05s; }
+  .woofer-core { width: 15px; height: 15px; background: var(--rainbow); border-radius: 50%; box-shadow: 0 0 20px var(--rainbow); }
+  .keypad-grid { margin-top: auto; margin-bottom: 24px; display: grid; grid-template-columns: repeat(3, 58px); gap: 4px; z-index: 15; position: relative; }
+  .volume-container { grid-column: 1 / span 3; height: 14px; display: flex; align-items: center; padding: 0 4px; margin-bottom: 1px; }
   input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
   input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #111; border-radius: 2px; border: 1px solid var(--rainbow); }
   input[type=range]::-webkit-slider-thumb { height: 14px; width: 14px; border-radius: 50%; background: var(--rainbow); cursor: pointer; -webkit-appearance: none; margin-top: -6px; border: 1px solid #fff; }
-  .n-key { height: 38px; background: #0c0c0c; border: 1.5px solid #222; border-radius: 10px; color: #555; font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 0 #000; }
-  .n-key span { font-size: 6.5px; color: var(--rainbow); font-weight: bold; margin-top: 2px; text-transform: uppercase; }
-  .btn-red-mini { position: absolute; bottom: -26px; left: 50%; transform: translateX(-50%); width: 28px; height: 28px; background: radial-gradient(circle, #900, #300); border-radius: 50%; border: 2px solid #500; cursor: pointer; z-index: 30; }
+  .n-key { height: 32px; background: #0c0c0c; border: 1.5px solid #222; border-radius: 9px; color: #555; font-size: 13px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 3px 0 #000; }
+  .n-key span { font-size: 6px; color: var(--rainbow); font-weight: bold; margin-top: 1px; text-transform: uppercase; }
+  .btn-red-mini { position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); width: 26px; height: 26px; background: radial-gradient(circle, #900, #300); border-radius: 50%; border: 2px solid #500; cursor: pointer; z-index: 30; }
 
   /* SCHERMO MP4 + COPERTINA */
   .media-stage {
     position: relative;
     width: 100%;
-    height: 152px;
+    height: 112px;
     border-bottom: 2px solid var(--rainbow);
     background: #000 var(--default-gif) center/cover no-repeat;
     overflow: hidden;
@@ -188,8 +188,8 @@
     pointer-events: none;
   }
 
-  marquee { color: var(--rainbow); font-size: 12px; font-weight: bold; width: 100%; padding: 5px 0; background: #000; }
-  #eq-visualizer { display: none; align-items: flex-end; justify-content: center; gap: 2px; height: 55px; margin-top: 15px; }
+  marquee { color: var(--rainbow); font-size: 11px; font-weight: bold; width: 100%; padding: 4px 0; background: #000; }
+  #eq-visualizer { display: none; align-items: flex-end; justify-content: center; gap: 2px; height: 42px; margin-top: 8px; }
   .eq-bar { width: 5px; background: var(--rainbow); box-shadow: 0 0 10px var(--rainbow); }
   .right-scroller-wrap { position: absolute; left: 6px; right: 6px; bottom: 6px; height: 22px; z-index: 25; display: flex; align-items: center; overflow: hidden; border-radius: 999px; border: 1.5px solid var(--rainbow); background: rgba(10,12,18,.95); pointer-events: none; }
   .right-scroller-track { display: inline-block; white-space: nowrap; padding-left: 100%; font-size: 10px; font-weight: 800; color: #fff; animation: scrollTitle 9s linear infinite; }
@@ -383,12 +383,14 @@
     if (!$('#nokia').hasClass('power-on')) return;
     const targetVol = getSliderVolume();
 
+    // MP4 diventa muto ma continua a girare sullo schermo
     if (vid) {
       vid.muted = true;
       vid.volume = 0;
       setVideoStatus('MP4 MUTO • RADIO 100%');
     }
 
+    // Stream radio sale al 100% del volume impostato
     aud.muted = false;
     aud.volume = targetVol;
     if (!audioCtx) {
@@ -407,9 +409,11 @@
   document.getElementById('vol-control').addEventListener('input', function() {
     const val = parseFloat(this.value);
     if (!launched) {
+      // Durante i primi 10 secondi regola il volume dell'MP4
       if (vid && !vid.muted) vid.volume = val;
       aud.volume = 0;
     } else {
+      // Dopo i 10 secondi regola il volume dello stream radio
       aud.volume = val;
     }
   });
@@ -421,6 +425,7 @@
       launched = false;
       const startVol = getSliderVolume();
 
+      // 1. Parte subito l'MP4 con audio attivo e stream radio a volume 0
       aud.volume = 0;
       aud.muted = true;
       aud.play().catch(() => {});
@@ -432,6 +437,7 @@
         vid.play().then(() => {
           setVideoStatus('MP4 AUDIO (0-10s)');
         }).catch(() => {
+          // Fallback se il browser blocca audio non mutato: parte mutato e avvisa
           vid.muted = true;
           vid.play().catch(() => {});
           setVideoStatus('MP4 MUTO (BLOCCO AUDIO)', true);
@@ -440,6 +446,7 @@
 
       $("#ui-marquee").text("SIGLA MP4 (10s) • STREAM A 0...");
 
+      // 2. Dopo 10 secondi: MP4 muto e stream radio al 100%
       siglaTimer = setTimeout(() => {
         passaAStreamDopo10Secondi();
       }, 10000);
@@ -494,7 +501,7 @@
     if (launched && analyser) {
       analyser.getByteFrequencyData(dataArray);
       if (boomMode) document.documentElement.style.setProperty('--rainbow', `hsl(${(Date.now() / 20) % 360}, 100%, 50%)`);
-      if (eqMode) $('.eq-bar').each((i, bar) => $(bar).css('height', (dataArray[i] / 255) * 55 + "px"));
+      if (eqMode) $('.eq-bar').each((i, bar) => $(bar).css('height', (dataArray[i] / 255) * 42 + "px"));
       let p = ((dataArray[0] + dataArray[1] + dataArray[2]) / 3) / 255;
       $(".w-vib").css("transform", `scale(${1 + (p * (turboMode ? 0.9 : 0.45))})`);
     }
