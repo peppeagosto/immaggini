@@ -105,7 +105,7 @@
   /* DESTRA: NOKIA N90 STRETTO, CORTO IN VERTICALE E INCOLLATO A DX */
   .panel-right {
     width: 276px; min-width: 276px; min-height: 495px;
-    margin: 10px 0 0 auto !important; padding: 8px 5px 26px !important;
+    margin: 110px 0 0 auto !important; padding: 8px 5px 26px !important;
     border-radius: 16px; border: 6px solid transparent;
     background: linear-gradient(170deg, rgba(14,18,32,.96), rgba(22,10,28,.98)) padding-box,
       linear-gradient(135deg, #ff2a6d, #ff9800, #ffd24d, #00e676, #05d9e8, #b38cff, #ff2a6d) border-box;
@@ -383,14 +383,12 @@
     if (!$('#nokia').hasClass('power-on')) return;
     const targetVol = getSliderVolume();
 
-    // MP4 diventa muto ma continua a girare sullo schermo
     if (vid) {
       vid.muted = true;
       vid.volume = 0;
       setVideoStatus('MP4 MUTO • RADIO 100%');
     }
 
-    // Stream radio sale al 100% del volume impostato
     aud.muted = false;
     aud.volume = targetVol;
     if (!audioCtx) {
@@ -409,11 +407,9 @@
   document.getElementById('vol-control').addEventListener('input', function() {
     const val = parseFloat(this.value);
     if (!launched) {
-      // Durante i primi 10 secondi regola il volume dell'MP4
       if (vid && !vid.muted) vid.volume = val;
       aud.volume = 0;
     } else {
-      // Dopo i 10 secondi regola il volume dello stream radio
       aud.volume = val;
     }
   });
@@ -425,7 +421,6 @@
       launched = false;
       const startVol = getSliderVolume();
 
-      // 1. Parte subito l'MP4 con audio attivo e stream radio a volume 0
       aud.volume = 0;
       aud.muted = true;
       aud.play().catch(() => {});
@@ -437,7 +432,6 @@
         vid.play().then(() => {
           setVideoStatus('MP4 AUDIO (0-10s)');
         }).catch(() => {
-          // Fallback se il browser blocca audio non mutato: parte mutato e avvisa
           vid.muted = true;
           vid.play().catch(() => {});
           setVideoStatus('MP4 MUTO (BLOCCO AUDIO)', true);
@@ -446,7 +440,6 @@
 
       $("#ui-marquee").text("SIGLA MP4 (10s) • STREAM A 0...");
 
-      // 2. Dopo 10 secondi: MP4 muto e stream radio al 100%
       siglaTimer = setTimeout(() => {
         passaAStreamDopo10Secondi();
       }, 10000);
