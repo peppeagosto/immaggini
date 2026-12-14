@@ -34,9 +34,10 @@
     overflow: visible !important;
   }
 
-  @keyframes rainbowShift {
-    0% { filter: hue-rotate(0deg); }
-    100% { filter: hue-rotate(360deg); }
+  @keyframes borderFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
   }
 
   @keyframes avatarFloat {
@@ -50,7 +51,7 @@
   }
 
   /* ==========================================
-     COLONNA SINISTRA: BORDO ARCOBALENO 6PX
+     COLONNA SINISTRA: BORDO ARCOBALENO 6PX SOLO SUI 4 BORDI
   ========================================== */
   .left-cluster {
     display: flex;
@@ -108,9 +109,10 @@
     border-radius: 18px;
     border: 6px solid transparent;
     background:
-      radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.22), rgba(10, 11, 16, 0.98) 56%, rgba(7, 8, 12, 1) 100%) padding-box,
+      linear-gradient(#0b0c12, #0b0c12) padding-box,
       linear-gradient(135deg, #ff2a6d, #ff9800, #ffd24d, #00e676, #05d9e8, #b38cff, #ff2a6d) border-box;
-    animation: rainbowShift 6s linear infinite;
+    background-size: 100% 100%, 300% 300%;
+    animation: borderFlow 6s linear infinite;
     padding: 10px 11px 12px 11px;
     display: flex;
     flex-direction: column;
@@ -422,7 +424,7 @@
   }
 
   /* ==========================================
-     COLONNA DESTRA: BORDO ARCOBALENO 6PX + APERTURA LARGA
+     COLONNA DESTRA: BORDO ARCOBALENO 6PX SOLO SUI 4 BORDI
   ========================================== */
   .panel-right {
     width: 310px;
@@ -431,9 +433,10 @@
     border-radius: 16px;
     border: 6px solid transparent;
     background:
-      linear-gradient(170deg, rgba(16, 22, 42, 0.98), rgba(28, 12, 36, 1)) padding-box,
+      linear-gradient(#0c101d, #0c101d) padding-box,
       linear-gradient(135deg, #ff2a6d, #ff9800, #ffd24d, #00e676, #05d9e8, #b38cff, #ff2a6d) border-box;
-    animation: rainbowShift 6s linear infinite;
+    background-size: 100% 100%, 300% 300%;
+    animation: borderFlow 6s linear infinite;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -444,7 +447,6 @@
     flex-shrink: 0;
     font-family: 'Share Tech Mono', monospace !important;
     --nokia-rainbow: #00f2ff;
-    --default-cover: url('https://xatimg.com/image/8ayb6QyFNMqA.jpg');
   }
 
   .right-top-controls {
@@ -572,8 +574,8 @@
     margin: 4px auto 6px auto;
     border-radius: 10px;
     border: 2px solid var(--nokia-rainbow);
-    background-color: #090d16;
-    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.85), 0 0 10px var(--nokia-rainbow);
+    background: #000000;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.85);
     position: relative;
     overflow: hidden;
     z-index: 25;
@@ -587,17 +589,22 @@
     object-fit: cover;
     display: none;
     z-index: 3;
-    background: #000;
+    background: #000000;
+    filter: none !important;
+    opacity: 1 !important;
   }
 
-  .nokia-mp4-poster {
+  .nokia-cover-art {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    z-index: 1;
+    display: none;
+    z-index: 4;
+    background: #000000;
+    filter: none !important;
+    opacity: 1 !important;
   }
 
   .cover-badge-live {
@@ -615,7 +622,7 @@
     font-weight: 800;
     letter-spacing: 0.5px;
     white-space: nowrap;
-    z-index: 5;
+    z-index: 6;
   }
 
   .info-layer {
@@ -666,7 +673,6 @@
     font-weight: 600;
   }
 
-  /* APERTURA WOOFER COME ORIGINALE (-115deg / +115deg) CON WOOFER BEN IN VISTA */
   .woofer-flap {
     position: absolute;
     top: 10px;
@@ -1116,7 +1122,7 @@
     </div>
   </div>
 
-  <!-- COLONNA DESTRA: NOKIA FULL SIZE + MP4 (9s) + EQ STREAM -->
+  <!-- COLONNA DESTRA: NOKIA FULL SIZE + MP4 (12s) + COVER ART + EQ STREAM -->
   <div class="panel-right" id="rightPanel">
     <div class="right-top-controls">
       <div class="btn-red-mini" id="btnRedMini" title="Play / Pausa Audio"></div>
@@ -1141,8 +1147,8 @@
             <div class="info-layer" id="nokiaInfoLayer"></div>
 
             <div class="nokia-mp4-slot" id="nokiaMp4Slot">
-              <img id="nokiaMp4Poster" class="nokia-mp4-poster" src="https://xatimg.com/image/8ayb6QyFNMqA.jpg" alt="Sigla">
-              <video id="nokiaSiglaVideo" class="nokia-sigla-video" playsinline preload="metadata"></video>
+              <video id="nokiaSiglaVideo" class="nokia-sigla-video" playsinline preload="auto"></video>
+              <img id="nokiaCoverArt" class="nokia-cover-art" alt="Cover Art">
               <span class="cover-badge-live" id="nokiaAudioBadge">STANDBY</span>
             </div>
 
@@ -1316,12 +1322,11 @@
   });
 
   /* ==========================================
-     NOKIA MP4 SIGLA (9s) + EQ STREAM REATTIVO
+     NOKIA MP4 SIGLA (12s) + COVER ART + EQ STREAM REATTIVO
   ========================================== */
   const SIGLA_MP4_URL = "https://i.imgur.com/Yj7qPj3.mp4";
   const STREAM_URL = "https://stm2.srvif.com:7198/;stream";
-  const FALLBACK_COVER = "https://xatimg.com/image/8ayb6QyFNMqA.jpg";
-  const INTRO_SECONDS = 9;
+  const INTRO_SECONDS = 12;
 
   const nokiaBox = document.getElementById('nokiaBox');
   const rightPanel = document.getElementById('rightPanel');
@@ -1330,7 +1335,7 @@
   const btnRedMini = document.getElementById('btnRedMini');
   const volControl = document.getElementById('volControl');
   const siglaVideo = document.getElementById('nokiaSiglaVideo');
-  const mp4PosterEl = document.getElementById('nokiaMp4Poster');
+  const coverArtEl = document.getElementById('nokiaCoverArt');
   const audioBadgeEl = document.getElementById('nokiaAudioBadge');
   const eqVisualizerEl = document.getElementById('nokiaEqVisualizer');
   const eqBars = Array.from(document.querySelectorAll('#nokiaEqVisualizer .eq-bar'));
@@ -1343,8 +1348,8 @@
   audio.volume = 0;
   audio.muted = true;
 
-  let introTimer = null;
-  let siglaCheckTimer = null;
+  let introActive = false;
+  let introFallbackTimer = null;
   let isPlaying = false;
   let eqEnabledByUser = true;
   let audioCtx = null;
@@ -1354,7 +1359,78 @@
   let eqAnimId = null;
 
   let currentTrackTitle = "";
+  let currentCoverUrl = "";
   let infoTimer = null;
+
+  function showMp4Loop() {
+    coverArtEl.style.display = 'none';
+    coverArtEl.removeAttribute('src');
+    currentCoverUrl = "";
+    siglaVideo.style.display = 'block';
+    siglaVideo.loop = true;
+    siglaVideo.muted = true;
+    siglaVideo.volume = 0;
+    if (siglaVideo.src !== SIGLA_MP4_URL) {
+      siglaVideo.src = SIGLA_MP4_URL;
+    }
+    siglaVideo.play().catch(() => {});
+  }
+
+  function showCoverArt(url) {
+    currentCoverUrl = url;
+    siglaVideo.loop = false;
+    siglaVideo.muted = true;
+    siglaVideo.volume = 0;
+    siglaVideo.pause();
+    siglaVideo.style.display = 'none';
+    coverArtEl.src = url;
+    coverArtEl.style.display = 'block';
+  }
+
+  function fetchCoverForSong(songTitle) {
+    if (introActive) return;
+    const cleanQuery = String(songTitle || '')
+      .replace(/\(.*?\)|\[.*?\]|feat\.?.*|ft\.?.*|official.*|video.*|remix.*|live.*/gi, ' ')
+      .replace(/[^\w\sÀ-ÿ-]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (!cleanQuery || cleanQuery.length < 2) {
+      showMp4Loop();
+      return;
+    }
+
+    const apiUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(cleanQuery)}&media=music&limit=1`;
+    $.ajax({
+      url: apiUrl,
+      dataType: 'jsonp',
+      timeout: 4500,
+      success: function (res) {
+        if (introActive || !isPlaying) return;
+        const track = res && res.results && res.results[0];
+        const art = track && (track.artworkUrl600 || track.artworkUrl100);
+        if (art) {
+          const highRes = art.replace(/100x100bb\.jpg$/, '600x600bb.jpg');
+          if (highRes !== currentCoverUrl) {
+            showCoverArt(highRes);
+          }
+        } else {
+          showMp4Loop();
+        }
+      },
+      error: function () {
+        if (!introActive && isPlaying) {
+          showMp4Loop();
+        }
+      }
+    });
+  }
+
+  coverArtEl.addEventListener('error', () => {
+    if (!introActive && isPlaying) {
+      showMp4Loop();
+    }
+  });
 
   function initAudioAnalyser() {
     if (audioCtx) return;
@@ -1385,7 +1461,7 @@
       return;
     }
 
-    const activeStreamAudio = isPlaying && !introTimer && !audio.paused && !audio.muted;
+    const activeStreamAudio = isPlaying && !introActive && !audio.paused && !audio.muted;
 
     if (!activeStreamAudio) {
       eqBars.forEach(bar => {
@@ -1430,33 +1506,30 @@
         currentTrackTitle = data.songtitle;
         currentTitleEl.textContent = currentTrackTitle;
         scrollerTrack.textContent = currentTrackTitle;
+        if (isPlaying && !introActive) {
+          fetchCoverForSong(currentTrackTitle);
+        }
       }
     });
   }
 
-  function clearSiglaTimers() {
-    if (introTimer) {
-      clearTimeout(introTimer);
-      introTimer = null;
-    }
-    if (siglaCheckTimer) {
-      clearTimeout(siglaCheckTimer);
-      siglaCheckTimer = null;
+  function clearIntroState() {
+    introActive = false;
+    if (introFallbackTimer) {
+      clearTimeout(introFallbackTimer);
+      introFallbackTimer = null;
     }
   }
 
-  function muteAndHideSigla() {
-    clearSiglaTimers();
+  function finishIntroAndSwitchToLive() {
+    if (!introActive) return;
+    clearIntroState();
+    siglaVideo.loop = false;
     siglaVideo.muted = true;
     siglaVideo.volume = 0;
     siglaVideo.pause();
     siglaVideo.currentTime = 0;
-    siglaVideo.style.display = 'none';
-    mp4PosterEl.style.display = 'block';
-  }
 
-  function switchToLiveStreamNow() {
-    muteAndHideSigla();
     isPlaying = true;
     audioBadgeEl.textContent = 'LIVE AUDIO';
     audio.muted = false;
@@ -1464,22 +1537,36 @@
     if (audio.paused) {
       audio.play().catch(() => {});
     }
-    currentTrackTitle = "";
+
+    if (currentTrackTitle) {
+      fetchCoverForSong(currentTrackTitle);
+    } else {
+      showMp4Loop();
+    }
     syncStreamInfo();
   }
 
-  siglaVideo.addEventListener('error', () => {
-    if (introTimer) switchToLiveStreamNow();
-  });
-
-  siglaVideo.addEventListener('stalled', () => {
-    if (introTimer && siglaVideo.readyState < 2) {
-      mp4PosterEl.style.display = 'block';
+  siglaVideo.addEventListener('ended', function () {
+    if (introActive) {
+      finishIntroAndSwitchToLive();
     }
   });
 
+  function hideMediaSlot() {
+    clearIntroState();
+    siglaVideo.loop = false;
+    siglaVideo.muted = true;
+    siglaVideo.volume = 0;
+    siglaVideo.pause();
+    siglaVideo.currentTime = 0;
+    siglaVideo.style.display = 'none';
+    coverArtEl.style.display = 'none';
+    coverArtEl.removeAttribute('src');
+    currentCoverUrl = "";
+  }
+
   async function startWithSigla() {
-    muteAndHideSigla();
+    hideMediaSlot();
     nokiaBox.classList.add('open');
     eqVisualizerEl.style.display = 'flex';
     btnRedMini.classList.add('playing');
@@ -1490,28 +1577,16 @@
     }
 
     const targetVol = Number(volControl.value || 0.5);
+    introActive = true;
     audioBadgeEl.textContent = `SIGLA ${INTRO_SECONDS}s`;
 
-    mp4PosterEl.style.display = 'block';
     siglaVideo.style.display = 'block';
+    siglaVideo.loop = false;
     siglaVideo.src = SIGLA_MP4_URL;
     siglaVideo.currentTime = 0;
     siglaVideo.muted = false;
     siglaVideo.volume = targetVol;
-    siglaVideo.load();
-
-    siglaVideo.play().then(() => {
-      mp4PosterEl.style.display = 'none';
-    }).catch(() => {
-      mp4PosterEl.style.display = 'block';
-    });
-
-    siglaCheckTimer = setTimeout(() => {
-      if (siglaVideo.paused || siglaVideo.readyState < 2) {
-        mp4PosterEl.style.display = 'block';
-        audioBadgeEl.textContent = 'COVER / LIVE';
-      }
-    }, 1800);
+    siglaVideo.play().catch(() => {});
 
     audio.volume = 0;
     audio.muted = true;
@@ -1520,14 +1595,13 @@
     }
     audio.play().catch(() => {});
 
-    introTimer = setTimeout(() => {
-      introTimer = null;
-      switchToLiveStreamNow();
-    }, INTRO_SECONDS * 1000);
+    introFallbackTimer = setTimeout(() => {
+      finishIntroAndSwitchToLive();
+    }, (INTRO_SECONDS + 0.5) * 1000);
   }
 
   async function playStreamDirect() {
-    muteAndHideSigla();
+    hideMediaSlot();
     nokiaBox.classList.add('open');
     eqVisualizerEl.style.display = 'flex';
     initAudioAnalyser();
@@ -1545,12 +1619,16 @@
     isPlaying = true;
     btnRedMini.classList.add('playing');
     audioBadgeEl.textContent = 'LIVE AUDIO';
-    currentTrackTitle = "";
+    if (currentTrackTitle) {
+      fetchCoverForSong(currentTrackTitle);
+    } else {
+      showMp4Loop();
+    }
     syncStreamInfo();
   }
 
   function stopAll() {
-    muteAndHideSigla();
+    hideMediaSlot();
 
     audio.pause();
     audio.muted = true;
@@ -1562,7 +1640,7 @@
   }
 
   btnRedMini.addEventListener('click', function () {
-    if (isPlaying || introTimer) {
+    if (isPlaying || introActive) {
       stopAll();
     } else {
       startWithSigla();
@@ -1571,10 +1649,10 @@
 
   volControl.addEventListener('input', (e) => {
     const val = Number(e.target.value);
-    if (!siglaVideo.muted) {
+    if (introActive && !siglaVideo.muted) {
       siglaVideo.volume = val;
     }
-    if (!introTimer && !audio.paused) {
+    if (!introActive && !audio.paused) {
       audio.volume = val;
     }
     audioBadgeEl.textContent = `VOL ${Math.round(val * 100)}%`;
@@ -1637,7 +1715,6 @@
     rightPanel.classList.remove('ghost-on');
     nokiaInfoLayer.style.display = 'none';
     audioBadgeEl.textContent = 'STANDBY';
-    mp4PosterEl.src = FALLBACK_COVER;
     currentTitleEl.textContent = 'EL DIABLO / IL CARTAIO — STREAM';
     scrollerTrack.textContent = 'DIABLO GAMES 5 LIVE — PREMI IL TASTO ROSSO PER L\'AUDIO';
     rightPanel.style.setProperty('--nokia-rainbow', '#00f2ff');
