@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -16,15 +15,14 @@
 
   html, body {
     margin: 0 !important;
-    padding: 4px 6px !important;
+    padding: 6px 10px !important;
     width: 100% !important;
     min-height: 100% !important;
     background: transparent !important;
     background-color: transparent !important;
     font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif !important;
     color: #ffffff !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
+    overflow: visible !important;
   }
 
   .main-layout {
@@ -32,13 +30,13 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 8px;
+    gap: 14px;
+    overflow: visible !important;
   }
 
-  @keyframes borderGlow {
-    0% { box-shadow: 0 0 10px #ff2a6d, 0 0 18px #05d9e8; }
-    50% { box-shadow: 0 0 14px #ffd24d, 0 0 22px #b38cff; }
-    100% { box-shadow: 0 0 12px #00e676, 0 0 20px #ff7ad9; }
+  @keyframes rainbowShift {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
   }
 
   @keyframes avatarFloat {
@@ -46,14 +44,19 @@
     50% { transform: translateY(-4px) scale(1.02); }
   }
 
+  @keyframes wooferPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
   /* ==========================================
-     COLONNA SINISTRA: MISURE ORIGINALI + SCENDE PIÙ GIÙ
+     COLONNA SINISTRA: BORDO ARCOBALENO 6PX
   ========================================== */
   .left-cluster {
     display: flex;
     align-items: flex-start;
     gap: 5px;
-    flex: 1 1 auto;
+    flex: 0 1 298px;
     min-width: 0;
     margin-top: 18px;
   }
@@ -103,9 +106,11 @@
     width: 100%;
     max-width: 266px;
     border-radius: 18px;
-    border: 1.5px solid rgba(255, 255, 255, 0.16);
-    background: radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.18), rgba(10, 11, 16, 0.97) 52%, rgba(7, 8, 12, 0.99) 100%);
-    animation: borderGlow 3s infinite alternate;
+    border: 6px solid transparent;
+    background:
+      radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.22), rgba(10, 11, 16, 0.98) 56%, rgba(7, 8, 12, 1) 100%) padding-box,
+      linear-gradient(135deg, #ff2a6d, #ff9800, #ffd24d, #00e676, #05d9e8, #b38cff, #ff2a6d) border-box;
+    animation: rainbowShift 6s linear infinite;
     padding: 10px 11px 12px 11px;
     display: flex;
     flex-direction: column;
@@ -417,23 +422,25 @@
   }
 
   /* ==========================================
-     COLONNA DESTRA: RETTANGOLO NOKIA PIÙ IN GIÙ E TASTO ROSSO VISIBILE
+     COLONNA DESTRA: BORDO ARCOBALENO 6PX + APERTURA LARGA
   ========================================== */
   .panel-right {
-    width: 256px;
-    min-height: 462px;
+    width: 310px;
+    min-height: 500px;
     margin-top: 68px;
     border-radius: 16px;
-    border: 2px solid #05d9e8;
-    background: linear-gradient(170deg, rgba(16, 22, 42, 0.97), rgba(28, 12, 36, 0.99));
-    animation: borderGlow 3s infinite alternate;
+    border: 6px solid transparent;
+    background:
+      linear-gradient(170deg, rgba(16, 22, 42, 0.98), rgba(28, 12, 36, 1)) padding-box,
+      linear-gradient(135deg, #ff2a6d, #ff9800, #ffd24d, #00e676, #05d9e8, #b38cff, #ff2a6d) border-box;
+    animation: rainbowShift 6s linear infinite;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    padding: 12px 8px 34px 8px;
+    justify-content: space-between;
+    padding: 8px 8px 34px 8px;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     flex-shrink: 0;
     font-family: 'Share Tech Mono', monospace !important;
     --nokia-rainbow: #00f2ff;
@@ -442,18 +449,17 @@
 
   .right-top-controls {
     width: 100%;
-    min-height: 28px;
+    min-height: 26px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    z-index: 35;
+    z-index: 60;
   }
 
   .btn-red-mini {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     background: radial-gradient(circle, #ff2a2a, #7a0000);
     border-radius: 50%;
     border: 2px solid #ff8a80;
@@ -469,75 +475,23 @@
   }
   .btn-red-mini:active { transform: scale(0.92); }
 
-  /* MP4 grande quanto tutto lo spazio disponibile dentro lo schermo Nokia */
-  .nokia-mp4-slot {
-    width: calc(100% - 12px);
-    flex: 1 1 auto;
-    min-height: 175px;
-    margin: 6px auto 8px auto;
-    border-radius: 10px;
-    border: 2px solid var(--nokia-rainbow);
-    background-color: #090d16;
-    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.85), 0 0 10px var(--nokia-rainbow);
-    position: relative;
-    overflow: hidden;
-    z-index: 25;
-  }
-
-  .nokia-sigla-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: none;
-    z-index: 2;
-  }
-
-  .nokia-mp4-poster {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    z-index: 1;
-  }
-
-  .cover-badge-live {
-    position: absolute;
-    bottom: 6px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(0, 0, 0, 0.85);
-    border: 1px solid var(--nokia-rainbow);
-    color: #fff;
-    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-    z-index: 3;
-  }
-
   .nokia-scaler {
     width: 100%;
-    height: 318px;
+    height: 416px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 2px;
     position: relative;
     z-index: 10;
+    overflow: visible;
+    perspective: 950px;
   }
 
   .nokia-container {
     position: relative;
     width: 320px;
     height: 720px;
-    transform: scale(0.43);
+    transform: scale(0.575);
     transform-origin: center center;
     transform-style: preserve-3d;
     flex-shrink: 0;
@@ -574,7 +528,7 @@
     border-color: var(--nokia-rainbow);
   }
   .panel-right.ghost-on .woofer-flap {
-    background: rgba(0, 0, 0, 0.2) !important;
+    background: rgba(10, 13, 24, 0.85) !important;
   }
 
   .nokia-base {
@@ -594,9 +548,9 @@
 
   .screen-internal {
     position: absolute;
-    top: 25px;
-    width: 270px;
-    height: 390px;
+    top: 22px;
+    width: 274px;
+    height: 396px;
     background: #000;
     border: 2px solid #111;
     border-radius: 12px;
@@ -604,12 +558,65 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding-bottom: 14px;
+    padding-bottom: 12px;
     opacity: 0;
     transition: opacity 0.5s 0.4s;
-    z-index: 2;
+    z-index: 14;
   }
   .nokia-container.open .screen-internal { opacity: 1; }
+
+  .nokia-mp4-slot {
+    width: calc(100% - 10px);
+    flex: 1 1 auto;
+    min-height: 192px;
+    margin: 4px auto 6px auto;
+    border-radius: 10px;
+    border: 2px solid var(--nokia-rainbow);
+    background-color: #090d16;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.85), 0 0 10px var(--nokia-rainbow);
+    position: relative;
+    overflow: hidden;
+    z-index: 25;
+  }
+
+  .nokia-sigla-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    z-index: 3;
+    background: #000;
+  }
+
+  .nokia-mp4-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 1;
+  }
+
+  .cover-badge-live {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid var(--nokia-rainbow);
+    color: #fff;
+    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    z-index: 5;
+  }
 
   .info-layer {
     position: absolute;
@@ -659,55 +666,69 @@
     font-weight: 600;
   }
 
+  /* APERTURA WOOFER COME ORIGINALE (-115deg / +115deg) CON WOOFER BEN IN VISTA */
   .woofer-flap {
     position: absolute;
-    top: 0;
+    top: 10px;
     width: 50%;
-    height: 60%;
-    background: #050505;
-    border: 3px solid #111;
+    height: 58%;
+    background: radial-gradient(circle at 50% 40%, #24293d, #06070c 85%);
+    border: 3px solid var(--nokia-rainbow);
     z-index: 1;
-    transition: all 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 1.05s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, box-shadow 0.4s ease;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-evenly;
+    padding: 14px 6px;
     visibility: hidden;
+    opacity: 0;
+    backface-visibility: visible;
   }
-  .flap-left { left: 0; border-radius: 45px 0 0 15px; transform-origin: left; }
-  .flap-right { right: 0; border-radius: 0 45px 15px 0; transform-origin: right; }
+  .flap-left { left: 0; border-radius: 45px 8px 8px 15px; transform-origin: left center; }
+  .flap-right { right: 0; border-radius: 8px 45px 15px 8px; transform-origin: right center; }
 
   .nokia-container.open .woofer-flap {
     visibility: visible;
-    z-index: 20;
+    opacity: 1;
+    z-index: 30;
     border-color: var(--nokia-rainbow);
-    box-shadow: inset 0 0 25px var(--nokia-rainbow);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.95), 0 0 18px var(--nokia-rainbow), inset 0 0 22px var(--nokia-rainbow);
   }
   .nokia-container.open .flap-left { transform: rotateY(-115deg); }
   .nokia-container.open .flap-right { transform: rotateY(115deg); }
 
   .woofer-cone {
-    width: 75px;
-    height: 75px;
+    width: 92px;
+    height: 92px;
     border-radius: 50%;
-    border: 2px solid var(--nokia-rainbow);
-    background: radial-gradient(circle, #1a1a1a, #000);
+    border: 3px solid var(--nokia-rainbow);
+    background:
+      repeating-radial-gradient(circle, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 3px, transparent 3px, transparent 7px),
+      radial-gradient(circle, #2d3246 15%, #12151f 62%, #050609 100%);
+    box-shadow: 0 0 16px var(--nokia-rainbow), inset 0 0 14px rgba(0, 0, 0, 0.95);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.05s;
+    transition: transform 0.08s ease;
   }
+
+  .nokia-container.open .woofer-cone {
+    animation: wooferPulse 0.75s ease-in-out infinite;
+  }
+
   .woofer-core {
-    width: 22px;
-    height: 22px;
-    background: var(--nokia-rainbow);
+    width: 32px;
+    height: 32px;
+    background: radial-gradient(circle at 35% 35%, #ffffff, var(--nokia-rainbow) 55%, #111 100%);
+    border: 2px solid #ffffff;
     border-radius: 50%;
-    box-shadow: 0 0 20px var(--nokia-rainbow);
+    box-shadow: 0 0 22px var(--nokia-rainbow);
   }
 
   .keypad-grid {
     margin-top: auto;
-    margin-bottom: 50px;
+    margin-bottom: 48px;
     display: grid;
     grid-template-columns: repeat(3, 75px);
     gap: 12px;
@@ -774,7 +795,7 @@
     align-items: flex-end;
     justify-content: center;
     gap: 4px;
-    height: 58px;
+    height: 54px;
     padding: 0 10px;
   }
   .eq-bar {
@@ -787,7 +808,7 @@
   }
 
   .nokia-track-mini {
-    margin-top: 8px;
+    margin-top: 6px;
     padding: 0 10px;
     text-align: center;
     font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
@@ -834,39 +855,27 @@
   }
 
   /* ==========================================
-     STILI MINIGIOCHI ORIGINALI
+     STILI DEI 5 MINIGIOCHI
   ========================================== */
-  .hanoi-rules { font-size: 10px; color: #bbb; text-align: center; margin-bottom: 5px; }
-  #hanoiInfo { margin-bottom: 6px; font-size: 11px; color: #ffca28; font-weight: bold; }
-  #hanoiBoard { display: flex; flex-direction: column; gap: 6px; background: #1e1e1e; padding: 8px; border-radius: 8px; width: 100%; }
-  .peg-wrap { display: flex; flex-direction: column; align-items: center; }
-  .peg-label { margin-top: 2px; font-size: 10px; color: #888; }
-  .peg {
-    width: 92px; height: 86px; background: #252525; border-radius: 6px;
-    display: flex; flex-direction: column-reverse; align-items: center;
-    position: relative; cursor: pointer; border: 2px solid #333;
+  .bj-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    margin: 4px 0;
   }
-  .peg.selected { border-color: #ffca28; }
-  .rod { position: absolute; width: 6px; height: 70px; background: #555; bottom: 0; border-radius: 3px; z-index: 1; }
-  .disk { height: 14px; border-radius: 4px; margin-bottom: 2px; z-index: 2; transition: transform 0.2s; }
-  .disk.lifted { transform: translateY(-14px); box-shadow: 0 0 10px rgba(255, 202, 40, 0.8); }
-  .d1 { width: 30px; background: #e91e63; }
-  .d2 { width: 48px; background: #00bcd4; }
-  .d3 { width: 66px; background: #4caf50; }
-  .d4 { width: 82px; background: #ff9800; }
 
-  #memoryGrid { display: grid; grid-template-columns: repeat(4, 48px); gap: 5px; background: #242424; padding: 7px; border-radius: 10px; }
-  .mem-card { width: 48px; height: 48px; background: #333; display: flex; align-items: center; justify-content: center; font-size: 20px; border-radius: 8px; cursor: pointer; }
-  .mem-card.revealed { background: #ff9800; }
-  .mem-card.matched { background: #4caf50; cursor: default; }
-
-  #fifteenBoard { display: grid; grid-template-columns: repeat(4, 48px); gap: 5px; background: #222; padding: 7px; border-radius: 10px; }
-  .tile15 { width: 48px; height: 48px; background: #00bcd4; color: #111; font-weight: bold; font-size: 16px; display: flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer; }
-  .tile15.empty { background: #222; cursor: default; }
-
-  #lightsBoard { display: grid; grid-template-columns: repeat(4, 48px); gap: 5px; background: #222; padding: 7px; border-radius: 10px; }
-  .light-cell { width: 48px; height: 48px; background: #333; border-radius: 8px; cursor: pointer; }
-  .light-cell.on { background: #e91e63; box-shadow: 0 0 12px #e91e63; }
+  .bj-card {
+    background: #1c2436;
+    border: 1px solid #6ff0e0;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-weight: 800;
+    font-size: 12px;
+    width: 78px;
+    text-align: center;
+    color: #fff;
+  }
 
   #trisStatus { font-size: 11px; color: #ccc; margin-bottom: 6px; }
   #trisBoard { display: grid; grid-template-columns: repeat(3, 64px); gap: 5px; background: #1e1e1e; padding: 7px; border-radius: 10px; }
@@ -874,22 +883,93 @@
   .tris-cell.x { color: #00e676; }
   .tris-cell.o { color: #ff5252; }
 
-  .dj-canvas { border: 2px solid #ff4b6e; border-radius: 10px; background: #090d16; cursor: pointer; width: 100%; height: 195px; }
-  .bj-row { display: flex; flex-direction: column; gap: 4px; align-items: center; margin: 4px 0; }
-  .bj-card { background: #1c2436; border: 1px solid #6ff0e0; border-radius: 8px; padding: 4px 10px; font-weight: 800; font-size: 12px; width: 78px; text-align: center; color: #fff; }
-  #animalesGrid { display: grid; grid-template-columns: repeat(4, 48px); gap: 5px; background: #1c2230; padding: 7px; border-radius: 10px; }
-  .ani-cell { width: 48px; height: 48px; border-radius: 8px; background: #2a3346; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; border: 2px solid transparent; }
-  .ani-cell.sel { border-color: #ffd24d; background: #3a4763; }
-  .ani-cell.done { background: #245c3b; border-color: #00e676; cursor: default; }
-  #bingoBoard { display: grid; grid-template-columns: repeat(5, 38px); gap: 4px; background: #1c2230; padding: 7px; border-radius: 10px; margin-top: 5px; }
-  .bingo-num { width: 38px; height: 30px; border-radius: 6px; background: #293245; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; cursor: pointer; }
-  .bingo-num.hit { background: #e91e63; color: #fff; }
-  .billiards-canvas { border: 3px solid #1e7f4b; border-radius: 12px; background: #0f5132; cursor: pointer; width: 100%; height: 155px; }
-  #bomberGrid { display: grid; grid-template-columns: repeat(7, 28px); gap: 3px; background: #181d28; padding: 7px; border-radius: 10px; }
-  .bomb-cell { width: 28px; height: 28px; border-radius: 5px; background: #242b3b; display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; }
-  .bomb-cell.wall { background: #4a5568; cursor: default; }
-  .bomb-cell.box { background: #8d5524; }
-  .bomb-cell.blast { background: #ff5252; }
+  #lightsBoard { display: grid; grid-template-columns: repeat(4, 48px); gap: 5px; background: #222; padding: 7px; border-radius: 10px; }
+  .light-cell { width: 48px; height: 48px; background: #333; border-radius: 8px; cursor: pointer; }
+  .light-cell.on { background: #e91e63; box-shadow: 0 0 12px #e91e63; }
+
+  .slot-machine {
+    width: 100%;
+    background: linear-gradient(160deg, #1b152b, #0e1322);
+    border: 1.5px solid rgba(255, 210, 77, 0.55);
+    border-radius: 12px;
+    padding: 9px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .slot-credits {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 800;
+    color: #ffd24d;
+  }
+
+  .slot-reels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    width: 100%;
+  }
+
+  .slot-reel {
+    height: 58px;
+    border-radius: 9px;
+    background: #080a12;
+    border: 1.5px solid rgba(5, 217, 232, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9);
+  }
+
+  .slot-msg {
+    min-height: 16px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #6ff0e0;
+    text-align: center;
+  }
+
+  .simon-info {
+    font-size: 10px;
+    font-weight: 800;
+    color: #ffd24d;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .simon-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 176px;
+  }
+
+  .simon-pad {
+    height: 66px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    opacity: 0.55;
+    transition: transform 0.1s ease, opacity 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .simon-pad.lit {
+    opacity: 1;
+    transform: scale(1.04);
+    box-shadow: 0 0 18px currentColor;
+  }
+
+  .pad-red { background: #ff2a6d; color: #ff2a6d; }
+  .pad-cyan { background: #05d9e8; color: #05d9e8; }
+  .pad-yellow { background: #ffd24d; color: #ffd24d; }
+  .pad-green { background: #00e676; color: #00e676; }
 
   .action-row { display: flex; flex-direction: column; gap: 4px; align-items: center; width: 100%; margin-top: 6px; }
   .action-btn { width: 100%; padding: 6px 9px; border: none; border-radius: 8px; font-weight: 800; font-size: 10px; cursor: pointer; }
@@ -966,16 +1046,21 @@
 
       <div class="inline-game-box" id="gameOverlay">
         <div class="win-bar">
-          <span id="winTitle">🎧 Flappy DJ</span>
+          <span id="winTitle">🎮 Simon Says</span>
           <button type="button" class="close-win-btn" id="closeWinBtn">✕</button>
         </div>
 
         <div class="win-content">
-          <div id="flappyBox" class="game-stage">
-            <div style="font-size:10px; color:#ffd24d; font-weight:800; margin-bottom:4px;">Punti: <span id="flappyScore">0</span> • Clicca o Spazio</div>
-            <canvas id="flappyCanvas" width="230" height="195" class="dj-canvas"></canvas>
+          <div id="simonBox" class="game-stage">
+            <div class="simon-info" id="simonStatus">Round: <span id="simonRound">0</span> • Osserva la sequenza</div>
+            <div class="simon-grid">
+              <button type="button" class="simon-pad pad-red" data-pad="0"></button>
+              <button type="button" class="simon-pad pad-cyan" data-pad="1"></button>
+              <button type="button" class="simon-pad pad-yellow" data-pad="2"></button>
+              <button type="button" class="simon-pad pad-green" data-pad="3"></button>
+            </div>
             <div class="action-row">
-              <button type="button" class="action-btn" style="background:#ff4b6e; color:#fff;" onclick="resetFlappy()">Nuovo Volo</button>
+              <button type="button" class="action-btn" style="background:#b38cff; color:#111;" onclick="startSimonGame()">Nuova Sequenza</button>
             </div>
           </div>
 
@@ -992,88 +1077,6 @@
             </div>
           </div>
 
-          <div id="animalesBox" class="game-stage">
-            <div id="aniStatus" style="font-size:10px; color:#ffd24d; font-weight:800; margin-bottom:5px; text-align:center;">Abbina le coppie di animali!</div>
-            <div id="animalesGrid"></div>
-            <div class="action-row">
-              <button type="button" class="action-btn" style="background:#4caf50; color:#fff;" onclick="initAnimales()">Ricomincia</button>
-            </div>
-          </div>
-
-          <div id="bingoBox" class="game-stage">
-            <div style="font-size:11px; color:#6ff0e0; font-weight:800;">Estratto: <span id="bingoDraw" style="color:#ffd24d; font-size:13px;">--</span></div>
-            <div id="bingoBoard"></div>
-            <div class="action-row">
-              <button type="button" class="action-btn" style="background:#e91e63; color:#fff;" onclick="drawBingoNumber()">Estrai Numero</button>
-              <button type="button" class="action-btn" style="background:#6ff0e0; color:#111;" onclick="initBingo()">Nuova Cartella</button>
-            </div>
-          </div>
-
-          <div id="bilharBox" class="game-stage">
-            <div id="bilharStatus" style="font-size:10px; color:#ffd24d; font-weight:800; margin-bottom:4px; text-align:center;">Clicca sul tavolo per tirare!</div>
-            <canvas id="bilharCanvas" width="230" height="155" class="billiards-canvas"></canvas>
-            <div class="action-row">
-              <button type="button" class="action-btn" style="background:#6ff0e0; color:#111;" onclick="resetBilhar()">Reset Tavolo</button>
-            </div>
-          </div>
-
-          <div id="bomberBox" class="game-stage">
-            <div id="bomberStatus" style="font-size:10px; color:#ff9a7a; font-weight:800; margin-bottom:4px; text-align:center;">Muovi e piazza una bomba!</div>
-            <div id="bomberGrid"></div>
-            <div class="action-row">
-              <button type="button" class="action-btn" style="background:#ff9800; color:#111;" onclick="moveBomber(0,-1)">↑ Su</button>
-              <button type="button" class="action-btn" style="background:#ff9800; color:#111;" onclick="moveBomber(0,1)">↓ Giù</button>
-              <button type="button" class="action-btn" style="background:#ff9800; color:#111;" onclick="moveBomber(-1,0)">← Sinistra</button>
-              <button type="button" class="action-btn" style="background:#ff9800; color:#111;" onclick="moveBomber(1,0)">→ Destra</button>
-              <button type="button" class="action-btn" style="background:#ff5252; color:#fff;" onclick="placeBomb()">💣 Bomba</button>
-              <button type="button" class="action-btn" style="background:#6ff0e0; color:#111;" onclick="initBomber()">Reset</button>
-            </div>
-          </div>
-
-          <div id="hanoiBox" class="game-stage">
-            <div class="hanoi-rules">Sposta tutto su <b>Colonna 3</b> senza mettere grande su piccolo.</div>
-            <div id="hanoiInfo">Mosse: <span id="hanoiMoves">0</span></div>
-            <div id="hanoiBoard">
-              <div class="peg-wrap" onclick="handlePeg(0)">
-                <div class="peg" id="p0"><div class="rod"></div></div>
-                <div class="peg-label">Colonna 1</div>
-              </div>
-              <div class="peg-wrap" onclick="handlePeg(1)">
-                <div class="peg" id="p1"><div class="rod"></div></div>
-                <div class="peg-label">Colonna 2</div>
-              </div>
-              <div class="peg-wrap" onclick="handlePeg(2)">
-                <div class="peg" id="p2"><div class="rod"></div></div>
-                <div class="peg-label">Colonna 3</div>
-              </div>
-            </div>
-            <div class="action-row">
-              <button type="button" class="action-btn" style="background:#ffca28; color:#111;" onclick="resetHanoi()">Ricomincia</button>
-            </div>
-          </div>
-
-          <div id="memoryBox" class="game-stage">
-            <div id="memoryGrid"></div>
-            <div class="action-row">
-              <button type="button" class="action-btn" style="background:#ff9800; color:#111;" onclick="initMemory()">Ricomincia</button>
-            </div>
-          </div>
-
-          <div id="fifteenBox" class="game-stage">
-            <div id="fifteenBoard"></div>
-            <div class="action-row">
-              <button type="button" class="action-btn" style="background:#00bcd4; color:#111;" onclick="shuffle15()">Mischia</button>
-            </div>
-          </div>
-
-          <div id="lightsBox" class="game-stage">
-            <div style="font-size:10px; color:#ccc; margin-bottom:5px;">Spegni tutti i quadrati!</div>
-            <div id="lightsBoard"></div>
-            <div class="action-row">
-              <button type="button" class="action-btn" style="background:#e91e63; color:#fff;" onclick="newLights()">Nuova Partita</button>
-            </div>
-          </div>
-
           <div id="trisBox" class="game-stage">
             <div id="trisStatus">Tocca a te (X)</div>
             <div id="trisBoard"></div>
@@ -1081,12 +1084,39 @@
               <button type="button" class="action-btn" style="background:#00e676; color:#111;" onclick="resetTris()">Nuova Partita</button>
             </div>
           </div>
+
+          <div id="lightsBox" class="game-stage">
+            <div id="lightsStatus" style="font-size:10px; color:#ccc; margin-bottom:5px;">Spegni tutti i quadrati!</div>
+            <div id="lightsBoard"></div>
+            <div class="action-row">
+              <button type="button" class="action-btn" style="background:#e91e63; color:#fff;" onclick="newLights()">Nuova Partita</button>
+            </div>
+          </div>
+
+          <div id="slotBox" class="game-stage">
+            <div class="slot-machine">
+              <div class="slot-credits">
+                <span>🪙 Crediti: <strong id="slotCredits">100</strong></span>
+                <span>Puntata: <strong>10</strong></span>
+              </div>
+              <div class="slot-reels">
+                <div class="slot-reel" id="reel0">7️⃣</div>
+                <div class="slot-reel" id="reel1">🍒</div>
+                <div class="slot-reel" id="reel2">💎</div>
+              </div>
+              <div class="slot-msg" id="slotMsg">Premi GIRA per tentare la fortuna!</div>
+            </div>
+            <div class="action-row">
+              <button type="button" class="action-btn" id="btnSpinSlot" style="background:#ffd24d; color:#111;" onclick="spinSlot()">🎰 GIRA (10)</button>
+              <button type="button" class="action-btn" style="background:#6ff0e0; color:#111;" onclick="resetSlot()">Ricarica 100 Crediti</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- COLONNA DESTRA: NOKIA + MP4 (9s) GRANDE QUANTO LO SPAZIO + EQ STREAM -->
+  <!-- COLONNA DESTRA: NOKIA FULL SIZE + MP4 (9s) + EQ STREAM -->
   <div class="panel-right" id="rightPanel">
     <div class="right-top-controls">
       <div class="btn-red-mini" id="btnRedMini" title="Play / Pausa Audio"></div>
@@ -1110,10 +1140,9 @@
           <div class="screen-internal">
             <div class="info-layer" id="nokiaInfoLayer"></div>
 
-            <!-- MP4 grande quanto tutto lo spazio disponibile dentro lo schermo -->
             <div class="nokia-mp4-slot" id="nokiaMp4Slot">
               <img id="nokiaMp4Poster" class="nokia-mp4-poster" src="https://xatimg.com/image/8ayb6QyFNMqA.jpg" alt="Sigla">
-              <video id="nokiaSiglaVideo" class="nokia-sigla-video" playsinline preload="auto"></video>
+              <video id="nokiaSiglaVideo" class="nokia-sigla-video" playsinline preload="metadata"></video>
               <span class="cover-badge-live" id="nokiaAudioBadge">STANDBY</span>
             </div>
 
@@ -1159,17 +1188,11 @@
 
 <script>
   const games = [
-    { id: 'flappy', short: 'Flappy DJ', name: 'Flappy DJ', icon: '🎧', color: '#ff4b6e' },
+    { id: 'simon', short: 'Simon', name: 'Simon Says', icon: '🎮', color: '#b38cff' },
     { id: 'blackjack', short: '21', name: 'Gioco del 21', icon: '🃏', color: '#00e676' },
-    { id: 'memory', short: 'Memória', name: 'Memória Match', icon: '🧠', color: '#ff9800' },
-    { id: 'animales', short: 'Animales', name: 'Animales Match', icon: '🐸', color: '#8bc34a' },
-    { id: 'bingo', short: 'Bingo', name: 'Bingo Live', icon: '🎱', color: '#e91e63' },
-    { id: 'bilhar', short: 'Bilhar', name: 'Bilhar Club', icon: '🎱', color: '#00bcd4' },
-    { id: 'bomber', short: 'Bomber Blast', name: 'Bomber Blast', icon: '💣', color: '#ff5252' },
-    { id: 'hanoi', short: 'Hanoi', name: 'Torre di Hanoi', icon: '🗼', color: '#ffca28' },
-    { id: 'fifteen', short: '15', name: 'Gioco del 15', icon: '🔢', color: '#6ff0e0' },
+    { id: 'tris', short: 'Tris', name: 'Tris vs CPU', icon: '❌', color: '#ff2a6d' },
     { id: 'lights', short: 'Lights Out', name: 'Lights Out', icon: '💡', color: '#ff7ad9' },
-    { id: 'tris', short: 'Tris', name: 'Tris vs CPU', icon: '❌', color: '#b38cff' }
+    { id: 'slot', short: 'Slot 777', name: 'Slot Arcade 777', icon: '🎰', color: '#ffd24d' }
   ];
 
   let selectedGameId = games[0].id;
@@ -1200,26 +1223,16 @@
   }
 
   const stageMap = {
-    flappy: 'flappyBox',
+    simon: 'simonBox',
     blackjack: 'blackjackBox',
-    memory: 'memoryBox',
-    animales: 'animalesBox',
-    bingo: 'bingoBox',
-    bilhar: 'bilharBox',
-    bomber: 'bomberBox',
-    hanoi: 'hanoiBox',
-    fifteen: 'fifteenBox',
+    tris: 'trisBox',
     lights: 'lightsBox',
-    tris: 'trisBox'
+    slot: 'slotBox'
   };
-
-  let fLoopId = null;
-  let bLoopId = null;
 
   function tornaNormale() {
     activeGameId = null;
-    cancelAnimationFrame(fLoopId);
-    cancelAnimationFrame(bLoopId);
+    simonPlaying = false;
     gameOverlay.classList.remove('open');
     gamesVerticalList.classList.remove('open');
     document.querySelectorAll('.game-stage').forEach(st => st.style.display = 'none');
@@ -1229,8 +1242,7 @@
   document.getElementById('btnSairTop').addEventListener('click', tornaNormale);
   document.getElementById('closeWinBtn').addEventListener('click', function () {
     activeGameId = null;
-    cancelAnimationFrame(fLoopId);
-    cancelAnimationFrame(bLoopId);
+    simonPlaying = false;
     gameOverlay.classList.remove('open');
     document.querySelectorAll('.game-stage').forEach(st => st.style.display = 'none');
   });
@@ -1241,9 +1253,6 @@
     const gObj = games.find(x => x.id === gameId) || games[0];
     selectedGameId = gObj.id;
     activeGameId = gObj.id;
-
-    cancelAnimationFrame(fLoopId);
-    cancelAnimationFrame(bLoopId);
 
     document.getElementById('winTitle').textContent = gObj.icon + ' ' + gObj.name;
     document.querySelectorAll('.game-stage').forEach(st => st.style.display = 'none');
@@ -1258,17 +1267,11 @@
     renderVerticalGames();
     renderSideRail();
 
-    if (gObj.id === 'flappy') resetFlappy();
+    if (gObj.id === 'simon') startSimonGame();
     if (gObj.id === 'blackjack') resetBlackjack();
-    if (gObj.id === 'memory') initMemory();
-    if (gObj.id === 'animales') initAnimales();
-    if (gObj.id === 'bingo') initBingo();
-    if (gObj.id === 'bilhar') resetBilhar();
-    if (gObj.id === 'bomber') initBomber();
-    if (gObj.id === 'hanoi') resetHanoi();
-    if (gObj.id === 'fifteen') shuffle15();
-    if (gObj.id === 'lights') newLights();
     if (gObj.id === 'tris') resetTris();
+    if (gObj.id === 'lights') newLights();
+    if (gObj.id === 'slot') renderSlot();
   }
 
   function renderSideRail() {
@@ -1341,6 +1344,7 @@
   audio.muted = true;
 
   let introTimer = null;
+  let siglaCheckTimer = null;
   let isPlaying = false;
   let eqEnabledByUser = true;
   let audioCtx = null;
@@ -1410,11 +1414,11 @@
       if (hasStreamBins) {
         const binIdx = Math.min(dataArray.length - 1, Math.floor((i / eqBars.length) * 32));
         const norm = (dataArray[binIdx] || 0) / 255;
-        const h = Math.max(6, Math.min(52, 6 + norm * 46));
+        const h = Math.max(6, Math.min(50, 6 + norm * 44));
         bar.style.height = `${h}px`;
       } else {
         const beat = Math.abs(Math.sin(t * 5.2 + i * 0.75)) * 0.65 + Math.abs(Math.cos(t * 2.7 - i * 0.5)) * 0.35;
-        const h = Math.max(6, Math.min(50, 6 + beat * 40 * volFactor));
+        const h = Math.max(6, Math.min(48, 6 + beat * 38 * volFactor));
         bar.style.height = `${h}px`;
       }
     });
@@ -1430,7 +1434,19 @@
     });
   }
 
+  function clearSiglaTimers() {
+    if (introTimer) {
+      clearTimeout(introTimer);
+      introTimer = null;
+    }
+    if (siglaCheckTimer) {
+      clearTimeout(siglaCheckTimer);
+      siglaCheckTimer = null;
+    }
+  }
+
   function muteAndHideSigla() {
+    clearSiglaTimers();
     siglaVideo.muted = true;
     siglaVideo.volume = 0;
     siglaVideo.pause();
@@ -1439,11 +1455,31 @@
     mp4PosterEl.style.display = 'block';
   }
 
-  async function startWithSigla() {
-    if (introTimer) {
-      clearTimeout(introTimer);
-      introTimer = null;
+  function switchToLiveStreamNow() {
+    muteAndHideSigla();
+    isPlaying = true;
+    audioBadgeEl.textContent = 'LIVE AUDIO';
+    audio.muted = false;
+    audio.volume = Number(volControl.value || 0.5);
+    if (audio.paused) {
+      audio.play().catch(() => {});
     }
+    currentTrackTitle = "";
+    syncStreamInfo();
+  }
+
+  siglaVideo.addEventListener('error', () => {
+    if (introTimer) switchToLiveStreamNow();
+  });
+
+  siglaVideo.addEventListener('stalled', () => {
+    if (introTimer && siglaVideo.readyState < 2) {
+      mp4PosterEl.style.display = 'block';
+    }
+  });
+
+  async function startWithSigla() {
+    muteAndHideSigla();
     nokiaBox.classList.add('open');
     eqVisualizerEl.style.display = 'flex';
     btnRedMini.classList.add('playing');
@@ -1456,13 +1492,26 @@
     const targetVol = Number(volControl.value || 0.5);
     audioBadgeEl.textContent = `SIGLA ${INTRO_SECONDS}s`;
 
-    mp4PosterEl.style.display = 'none';
+    mp4PosterEl.style.display = 'block';
     siglaVideo.style.display = 'block';
     siglaVideo.src = SIGLA_MP4_URL;
     siglaVideo.currentTime = 0;
     siglaVideo.muted = false;
     siglaVideo.volume = targetVol;
-    siglaVideo.play().catch(() => {});
+    siglaVideo.load();
+
+    siglaVideo.play().then(() => {
+      mp4PosterEl.style.display = 'none';
+    }).catch(() => {
+      mp4PosterEl.style.display = 'block';
+    });
+
+    siglaCheckTimer = setTimeout(() => {
+      if (siglaVideo.paused || siglaVideo.readyState < 2) {
+        mp4PosterEl.style.display = 'block';
+        audioBadgeEl.textContent = 'COVER / LIVE';
+      }
+    }, 1800);
 
     audio.volume = 0;
     audio.muted = true;
@@ -1473,24 +1522,12 @@
 
     introTimer = setTimeout(() => {
       introTimer = null;
-      muteAndHideSigla();
-      isPlaying = true;
-      audioBadgeEl.textContent = 'LIVE AUDIO';
-      audio.muted = false;
-      audio.volume = Number(volControl.value || 0.5);
-      if (audio.paused) {
-        audio.play().catch(() => {});
-      }
-      currentTrackTitle = "";
-      syncStreamInfo();
+      switchToLiveStreamNow();
     }, INTRO_SECONDS * 1000);
   }
 
   async function playStreamDirect() {
-    if (introTimer) {
-      clearTimeout(introTimer);
-      introTimer = null;
-    }
+    muteAndHideSigla();
     nokiaBox.classList.add('open');
     eqVisualizerEl.style.display = 'flex';
     initAudioAnalyser();
@@ -1498,7 +1535,6 @@
       await audioCtx.resume().catch(() => {});
     }
 
-    muteAndHideSigla();
     if (!audio.src) {
       audio.src = STREAM_URL;
     }
@@ -1514,10 +1550,6 @@
   }
 
   function stopAll() {
-    if (introTimer) {
-      clearTimeout(introTimer);
-      introTimer = null;
-    }
     muteAndHideSigla();
 
     audio.pause();
@@ -1566,7 +1598,7 @@
         '1': { tag: 'OROSCOPO', main: 'Energia Alta', sub: 'Giornata ottima per sfide e arcade.' },
         '2': { tag: 'CITTA', main: 'Torino • Italia', sub: 'Connessione attiva su canale games.' },
         '3': { tag: 'DATA', main: now.toLocaleDateString('it-IT'), sub: now.toLocaleTimeString('it-IT') },
-        '4': { tag: 'HISTORY', main: 'Diablo Games 5', sub: '11 minigiochi pronti nel rettangolo.' }
+        '4': { tag: 'HISTORY', main: 'Diablo Games 5', sub: '5 minigiochi pronti nel rettangolo.' }
       };
       const item = map[k] || { tag: 'INFO', main: 'Nokia Mode', sub: 'Tasto ' + k };
       nokiaInfoLayer.innerHTML = `<div class="info-tag">${item.tag}</div><div class="info-main">${item.main}</div><div class="info-sub">${item.sub}</div>`;
@@ -1612,10 +1644,14 @@
     animateVisualizer();
   });
 
-  /* 1. FLAPPY DJ */
-  const fCanvas = document.getElementById('flappyCanvas');
-  const fCtx = fCanvas.getContext('2d');
-  let fBird, fPipes, fScore, fDead;
+  /* ==========================================
+     1. SIMON SAYS NEON
+  ========================================== */
+  const simonPads = Array.from(document.querySelectorAll('.simon-pad'));
+  let simonSeq = [];
+  let simonStep = 0;
+  let simonLocked = true;
+  let simonPlaying = false;
 
   function updateBestRecord(val) {
     const recEl = document.getElementById('recordValue');
@@ -1623,93 +1659,67 @@
     if (val > cur) recEl.textContent = String(val);
   }
 
-  function resetFlappy() {
-    cancelAnimationFrame(fLoopId);
-    fBird = { x: 42, y: 98, vy: 0, r: 9 };
-    fPipes = [];
-    fScore = 0;
-    fDead = false;
-    document.getElementById('flappyScore').textContent = '0';
-    for (let i = 0; i < 3; i++) spawnPipe(155 + i * 85);
-    loopFlappy();
+  function flashSimonPad(idx, ms = 320) {
+    return new Promise(resolve => {
+      const pad = simonPads[idx];
+      if (!pad) return resolve();
+      pad.classList.add('lit');
+      setTimeout(() => {
+        pad.classList.remove('lit');
+        setTimeout(resolve, 140);
+      }, ms);
+    });
   }
 
-  function spawnPipe(xPos) {
-    const gap = 70;
-    const topH = 18 + Math.random() * 80;
-    fPipes.push({ x: xPos, top: topH, bottom: topH + gap, w: 26, passed: false });
-  }
+  async function playSimonSequence() {
+    simonLocked = true;
+    simonStep = 0;
+    document.getElementById('simonRound').textContent = String(simonSeq.length);
+    document.getElementById('simonStatus').innerHTML = `Round: <span id="simonRound">${simonSeq.length}</span> • Osserva...`;
 
-  function flapJump() {
-    if (activeGameId !== 'flappy') return;
-    if (fDead) { resetFlappy(); return; }
-    fBird.vy = -5.2;
-  }
-
-  fCanvas.addEventListener('click', flapJump);
-  window.addEventListener('keydown', function (e) {
-    if (e.code === 'Space' && activeGameId === 'flappy') {
-      e.preventDefault();
-      flapJump();
+    for (let i = 0; i < simonSeq.length; i++) {
+      if (!simonPlaying || activeGameId !== 'simon') return;
+      await flashSimonPad(simonSeq[i], 340);
     }
+
+    if (!simonPlaying || activeGameId !== 'simon') return;
+    simonLocked = false;
+    document.getElementById('simonStatus').innerHTML = `Round: <span id="simonRound">${simonSeq.length}</span> • Ripeti la sequenza!`;
+  }
+
+  function startSimonGame() {
+    simonSeq = [Math.floor(Math.random() * 4)];
+    simonPlaying = true;
+    playSimonSequence();
+  }
+
+  simonPads.forEach(pad => {
+    pad.addEventListener('click', async function () {
+      if (simonLocked || !simonPlaying || activeGameId !== 'simon') return;
+      const idx = Number(this.getAttribute('data-pad'));
+      await flashSimonPad(idx, 180);
+
+      if (idx === simonSeq[simonStep]) {
+        simonStep++;
+        if (simonStep >= simonSeq.length) {
+          updateBestRecord(simonSeq.length);
+          simonLocked = true;
+          simonSeq.push(Math.floor(Math.random() * 4));
+          setTimeout(() => {
+            if (simonPlaying && activeGameId === 'simon') playSimonSequence();
+          }, 500);
+        }
+      } else {
+        simonPlaying = false;
+        simonLocked = true;
+        document.getElementById('simonStatus').innerHTML = `Errore al round <span id="simonRound">${simonSeq.length}</span>! Premi Nuova Sequenza.`;
+      }
+    });
   });
 
-  function loopFlappy() {
-    if (activeGameId !== 'flappy') return;
-    fCtx.clearRect(0, 0, fCanvas.width, fCanvas.height);
-
-    if (!fDead) {
-      fBird.vy += 0.32;
-      fBird.y += fBird.vy;
-
-      if (fBird.y - fBird.r < 0 || fBird.y + fBird.r > fCanvas.height) {
-        fDead = true;
-      }
-
-      fPipes.forEach(p => {
-        p.x -= 2.0;
-        if (
-          fBird.x + fBird.r > p.x &&
-          fBird.x - fBird.r < p.x + p.w &&
-          (fBird.y - fBird.r < p.top || fBird.y + fBird.r > p.bottom)
-        ) {
-          fDead = true;
-        }
-        if (!p.passed && p.x + p.w < fBird.x) {
-          p.passed = true;
-          fScore++;
-          document.getElementById('flappyScore').textContent = fScore;
-          updateBestRecord(fScore);
-        }
-      });
-
-      if (fPipes.length && fPipes[0].x + fPipes[0].w < -10) {
-        fPipes.shift();
-        spawnPipe(fPipes[fPipes.length - 1].x + 85);
-      }
-    }
-
-    fPipes.forEach(p => {
-      fCtx.fillStyle = '#00e676';
-      fCtx.fillRect(p.x, 0, p.w, p.top);
-      fCtx.fillRect(p.x, p.bottom, p.w, fCanvas.height - p.bottom);
-    });
-
-    fCtx.fillStyle = fDead ? '#ff5252' : '#ffd24d';
-    fCtx.beginPath();
-    fCtx.arc(fBird.x, fBird.y, fBird.r, 0, Math.PI * 2);
-    fCtx.fill();
-
-    if (fDead) {
-      fCtx.fillStyle = '#fff';
-      fCtx.font = 'bold 12px sans-serif';
-      fCtx.fillText('GAME OVER — Clicca', 50, 100);
-    }
-
-    fLoopId = requestAnimationFrame(loopFlappy);
-  }
-
-  /* 2. GIOCO DEL 21 */
+  /* ==========================================
+     2. GIOCO DEL 21
+  ========================================== */
   let bjPlayer = [], bjDealer = [], bjOver = false;
   const ranks = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
   const suits = ['♠','♥','♦','♣'];
@@ -1780,415 +1790,9 @@
     }
   }
 
-  /* 3. MEMORIA MATCH */
-  let memCards = [], memOpen = [], memLock = false;
-  const memEmojis = ['🔥','⚡','🎯','🚀','👾','🎲','🎸','🔔'];
-
-  function initMemory() {
-    const deck = [...memEmojis, ...memEmojis].sort(() => Math.random() - 0.5);
-    memCards = deck.map((em, i) => ({ id: i, em, revealed: false, matched: false }));
-    memOpen = [];
-    memLock = false;
-    renderMemory();
-  }
-
-  function renderMemory() {
-    const grid = document.getElementById('memoryGrid');
-    grid.innerHTML = '';
-    memCards.forEach(c => {
-      const div = document.createElement('div');
-      div.className = 'mem-card' + (c.matched ? ' matched' : (c.revealed ? ' revealed' : ''));
-      div.textContent = (c.revealed || c.matched) ? c.em : '❓';
-      div.addEventListener('click', () => {
-        if (memLock || c.revealed || c.matched) return;
-        c.revealed = true;
-        memOpen.push(c);
-        renderMemory();
-        if (memOpen.length === 2) {
-          memLock = true;
-          const [a, b] = memOpen;
-          if (a.em === b.em) {
-            a.matched = b.matched = true;
-            memOpen = [];
-            memLock = false;
-            renderMemory();
-          } else {
-            setTimeout(() => {
-              a.revealed = b.revealed = false;
-              memOpen = [];
-              memLock = false;
-              renderMemory();
-            }, 650);
-          }
-        }
-      });
-      grid.appendChild(div);
-    });
-  }
-
-  /* 4. ANIMALES MATCH */
-  let aniList = [], aniSelected = null;
-  const aniPool = ['🐸','🦊','🐼','🦁','🐨','🐙','🐯','🦄'];
-
-  function initAnimales() {
-    const pairDeck = [...aniPool, ...aniPool].sort(() => Math.random() - 0.5);
-    aniList = pairDeck.map((icon, idx) => ({ idx, icon, done: false }));
-    aniSelected = null;
-    document.getElementById('aniStatus').textContent = 'Abbina le coppie di animali!';
-    renderAnimales();
-  }
-
-  function renderAnimales() {
-    const grid = document.getElementById('animalesGrid');
-    grid.innerHTML = '';
-    aniList.forEach(item => {
-      const cell = document.createElement('div');
-      cell.className = 'ani-cell' + (item.done ? ' done' : (aniSelected === item.idx ? ' sel' : ''));
-      cell.textContent = item.icon;
-      cell.addEventListener('click', () => {
-        if (item.done) return;
-        if (aniSelected === null) {
-          aniSelected = item.idx;
-          renderAnimales();
-        } else if (aniSelected === item.idx) {
-          aniSelected = null;
-          renderAnimales();
-        } else {
-          const prev = aniList[aniSelected];
-          if (prev.icon === item.icon) {
-            prev.done = item.done = true;
-            aniSelected = null;
-            renderAnimales();
-            if (aniList.every(x => x.done)) {
-              document.getElementById('aniStatus').textContent = 'Tutti abbinati!';
-            }
-          } else {
-            aniSelected = null;
-            renderAnimales();
-          }
-        }
-      });
-      grid.appendChild(cell);
-    });
-  }
-
-  /* 5. BINGO LIVE */
-  let bingoCard = [], bingoPool = [];
-
-  function initBingo() {
-    const nums = [];
-    for (let n = 1; n <= 75; n++) nums.push(n);
-    nums.sort(() => Math.random() - 0.5);
-    bingoCard = nums.slice(0, 25).map(n => ({ n, hit: false }));
-    bingoCard[12] = { n: '★', hit: true };
-    bingoPool = [];
-    for (let n = 1; n <= 75; n++) bingoPool.push(n);
-    bingoPool.sort(() => Math.random() - 0.5);
-    document.getElementById('bingoDraw').textContent = '--';
-    renderBingo();
-  }
-
-  function drawBingoNumber() {
-    if (!bingoPool.length) return;
-    const num = bingoPool.pop();
-    document.getElementById('bingoDraw').textContent = num;
-    bingoCard.forEach(cell => {
-      if (cell.n === num) cell.hit = true;
-    });
-    renderBingo();
-  }
-
-  function renderBingo() {
-    const board = document.getElementById('bingoBoard');
-    board.innerHTML = '';
-    bingoCard.forEach(cell => {
-      const div = document.createElement('div');
-      div.className = 'bingo-num' + (cell.hit ? ' hit' : '');
-      div.textContent = cell.n;
-      div.addEventListener('click', () => {
-        cell.hit = !cell.hit;
-        renderBingo();
-      });
-      board.appendChild(div);
-    });
-  }
-
-  /* 6. BILHAR CLUB */
-  const bCanvas = document.getElementById('bilharCanvas');
-  const bCtx = bCanvas.getContext('2d');
-  let cueBall, targetBalls;
-
-  function resetBilhar() {
-    cancelAnimationFrame(bLoopId);
-    cueBall = { x: 52, y: 78, vx: 0, vy: 0, r: 7, color: '#ffffff' };
-    targetBalls = [
-      { x: 162, y: 78, vx: 0, vy: 0, r: 7, color: '#ff5252', potted: false },
-      { x: 177, y: 68, vx: 0, vy: 0, r: 7, color: '#ffd24d', potted: false },
-      { x: 177, y: 88, vx: 0, vy: 0, r: 7, color: '#00e676', potted: false }
-    ];
-    document.getElementById('bilharStatus').textContent = 'Clicca sul tavolo per tirare!';
-    loopBilhar();
-  }
-
-  bCanvas.addEventListener('click', function (e) {
-    if (activeGameId !== 'bilhar') return;
-    const rect = bCanvas.getBoundingClientRect();
-    const scaleX = bCanvas.width / rect.width;
-    const scaleY = bCanvas.height / rect.height;
-    const mx = (e.clientX - rect.left) * scaleX;
-    const my = (e.clientY - rect.top) * scaleY;
-    const dx = mx - cueBall.x;
-    const dy = my - cueBall.y;
-    const dist = Math.hypot(dx, dy) || 1;
-    cueBall.vx = (dx / dist) * 6.5;
-    cueBall.vy = (dy / dist) * 6.5;
-  });
-
-  function loopBilhar() {
-    if (activeGameId !== 'bilhar') return;
-    bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
-
-    const all = [cueBall, ...targetBalls.filter(b => !b.potted)];
-    all.forEach(b => {
-      b.x += b.vx;
-      b.y += b.vy;
-      b.vx *= 0.985;
-      b.vy *= 0.985;
-      if (b.x - b.r < 6 || b.x + b.r > bCanvas.width - 6) { b.vx *= -0.9; b.x = Math.max(6 + b.r, Math.min(bCanvas.width - 6 - b.r, b.x)); }
-      if (b.y - b.r < 6 || b.y + b.r > bCanvas.height - 6) { b.vy *= -0.9; b.y = Math.max(6 + b.r, Math.min(bCanvas.height - 6 - b.r, b.y)); }
-    });
-
-    for (let i = 0; i < all.length; i++) {
-      for (let j = i + 1; j < all.length; j++) {
-        const a = all[i], b = all[j];
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const d = Math.hypot(dx, dy);
-        if (d > 0 && d < a.r + b.r) {
-          const nx = dx / d, ny = dy / d;
-          const overlap = (a.r + b.r - d) / 2;
-          a.x -= nx * overlap; a.y -= ny * overlap;
-          b.x += nx * overlap; b.y += ny * overlap;
-          const tempVx = a.vx, tempVy = a.vy;
-          a.vx = b.vx; a.vy = b.vy;
-          b.vx = tempVx; b.vy = tempVy;
-        }
-      }
-    }
-
-    targetBalls.forEach(b => {
-      if (b.potted) return;
-      if ((b.x < 18 && b.y < 18) || (b.x > bCanvas.width - 18 && b.y > bCanvas.height - 18) || (b.x > bCanvas.width - 18 && b.y < 18) || (b.x < 18 && b.y > bCanvas.height - 18)) {
-        b.potted = true;
-      }
-    });
-
-    const pockets = [[10,10],[bCanvas.width/2,8],[bCanvas.width-10,10],[10,bCanvas.height-10],[bCanvas.width/2,bCanvas.height-8],[bCanvas.width-10,bCanvas.height-10]];
-    pockets.forEach(([px, py]) => {
-      bCtx.fillStyle = '#061a10';
-      bCtx.beginPath(); bCtx.arc(px, py, 8, 0, Math.PI * 2); bCtx.fill();
-    });
-
-    all.forEach(b => {
-      bCtx.fillStyle = b.color;
-      bCtx.beginPath(); bCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); bCtx.fill();
-    });
-
-    if (targetBalls.every(b => b.potted)) {
-      document.getElementById('bilharStatus').textContent = 'Tavolo pulito!';
-    }
-
-    bLoopId = requestAnimationFrame(loopBilhar);
-  }
-
-  /* 7. BOMBER BLAST */
-  const bCols = 7, bRows = 7;
-  let bGrid = [], bPlayer = { x: 1, y: 1 }, bBlast = [];
-
-  function initBomber() {
-    bGrid = [];
-    bPlayer = { x: 1, y: 1 };
-    bBlast = [];
-    for (let y = 0; y < bRows; y++) {
-      const row = [];
-      for (let x = 0; x < bCols; x++) {
-        if (x === 0 || y === 0 || x === bCols - 1 || y === bRows - 1 || (x % 2 === 0 && y % 2 === 0)) {
-          row.push('wall');
-        } else if ((x > 2 || y > 2) && Math.random() < 0.45) {
-          row.push('box');
-        } else {
-          row.push('empty');
-        }
-      }
-      bGrid.push(row);
-    }
-    document.getElementById('bomberStatus').textContent = 'Muovi e piazza una bomba!';
-    renderBomber();
-  }
-
-  function moveBomber(dx, dy) {
-    const nx = bPlayer.x + dx;
-    const ny = bPlayer.y + dy;
-    if (bGrid[ny] && bGrid[ny][nx] === 'empty') {
-      bPlayer.x = nx;
-      bPlayer.y = ny;
-      renderBomber();
-    }
-  }
-
-  function placeBomb() {
-    const { x, y } = bPlayer;
-    const coords = [[x,y],[x+1,y],[x-1,y],[x,y+1],[x,y-1]];
-    bBlast = coords;
-    coords.forEach(([cx, cy]) => {
-      if (bGrid[cy] && bGrid[cy][cx] === 'box') {
-        bGrid[cy][cx] = 'empty';
-      }
-    });
-    renderBomber();
-    setTimeout(() => {
-      bBlast = [];
-      renderBomber();
-    }, 350);
-  }
-
-  function renderBomber() {
-    const el = document.getElementById('bomberGrid');
-    el.innerHTML = '';
-    for (let y = 0; y < bRows; y++) {
-      for (let x = 0; x < bCols; x++) {
-        const cell = document.createElement('div');
-        const isBlast = bBlast.some(([bx, by]) => bx === x && by === y);
-        cell.className = 'bomb-cell ' + (isBlast ? 'blast' : bGrid[y][x]);
-        if (bPlayer.x === x && bPlayer.y === y) cell.textContent = '😎';
-        else if (isBlast) cell.textContent = '💥';
-        else if (bGrid[y][x] === 'box') cell.textContent = '📦';
-        el.appendChild(cell);
-      }
-    }
-  }
-
-  /* 8. TORRE DI HANOI */
-  let pegs = [[], [], []], selPeg = null, hMoves = 0;
-
-  function resetHanoi() {
-    pegs = [[4, 3, 2, 1], [], []];
-    selPeg = null;
-    hMoves = 0;
-    document.getElementById('hanoiMoves').textContent = '0';
-    renderHanoi();
-  }
-
-  function handlePeg(idx) {
-    if (selPeg === null) {
-      if (pegs[idx].length > 0) {
-        selPeg = idx;
-        renderHanoi();
-      }
-    } else {
-      if (selPeg !== idx) {
-        const moving = pegs[selPeg][pegs[selPeg].length - 1];
-        const topDest = pegs[idx][pegs[idx].length - 1];
-        if (!topDest || moving < topDest) {
-          pegs[idx].push(pegs[selPeg].pop());
-          hMoves++;
-          document.getElementById('hanoiMoves').textContent = hMoves;
-        }
-      }
-      selPeg = null;
-      renderHanoi();
-    }
-  }
-
-  function renderHanoi() {
-    for (let i = 0; i < 3; i++) {
-      const pegEl = document.getElementById('p' + i);
-      pegEl.classList.toggle('selected', selPeg === i);
-      pegEl.innerHTML = '<div class="rod"></div>';
-      pegs[i].forEach((diskSize, dIdx) => {
-        const d = document.createElement('div');
-        const isTop = dIdx === pegs[i].length - 1;
-        d.className = 'disk d' + diskSize + ((selPeg === i && isTop) ? ' lifted' : '');
-        pegEl.appendChild(d);
-      });
-    }
-  }
-
-  /* 9. GIOCO DEL 15 */
-  let board15 = [];
-
-  function shuffle15() {
-    board15 = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];
-    let emptyIdx = 15;
-    for (let s = 0; s < 120; s++) {
-      const r = Math.floor(emptyIdx / 4), c = emptyIdx % 4;
-      const nb = [];
-      if (r > 0) nb.push(emptyIdx - 4);
-      if (r < 3) nb.push(emptyIdx + 4);
-      if (c > 0) nb.push(emptyIdx - 1);
-      if (c < 3) nb.push(emptyIdx + 1);
-      const pick = nb[Math.floor(Math.random() * nb.length)];
-      [board15[emptyIdx], board15[pick]] = [board15[pick], board15[emptyIdx]];
-      emptyIdx = pick;
-    }
-    render15();
-  }
-
-  function render15() {
-    const el = document.getElementById('fifteenBoard');
-    el.innerHTML = '';
-    const emptyIdx = board15.indexOf(0);
-    const eR = Math.floor(emptyIdx / 4), eC = emptyIdx % 4;
-    board15.forEach((val, idx) => {
-      const tile = document.createElement('div');
-      tile.className = 'tile15' + (val === 0 ? ' empty' : '');
-      tile.textContent = val === 0 ? '' : val;
-      if (val !== 0) {
-        tile.addEventListener('click', () => {
-          const r = Math.floor(idx / 4), c = idx % 4;
-          if (Math.abs(r - eR) + Math.abs(c - eC) === 1) {
-            [board15[idx], board15[emptyIdx]] = [board15[emptyIdx], board15[idx]];
-            render15();
-          }
-        });
-      }
-      el.appendChild(tile);
-    });
-  }
-
-  /* 10. LIGHTS OUT */
-  let lightsState = [];
-
-  function toggleLight(idx) {
-    const r = Math.floor(idx / 4), c = idx % 4;
-    [[r,c],[r-1,c],[r+1,c],[r,c-1],[r,c+1]].forEach(([nr, nc]) => {
-      if (nr >= 0 && nr < 4 && nc >= 0 && nc < 4) {
-        const i = nr * 4 + nc;
-        lightsState[i] = !lightsState[i];
-      }
-    });
-  }
-
-  function newLights() {
-    lightsState = new Array(16).fill(false);
-    for (let k = 0; k < 5; k++) toggleLight(Math.floor(Math.random() * 16));
-    renderLights();
-  }
-
-  function renderLights() {
-    const el = document.getElementById('lightsBoard');
-    el.innerHTML = '';
-    lightsState.forEach((on, idx) => {
-      const cell = document.createElement('div');
-      cell.className = 'light-cell' + (on ? ' on' : '');
-      cell.addEventListener('click', () => {
-        toggleLight(idx);
-        renderLights();
-      });
-      el.appendChild(cell);
-    });
-  }
-
-  /* 11. TRIS VS CPU */
+  /* ==========================================
+     3. TRIS VS CPU
+  ========================================== */
   let trisCells = [], trisDone = false;
 
   function resetTris() {
@@ -2241,8 +1845,114 @@
     });
   }
 
+  /* ==========================================
+     4. LIGHTS OUT
+  ========================================== */
+  let lightsState = [];
+
+  function toggleLight(idx) {
+    const r = Math.floor(idx / 4), c = idx % 4;
+    [[r,c],[r-1,c],[r+1,c],[r,c-1],[r,c+1]].forEach(([nr, nc]) => {
+      if (nr >= 0 && nr < 4 && nc >= 0 && nc < 4) {
+        const i = nr * 4 + nc;
+        lightsState[i] = !lightsState[i];
+      }
+    });
+  }
+
+  function newLights() {
+    lightsState = new Array(16).fill(false);
+    for (let k = 0; k < 5; k++) toggleLight(Math.floor(Math.random() * 16));
+    document.getElementById('lightsStatus').textContent = 'Spegni tutti i quadrati!';
+    renderLights();
+  }
+
+  function renderLights() {
+    const el = document.getElementById('lightsBoard');
+    el.innerHTML = '';
+    lightsState.forEach((on, idx) => {
+      const cell = document.createElement('div');
+      cell.className = 'light-cell' + (on ? ' on' : '');
+      cell.addEventListener('click', () => {
+        toggleLight(idx);
+        renderLights();
+        if (lightsState.every(x => !x)) {
+          document.getElementById('lightsStatus').textContent = 'Grande! Hai spento tutto!';
+        }
+      });
+      el.appendChild(cell);
+    });
+  }
+
+  /* ==========================================
+     5. SLOT ARCADE 777
+  ========================================== */
+  const slotSymbols = ['7️⃣', '💎', '🍒', '🔔', '🍋', '🎧'];
+  let slotCredits = 100;
+  let slotSpinning = false;
+
+  function renderSlot() {
+    document.getElementById('slotCredits').textContent = slotCredits;
+  }
+
+  function resetSlot() {
+    slotCredits = 100;
+    renderSlot();
+    document.getElementById('slotMsg').textContent = 'Crediti ricaricati! Buon divertimento.';
+  }
+
+  function spinSlot() {
+    if (slotSpinning) return;
+    if (slotCredits < 10) {
+      document.getElementById('slotMsg').textContent = 'Crediti esauriti! Premi Ricarica 100.';
+      return;
+    }
+
+    slotSpinning = true;
+    slotCredits -= 10;
+    renderSlot();
+    document.getElementById('slotMsg').textContent = 'Rulli in movimento...';
+
+    const r0 = document.getElementById('reel0');
+    const r1 = document.getElementById('reel1');
+    const r2 = document.getElementById('reel2');
+
+    let ticks = 0;
+    const timer = setInterval(() => {
+      ticks++;
+      r0.textContent = slotSymbols[Math.floor(Math.random() * slotSymbols.length)];
+      r1.textContent = slotSymbols[Math.floor(Math.random() * slotSymbols.length)];
+      r2.textContent = slotSymbols[Math.floor(Math.random() * slotSymbols.length)];
+
+      if (ticks >= 12) {
+        clearInterval(timer);
+        const f0 = slotSymbols[Math.floor(Math.random() * slotSymbols.length)];
+        const f1 = slotSymbols[Math.floor(Math.random() * slotSymbols.length)];
+        const f2 = slotSymbols[Math.floor(Math.random() * slotSymbols.length)];
+        r0.textContent = f0;
+        r1.textContent = f1;
+        r2.textContent = f2;
+
+        if (f0 === f1 && f1 === f2) {
+          const win = f0 === '7️⃣' ? 150 : 60;
+          slotCredits += win;
+          document.getElementById('slotMsg').textContent = `JACKPOT! +${win} crediti!`;
+        } else if (f0 === f1 || f1 === f2 || f0 === f2) {
+          slotCredits += 20;
+          document.getElementById('slotMsg').textContent = 'Coppia! +20 crediti!';
+        } else {
+          document.getElementById('slotMsg').textContent = 'Ritenta il prossimo giro!';
+        }
+
+        renderSlot();
+        slotSpinning = false;
+      }
+    }, 65);
+  }
+
   renderSideRail();
   renderVerticalGames();
+  renderSlot();
   syncStreamInfo();
   setInterval(syncStreamInfo, 10000);
   animateVisualizer();
