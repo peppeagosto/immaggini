@@ -7,6 +7,11 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --neon: #00f2ff;
+    --rainbow: #00f2ff;
+  }
+
   * {
     box-sizing: border-box !important;
     user-select: none;
@@ -15,7 +20,7 @@
 
   html, body {
     margin: 0 !important;
-    padding: 6px 10px !important;
+    padding: 8px 12px !important;
     width: 100% !important;
     min-height: 100% !important;
     background: transparent !important;
@@ -30,7 +35,7 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 14px;
+    gap: 18px;
     overflow: visible !important;
   }
 
@@ -44,22 +49,16 @@
     50% { transform: translateY(-4px) scale(1.02); }
   }
 
-  @keyframes wooferPulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-  }
-
-  /* ==========================================
-     COLONNA SINISTRA: BORDO ARCOBALENO 6PX
-  ========================================== */
   .left-cluster {
     display: flex;
     align-items: flex-start;
-    gap: 5px;
-    flex: 0 1 298px;
+    gap: 6px;
+    flex: 0 1 304px;
     min-width: 0;
-    margin-top: 56px;     /* <--- GIOCO: scende un po' giù */
-    margin-left: -14px;   /* <--- GIOCO: va un po' a sinistra */
+    margin-top: 24px;
+    margin-left: 0;
+    position: relative;
+    z-index: 20;
   }
 
   .side-icon-rail {
@@ -105,7 +104,7 @@
 
   .panel-left {
     width: 100%;
-    max-width: 266px;
+    max-width: 268px;
     border-radius: 18px;
     border: 6px solid transparent;
     background:
@@ -124,7 +123,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 5px;
   }
 
   .brand-pill {
@@ -139,7 +138,7 @@
   }
 
   .btn-sair {
-    padding: 2px 9px;
+    padding: 2px 8px;
     border-radius: 999px;
     border: 1px solid rgba(255, 138, 128, 0.7);
     background: rgba(255, 23, 68, 0.22);
@@ -376,7 +375,7 @@
     display: none;
     flex-direction: column;
     width: 100%;
-    margin-top: 26px;
+    margin-top: 18px;
     padding-top: 10px;
     border-top: 1.5px solid rgba(5, 217, 232, 0.45);
   }
@@ -422,78 +421,35 @@
     width: 100%;
   }
 
-  /* ==========================================
-     COLONNA DESTRA: BORDO ARCOBALENO 6PX
-  ========================================== */
-  .panel-right {
-    width: 310px;
-    min-height: 500px;
-    margin-top: 68px;
-    transform: translateX(28px); /* <--- NOKIA: solo verso destra */
-    border-radius: 16px;
-    border: 6px solid transparent;
-    background:
-      linear-gradient(170deg, rgba(16, 22, 42, 0.98), rgba(28, 12, 36, 1)) padding-box,
-      linear-gradient(135deg, #ff2a6d, #ff9800, #ffd24d, #00e676, #05d9e8, #b38cff, #ff2a6d) border-box;
-    animation: rainbowShift 6s linear infinite;
+  .nokia-right-slot {
+    width: 224px;
+    height: 444px;
+    margin-top: 34px;
+    margin-left: auto;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 8px 34px 8px;
-    position: relative;
-    overflow: visible;
+    align-items: flex-start;
+    justify-content: center;
     flex-shrink: 0;
+    position: relative;
+    z-index: 15;
     font-family: 'Share Tech Mono', monospace !important;
-    --nokia-rainbow: #00f2ff;
   }
 
-  .right-top-controls {
-    width: 100%;
-    min-height: 26px;
+  .nokia-scale-box {
+    width: 218px;
+    height: 422px;
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    z-index: 60;
-  }
-
-  .btn-red-mini {
-    width: 24px;
-    height: 24px;
-    background: radial-gradient(circle, #ff2a2a, #7a0000);
-    border-radius: 50%;
-    border: 2px solid #ff8a80;
-    cursor: pointer;
-    box-shadow: 0 0 12px rgba(255, 42, 42, 0.9), 0 2px 6px rgba(0, 0, 0, 0.95);
-    transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
-    flex-shrink: 0;
-  }
-  .btn-red-mini.playing {
-    background: radial-gradient(circle, #00e676, #006938);
-    border-color: #b9f6ca;
-    box-shadow: 0 0 14px rgba(0, 230, 118, 0.95), 0 2px 6px rgba(0, 0, 0, 0.95);
-  }
-  .btn-red-mini:active { transform: scale(0.92); }
-
-  .nokia-scaler {
-    width: 100%;
-    height: 416px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    z-index: 10;
-    overflow: visible;
-    perspective: 950px;
+    perspective: 1600px;
   }
 
   .nokia-container {
     position: relative;
     width: 320px;
-    height: 720px;
-    transform: scale(0.575);
-    transform-origin: center center;
+    height: 620px;
+    transform: scale(0.68);
+    transform-origin: top center;
     transform-style: preserve-3d;
     flex-shrink: 0;
   }
@@ -523,205 +479,110 @@
   .s-bl { bottom: 15px; left: 15px; }
   .s-br { bottom: 15px; right: 15px; }
 
-  .panel-right.ghost-on .nokia-base {
-    background: rgba(0, 0, 0, 0.25) !important;
-    backdrop-filter: blur(10px);
-    border-color: var(--nokia-rainbow);
+  .ghost-on .nokia-base {
+    background: rgba(0, 0, 0, 0.2) !important;
+    backdrop-filter: blur(12px);
+    border-color: var(--rainbow);
   }
-  .panel-right.ghost-on .woofer-flap {
-    background: rgba(10, 13, 24, 0.85) !important;
+  .ghost-on .woofer-flap {
+    background: rgba(0, 0, 0, 0.15) !important;
   }
 
   .nokia-base {
     position: absolute;
     width: 100%;
     height: 100%;
-    background: linear-gradient(145deg, #0c0d12, #000);
+    background: linear-gradient(145deg, #0a0a0a, #000);
     border: 4px solid #222;
     border-radius: 45px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.9);
     display: flex;
     flex-direction: column;
     align-items: center;
     z-index: 10;
-    transition: all 0.5s;
+    transition: all 0.6s;
   }
 
   .screen-internal {
     position: absolute;
-    top: 22px;
-    width: 274px;
-    height: 396px;
+    top: 25px;
+    width: 270px;
+    height: 320px;
     background: #000;
     border: 2px solid #111;
     border-radius: 12px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 8px 6px 10px 6px;
-    opacity: 1;
-    z-index: 22;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 2;
   }
 
-  /* STAGE SIGLA MP4 — COLORI ORIGINALI NITIDI, ZERO SFUMATURE/OPACITA/GRADIENTI */
-  #sigla-stage {
-    width: 256px;
-    height: 220px;
-    min-height: 220px;
-    flex-shrink: 0;
-    margin: 0 auto 8px auto;
-    border: none !important;
-    border-radius: 0 !important;
-    background: #000000 !important;
-    box-shadow: none !important;
-    position: relative;
-    overflow: hidden;
-    z-index: 35;
-    filter: none !important;
-    opacity: 1 !important;
-    mix-blend-mode: normal !important;
-    backdrop-filter: none !important;
-  }
+  .power-on .screen-internal { opacity: 1; }
 
-  #sigla-stage .mp4-box {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    background: #000000 !important;
-    border: none !important;
-    box-shadow: none !important;
-    filter: none !important;
-    opacity: 1 !important;
-    mix-blend-mode: normal !important;
-    backdrop-filter: none !important;
-  }
-
-  #siglaVideo {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: none;
-    background: #000000 !important;
-    border: none !important;
-    box-shadow: none !important;
-    filter: none !important;
-    opacity: 1 !important;
-    mix-blend-mode: normal !important;
-    backdrop-filter: none !important;
-  }
-
-  .info-layer {
+  #info-layer {
     position: absolute;
-    inset: 6px;
-    background: rgba(5, 8, 15, 0.97);
-    color: #ffffff;
-    border: 2px solid var(--nokia-rainbow);
-    border-radius: 10px;
-    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9), 0 0 14px var(--nokia-rainbow);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    color: var(--rainbow);
     display: none;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 14px 12px;
-    z-index: 40;
-    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-    font-size: 14px;
-    line-height: 1.45;
-    font-weight: 700;
-  }
-
-  .info-layer .info-tag {
-    display: inline-block;
-    padding: 3px 10px;
-    margin-bottom: 8px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid var(--nokia-rainbow);
-    color: var(--nokia-rainbow);
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-
-  .info-layer .info-main {
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 900;
-    margin-bottom: 6px;
-  }
-
-  .info-layer .info-sub {
-    color: #e6f7ff;
-    font-size: 13px;
-    font-weight: 600;
+    padding: 20px;
+    z-index: 20;
   }
 
   .woofer-flap {
     position: absolute;
-    top: 10px;
+    top: 0;
     width: 50%;
-    height: 58%;
-    background: radial-gradient(circle at 50% 40%, #24293d, #06070c 85%);
-    border: 3px solid var(--nokia-rainbow);
+    height: 60%;
+    background: #050505;
+    border: 3px solid #111;
     z-index: 1;
-    transition: transform 1.05s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, box-shadow 0.4s ease;
+    transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-evenly;
-    padding: 14px 6px;
     visibility: hidden;
-    opacity: 0;
-    backface-visibility: visible;
   }
-  .flap-left { left: 0; border-radius: 45px 8px 8px 15px; transform-origin: left center; }
-  .flap-right { right: 0; border-radius: 8px 45px 15px 8px; transform-origin: right center; }
+  .flap-left { left: 0; border-radius: 45px 0 0 15px; transform-origin: left; }
+  .flap-right { right: 0; border-radius: 0 45px 15px 0; transform-origin: right; }
 
-  .nokia-container.open .woofer-flap {
-    visibility: visible;
-    opacity: 1;
-    z-index: 25;
-    border-color: var(--nokia-rainbow);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.95), 0 0 18px var(--nokia-rainbow), inset 0 0 22px var(--nokia-rainbow);
-  }
-  .nokia-container.open .flap-left { transform: rotateY(-115deg); }
-  .nokia-container.open .flap-right { transform: rotateY(115deg); }
+  .open .woofer-flap { visibility: visible; z-index: 20; }
+  .open .flap-left { transform: rotateY(-135deg); }
+  .open .flap-right { transform: rotateY(135deg); }
+  .open .woofer-flap { border-color: var(--rainbow); box-shadow: inset 0 0 25px var(--rainbow); }
 
   .woofer-cone {
-    width: 92px;
-    height: 92px;
+    width: 75px;
+    height: 75px;
     border-radius: 50%;
-    border: 3px solid var(--nokia-rainbow);
-    background:
-      repeating-radial-gradient(circle, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 3px, transparent 3px, transparent 7px),
-      radial-gradient(circle, #2d3246 15%, #12151f 62%, #050609 100%);
-    box-shadow: 0 0 16px var(--nokia-rainbow), inset 0 0 14px rgba(0, 0, 0, 0.95);
+    border: 2px solid var(--rainbow);
+    background: radial-gradient(circle, #1a1a1a, #000);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.08s ease;
+    transition: transform 0.05s;
   }
-
-  .nokia-container.open .woofer-cone {
-    animation: wooferPulse 0.75s ease-in-out infinite;
-  }
-
   .woofer-core {
-    width: 32px;
-    height: 32px;
-    background: radial-gradient(circle at 35% 35%, #ffffff, var(--nokia-rainbow) 55%, #111 100%);
-    border: 2px solid #ffffff;
+    width: 22px;
+    height: 22px;
+    background: var(--rainbow);
     border-radius: 50%;
-    box-shadow: 0 0 22px var(--nokia-rainbow);
+    box-shadow: 0 0 20px var(--rainbow);
   }
 
   .keypad-grid {
     margin-top: auto;
-    margin-bottom: 48px;
+    margin-bottom: 55px;
     display: grid;
     grid-template-columns: repeat(3, 75px);
     gap: 12px;
@@ -738,24 +599,25 @@
     margin-bottom: 5px;
   }
   input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+  input[type=range]:focus { outline: none; }
   input[type=range]::-webkit-slider-runnable-track {
     width: 100%;
     height: 4px;
     cursor: pointer;
     background: #111;
     border-radius: 2px;
-    border: 1px solid var(--nokia-rainbow);
-    box-shadow: 0 0 5px var(--nokia-rainbow);
+    border: 1px solid var(--rainbow);
+    box-shadow: 0 0 5px var(--rainbow);
   }
   input[type=range]::-webkit-slider-thumb {
     height: 14px;
     width: 14px;
     border-radius: 50%;
-    background: var(--nokia-rainbow);
+    background: var(--rainbow);
     cursor: pointer;
     -webkit-appearance: none;
     margin-top: -6px;
-    box-shadow: 0 0 10px var(--nokia-rainbow);
+    box-shadow: 0 0 10px var(--rainbow);
     border: 1px solid #fff;
   }
 
@@ -764,7 +626,7 @@
     background: #0c0c0c;
     border: 1.5px solid #222;
     border-radius: 10px;
-    color: #9aa0a6;
+    color: #555;
     font-size: 18px;
     display: flex;
     flex-direction: column;
@@ -777,193 +639,117 @@
   .n-key:active { transform: translateY(4px); box-shadow: 0 0 0 #000; }
   .n-key span {
     font-size: 8px;
-    color: var(--nokia-rainbow);
+    color: var(--rainbow);
     font-weight: bold;
     margin-top: 2px;
     text-transform: uppercase;
   }
 
-  .eq-visualizer {
+  .btn-red-mini {
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle, #900, #300);
+    border-radius: 50%;
+    border: 2px solid #500;
+    cursor: pointer;
+    z-index: 30;
+    box-shadow: 0 0 15px rgba(153, 0, 0, 0.5);
+  }
+
+  #album-cover {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    background: #000;
+    border-bottom: 2px solid var(--rainbow);
+    overflow: hidden;
+  }
+
+  #siglaVideo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+    display: block;
+    background: #000;
+  }
+
+  .nokia-cover-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    display: none;
+  }
+
+  .cover-badge-live {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 3;
+    background: rgba(0, 0, 0, 0.78);
+    color: var(--rainbow);
+    border: 1px solid var(--rainbow);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+  }
+
+  marquee {
+    color: var(--rainbow);
+    font-size: 13px;
+    font-weight: bold;
+    width: 100%;
+    padding: 5px 0;
+    background: #000;
+  }
+  #eq-visualizer {
     display: none;
     align-items: flex-end;
     justify-content: center;
-    gap: 4px;
-    height: 54px;
-    padding: 0 10px;
+    gap: 3px;
+    height: 55px;
+    margin-top: 15px;
   }
   .eq-bar {
-    width: 9px;
-    height: 6px;
-    border-radius: 4px 4px 0 0;
-    background: var(--nokia-rainbow);
-    box-shadow: 0 0 10px var(--nokia-rainbow);
-    transition: height 0.05s linear;
+    width: 8px;
+    background: var(--rainbow);
+    box-shadow: 0 0 10px var(--rainbow);
   }
 
-  .nokia-track-mini {
-    margin-top: 6px;
-    padding: 0 10px;
-    text-align: center;
-    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-    font-size: 11px;
-    font-weight: 800;
-    color: #ffffff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .right-scroller-wrap {
-    position: absolute;
-    left: 8px;
-    right: 8px;
-    bottom: 6px;
-    height: 22px;
-    z-index: 25;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    border-radius: 999px;
-    border: 1.5px solid var(--nokia-rainbow);
-    background: rgba(10, 12, 18, 0.95);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.75), 0 0 8px var(--nokia-rainbow);
-    pointer-events: none;
-  }
-
-  .right-scroller-track {
-    display: inline-block;
-    white-space: nowrap;
-    padding-left: 100%;
-    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.4px;
-    color: #ffffff;
-    animation: scrollTitle 9s linear infinite;
-  }
-
-  @keyframes scrollTitle {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
-  }
-
-  /* ==========================================
-     STILI DEI 5 MINIGIOCHI
-  ========================================== */
-  .bj-row {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    align-items: center;
-    margin: 4px 0;
-  }
-
-  .bj-card {
-    background: #1c2436;
-    border: 1px solid #6ff0e0;
-    border-radius: 8px;
-    padding: 4px 10px;
-    font-weight: 800;
-    font-size: 12px;
-    width: 78px;
-    text-align: center;
-    color: #fff;
-  }
-
+  .bj-row { display: flex; flex-direction: column; gap: 4px; align-items: center; margin: 4px 0; }
+  .bj-card { background: #1c2436; border: 1px solid #6ff0e0; border-radius: 8px; padding: 4px 10px; font-weight: 800; font-size: 12px; width: 78px; text-align: center; color: #fff; }
   #trisStatus { font-size: 11px; color: #ccc; margin-bottom: 6px; }
   #trisBoard { display: grid; grid-template-columns: repeat(3, 64px); gap: 5px; background: #1e1e1e; padding: 7px; border-radius: 10px; }
   .tris-cell { width: 64px; height: 64px; background: #2a2a2a; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: bold; border-radius: 8px; cursor: pointer; }
   .tris-cell.x { color: #00e676; }
   .tris-cell.o { color: #ff5252; }
-
   #lightsBoard { display: grid; grid-template-columns: repeat(4, 48px); gap: 5px; background: #222; padding: 7px; border-radius: 10px; }
   .light-cell { width: 48px; height: 48px; background: #333; border-radius: 8px; cursor: pointer; }
   .light-cell.on { background: #e91e63; box-shadow: 0 0 12px #e91e63; }
-
-  .slot-machine {
-    width: 100%;
-    background: linear-gradient(160deg, #1b152b, #0e1322);
-    border: 1.5px solid rgba(255, 210, 77, 0.55);
-    border-radius: 12px;
-    padding: 9px 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .slot-credits {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    font-weight: 800;
-    color: #ffd24d;
-  }
-
-  .slot-reels {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    width: 100%;
-  }
-
-  .slot-reel {
-    height: 58px;
-    border-radius: 9px;
-    background: #080a12;
-    border: 1.5px solid rgba(5, 217, 232, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 26px;
-    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9);
-  }
-
-  .slot-msg {
-    min-height: 16px;
-    font-size: 10px;
-    font-weight: 800;
-    color: #6ff0e0;
-    text-align: center;
-  }
-
-  .simon-info {
-    font-size: 10px;
-    font-weight: 800;
-    color: #ffd24d;
-    margin-bottom: 6px;
-    text-align: center;
-  }
-
-  .simon-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    width: 100%;
-    max-width: 176px;
-  }
-
-  .simon-pad {
-    height: 66px;
-    border-radius: 12px;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    cursor: pointer;
-    opacity: 0.55;
-    transition: transform 0.1s ease, opacity 0.12s ease, box-shadow 0.12s ease;
-  }
-
-  .simon-pad.lit {
-    opacity: 1;
-    transform: scale(1.04);
-    box-shadow: 0 0 18px currentColor;
-  }
-
+  .slot-machine { width: 100%; background: linear-gradient(160deg, #1b152b, #0e1322); border: 1.5px solid rgba(255, 210, 77, 0.55); border-radius: 12px; padding: 9px 8px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .slot-credits { width: 100%; display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: #ffd24d; }
+  .slot-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+  .slot-reel { height: 58px; border-radius: 9px; background: #080a12; border: 1.5px solid rgba(5, 217, 232, 0.5); display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9); }
+  .slot-msg { min-height: 16px; font-size: 10px; font-weight: 800; color: #6ff0e0; text-align: center; }
+  .simon-info { font-size: 10px; font-weight: 800; color: #ffd24d; margin-bottom: 6px; text-align: center; }
+  .simon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; max-width: 176px; }
+  .simon-pad { height: 66px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.2); cursor: pointer; opacity: 0.55; transition: transform 0.1s ease, opacity 0.12s ease, box-shadow 0.12s ease; }
+  .simon-pad.lit { opacity: 1; transform: scale(1.04); box-shadow: 0 0 18px currentColor; }
   .pad-red { background: #ff2a6d; color: #ff2a6d; }
   .pad-cyan { background: #05d9e8; color: #05d9e8; }
   .pad-yellow { background: #ffd24d; color: #ffd24d; }
   .pad-green { background: #00e676; color: #00e676; }
-
   .action-row { display: flex; flex-direction: column; gap: 4px; align-items: center; width: 100%; margin-top: 6px; }
   .action-btn { width: 100%; padding: 6px 9px; border: none; border-radius: 8px; font-weight: 800; font-size: 10px; cursor: pointer; }
 </style>
@@ -971,7 +757,6 @@
 <body>
 
 <div class="main-layout">
-  <!-- COLONNA SINISTRA -->
   <div class="left-cluster">
     <div class="side-icon-rail" id="sideIconRail"></div>
 
@@ -982,31 +767,11 @@
       </div>
 
       <div class="crowd-avatars" aria-hidden="true">
-        <div class="av-badge">
-          <div class="av-headphones">🎧</div>
-          <div class="av-face">😎</div>
-          <div class="av-shirt"></div>
-        </div>
-        <div class="av-badge">
-          <div class="av-headphones">🎧</div>
-          <div class="av-face">🕶️</div>
-          <div class="av-shirt"></div>
-        </div>
-        <div class="av-badge center-hero">
-          <div class="av-headphones">🎧</div>
-          <div class="av-face">😊</div>
-          <div class="av-shirt"></div>
-        </div>
-        <div class="av-badge">
-          <div class="av-headphones">🎧</div>
-          <div class="av-face">🙂</div>
-          <div class="av-shirt"></div>
-        </div>
-        <div class="av-badge">
-          <div class="av-headphones">🎧</div>
-          <div class="av-face">🤓</div>
-          <div class="av-shirt"></div>
-        </div>
+        <div class="av-badge"><div class="av-headphones">🎧</div><div class="av-face">😎</div><div class="av-shirt"></div></div>
+        <div class="av-badge"><div class="av-headphones">🎧</div><div class="av-face">🕶️</div><div class="av-shirt"></div></div>
+        <div class="av-badge center-hero"><div class="av-headphones">🎧</div><div class="av-face">😊</div><div class="av-shirt"></div></div>
+        <div class="av-badge"><div class="av-headphones">🎧</div><div class="av-face">🙂</div><div class="av-shirt"></div></div>
+        <div class="av-badge"><div class="av-headphones">🎧</div><div class="av-face">🤓</div><div class="av-shirt"></div></div>
       </div>
 
       <div class="hub-title">DIABLO.<span class="grad">GAMES</span></div>
@@ -1109,559 +874,565 @@
     </div>
   </div>
 
-  <!-- COLONNA DESTRA: NOKIA FULL SIZE + SIGLA MP4 + STREAM -->
-  <div class="panel-right" id="rightPanel">
-    <div class="right-top-controls">
-      <div class="btn-red-mini" id="btnRedMini" title="Play / Pausa"></div>
-    </div>
-
-    <div class="nokia-scaler">
-      <div class="nokia-container" id="nokiaBox">
+  <div class="nokia-right-slot">
+    <div class="nokia-scale-box">
+      <div class="nokia-container" id="nokia">
         <div class="screw s-tl"></div><div class="screw s-tr"></div>
         <div class="screw s-bl"></div><div class="screw s-br"></div>
 
-        <div class="woofer-flap flap-left" id="flapLeft">
+        <div class="woofer-flap flap-left">
           <div class="woofer-cone w-vib"><div class="woofer-core"></div></div>
           <div class="woofer-cone w-vib"><div class="woofer-core"></div></div>
         </div>
-        <div class="woofer-flap flap-right" id="flapRight">
+        <div class="woofer-flap flap-right">
           <div class="woofer-cone w-vib"><div class="woofer-core"></div></div>
           <div class="woofer-cone w-vib"><div class="woofer-core"></div></div>
         </div>
 
         <div class="nokia-base">
           <div class="screen-internal">
-            <div class="info-layer" id="nokiaInfoLayer"></div>
-
-            <div id="sigla-stage">
-              <div class="mp4-box">
-                <video id="siglaVideo" playsinline preload="auto">
-                  <source src="https://i.imgur.com/Yj7qPj3.mp4" type="video/mp4">
-                </video>
-              </div>
+            <div id="info-layer"></div>
+            <div id="album-cover">
+              <video id="siglaVideo" src="https://i.imgur.com/3W7eXCt.mp4" playsinline preload="auto"></video>
+              <img class="nokia-cover-art" id="nokiaCoverArt" alt="">
+              <div class="cover-badge-live" id="coverBadgeLive">MP4</div>
             </div>
-
-            <div class="eq-visualizer" id="eqVisualizer"></div>
-            <div class="nokia-track-mini" id="nokiaTrackMini">EL CARTAIO RADIO</div>
+            <marquee id="ui-marquee" scrollamount="5">DARK GHOST SYSTEM ACTIVE...</marquee>
+            <div id="eq-visualizer"></div>
           </div>
 
           <div class="keypad-grid">
             <div class="volume-container">
-              <input type="range" id="volSlider" min="0" max="1" step="0.05" value="1" title="Volume">
+              <input type="range" id="vol-control" min="0" max="1" step="0.1" value="1">
             </div>
 
-            <button type="button" class="n-key" data-key="1">1<span>Simon</span></button>
-            <button type="button" class="n-key" data-key="2">2<span>BJ 21</span></button>
-            <button type="button" class="n-key" data-key="3">3<span>Tris</span></button>
-            <button type="button" class="n-key" data-key="4">4<span>Lights</span></button>
-            <button type="button" class="n-key" data-key="5">5<span>Slot</span></button>
-            <button type="button" class="n-key" data-key="6">6<span>Sportello</span></button>
-            <button type="button" class="n-key" data-key="7">7<span>Ghost</span></button>
-            <button type="button" class="n-key" data-key="8">8<span>Colore</span></button>
-            <button type="button" class="n-key" data-key="9">9<span>Info</span></button>
-            <button type="button" class="n-key" data-key="*">*<span>Mute</span></button>
-            <button type="button" class="n-key" data-key="0">0<span>Radio</span></button>
-            <button type="button" class="n-key" data-key="#">#<span>Chiudi</span></button>
+            <div class="n-key" onclick="showInfo(1)">1<span>ZODIACO</span></div>
+            <div class="n-key" onclick="showInfo(2)">2<span>METEO</span></div>
+            <div class="n-key" onclick="showInfo(3)">3<span>DATA</span></div>
+            <div class="n-key" onclick="showInfo(4)">4<span>HISTORY</span></div>
+            <div class="n-key" onclick="showInfo(5)">5<span>RADIO</span></div>
+            <div class="n-key" onclick="showInfo(6)">6<span>EQ</span></div>
+            <div class="n-key" onclick="toggleBoom()">7<span>BOOM</span></div>
+            <div class="n-key" onclick="toggleGhost()">8<span>GHOST</span></div>
+            <div class="n-key" onclick="toggleTurbo()">9<span>TURBO</span></div>
+            <div class="n-key" onclick="openFlaps()">*<span>APRI</span></div>
+            <div class="n-key" onclick="resetAll()">0<span>RESET</span></div>
+            <div class="n-key" onclick="closeFlaps()">#<span>CHIUDI</span></div>
+            <div class="btn-red-mini" onclick="togglePower()"></div>
           </div>
         </div>
       </div>
     </div>
-
-    <div class="right-scroller-wrap">
-      <div class="right-scroller-track" id="rightScrollerTrack">🎧 Buon ascolto da diablo • EL CARTAIO — DIABLO GAMES 5</div>
-    </div>
   </div>
 </div>
 
-<!-- LETTORE AUDIO STREAM SHOUTCAST -->
-<audio id="radioStreamAudio" preload="auto" crossorigin="anonymous"></audio>
-
 <script>
-$(function () {
-  const SIGLA_DURATION_MS = 10000;
-  const STREAM_URL = 'https://stm2.srvif.com:7198/stream';
-  const SCROLLER_PREFIX = '🎧 Buon ascolto da diablo • ';
-  let currentTrackTitle = 'EL CARTAIO — DIABLO GAMES 5';
+  const ST = "https://stm2.srvif.com:7198/stats?sid=1&json=1&callback=?";
+  const STREAM_URL = "https://stm2.srvif.com:7198/;";
+  const aud = new Audio();
+  aud.preload = "auto";
 
-  function setScrollerTitle(title) {
-    if (title && String(title).trim()) {
-      currentTrackTitle = String(title).trim();
+  let launched = false;
+  let historyList = [];
+  let eqMode = false, boomMode = false, turboMode = false;
+  let radioInterval = null;
+  let intro10SecTimer = null;
+  let streamActiveAfter10s = false;
+
+  function clearIntroTimer() {
+    if (intro10SecTimer) {
+      clearTimeout(intro10SecTimer);
+      intro10SecTimer = null;
     }
-    $('#rightScrollerTrack').text(SCROLLER_PREFIX + currentTrackTitle);
   }
 
-  setScrollerTitle(currentTrackTitle);
-
-  const games = [
-    { id: 'simon', name: 'Simon Says', icon: '🔴', box: '#simonBox' },
-    { id: 'blackjack', name: 'Blackjack 21', icon: '🃏', box: '#blackjackBox' },
-    { id: 'tris', name: 'Tris', icon: '❌', box: '#trisBox' },
-    { id: 'lights', name: 'Lights Out', icon: '💡', box: '#lightsBox' },
-    { id: 'slot', name: 'Slot Machine', icon: '🎰', box: '#slotBox' }
-  ];
-
-  const $rail = $('#sideIconRail');
-  const $vList = $('#gamesVerticalList');
-  games.forEach((g) => {
-    $rail.append(`<button type="button" class="rail-game-btn" data-game="${g.id}" title="${g.name}">${g.icon}</button>`);
-    $vList.append(`<button type="button" class="game-v-btn" data-game="${g.id}"><span>${g.icon} ${g.name}</span><span>▶</span></button>`);
-  });
-
-  const $eq = $('#eqVisualizer');
-  for (let i = 0; i < 14; i++) {
-    $eq.append('<div class="eq-bar"></div>');
+  function getSliderVolume() {
+    const v = parseFloat($("#vol-control").val());
+    return isNaN(v) ? 1 : Math.max(0, Math.min(1, v));
   }
 
-  const videoEl = document.getElementById('siglaVideo');
-  const $video = $('#siglaVideo');
-  const radioEl = document.getElementById('radioStreamAudio');
-
-  let switchTimer = null;
-  let isPlayingSession = false;
-  let isMuted = false;
-
-  if (radioEl) {
-    radioEl.muted = true;
-    radioEl.volume = 0;
-    radioEl.src = STREAM_URL;
+  function setStreamSilentDuringIntro() {
+    streamActiveAfter10s = false;
+    if (aud.src !== STREAM_URL) {
+      aud.src = STREAM_URL;
+      aud.load();
+    }
+    aud.muted = true;
+    aud.volume = 0;
+    const p = aud.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {});
+    }
   }
 
-  function setVideoAudio100() {
-    if (!videoEl) return;
-    videoEl.loop = false;
-    videoEl.muted = isMuted;
-    videoEl.volume = isMuted ? 0 : 1;
-  }
+  function activateStreamAfter10s() {
+    if (!launched) return;
+    streamActiveAfter10s = true;
 
-  function setStreamVolume0() {
-    if (!radioEl) return;
-    radioEl.muted = true;
-    radioEl.volume = 0;
-  }
-
-  function switchAfter10sToLoopMutedAndStream100() {
-    if (videoEl) {
-      videoEl.loop = true;
-      videoEl.muted = true;
-      videoEl.volume = 0;
-      if (videoEl.paused) {
-        videoEl.play().catch(() => {});
-      }
+    // Ferma la sigla ai 10 secondi esatti così non fa mai un altro giro o "una volta e mezzo"
+    const vid = document.getElementById("siglaVideo");
+    if (vid) {
+      vid.pause();
+      vid.muted = true;
+      vid.volume = 0;
+      vid.loop = false;
+      vid.currentTime = 0;
+      vid.style.display = "none";
     }
 
-    if (radioEl) {
-      radioEl.muted = isMuted;
-      radioEl.volume = isMuted ? 0 : 1;
-      if (radioEl.paused) {
-        radioEl.play().catch(() => {});
-      }
+    if (aud.src !== STREAM_URL) {
+      aud.src = STREAM_URL;
+      aud.load();
     }
-
-    $('#nokiaTrackMini').text('STREAM 100% • MP4 LOOP MUTO');
-    setScrollerTitle(currentTrackTitle);
+    const vol = getSliderVolume();
+    aud.muted = vol <= 0;
+    aud.volume = vol;
+    const p = aud.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {});
+    }
   }
 
-  function stopAllMedia() {
-    clearTimeout(switchTimer);
-    switchTimer = null;
-    isPlayingSession = false;
+  function start10SecSequence() {
+    clearIntroTimer();
 
-    if (videoEl) {
-      videoEl.pause();
-      videoEl.loop = false;
-      try { videoEl.currentTime = 0; } catch (e) {}
-    }
-    $video.hide();
+    // Primi 10 secondi: sigla con audio (senza loop così non ricomincia a metà), stream muto
+    setStreamSilentDuringIntro();
 
-    if (radioEl) {
-      radioEl.muted = true;
-      radioEl.volume = 0;
-      radioEl.pause();
-    }
-
-    $('#btnRedMini').removeClass('playing');
-    setEqActive(false);
-    $('#nokiaTrackMini').text('EL CARTAIO RADIO');
-    setScrollerTitle(currentTrackTitle);
-  }
-
-  function startTogetherSequence() {
-    clearTimeout(switchTimer);
-    switchTimer = null;
-    isPlayingSession = true;
-
-    $('#btnRedMini').addClass('playing');
-    $('#nokiaBox').addClass('open');
-    setEqActive(true);
-    $('#nokiaTrackMini').text('MP4 100% • STREAM 0% (10s)');
-    setScrollerTitle(currentTrackTitle);
-
-    if (videoEl) {
-      try { videoEl.currentTime = 0; } catch (e) {}
-      setVideoAudio100();
-      $video.css('display', 'block');
-      const vp = videoEl.play();
-      if (vp && typeof vp.catch === 'function') vp.catch(() => {});
-    }
-
-    if (radioEl) {
-      setStreamVolume0();
-      if (!radioEl.src) {
-        radioEl.src = STREAM_URL;
-      }
-      const rp = radioEl.play();
-      if (rp && typeof rp.catch === 'function') rp.catch(() => {});
-    }
-
-    switchTimer = setTimeout(() => {
-      switchAfter10sToLoopMutedAndStream100();
-    }, SIGLA_DURATION_MS);
-  }
-
-  function fetchStreamTitle() {
-    $.ajax({
-      url: 'https://stm2.srvif.com:7198/stats?json=1',
-      dataType: 'jsonp',
-      timeout: 4000,
-      success: function (data) {
-        const song = (data && (data.songtitle || data.title)) ? String(data.songtitle || data.title).trim() : '';
-        if (song) {
-          setScrollerTitle(song);
-        }
-      },
-      error: function () {}
-    });
-  }
-  fetchStreamTitle();
-  setInterval(fetchStreamTitle, 15000);
-
-  $('.pin-digit').on('input', function () {
-    this.value = this.value.replace(/\D/g, '').slice(0, 1);
-    if (this.value && $(this).next('.pin-digit').length) {
-      $(this).next('.pin-digit').focus();
-    }
-  }).on('keydown', function (e) {
-    if (e.key === 'Backspace' && !this.value && $(this).prev('.pin-digit').length) {
-      $(this).prev('.pin-digit').focus();
-    }
-  });
-
-  function getPin() {
-    return $('.pin-digit').map(function () { return $(this).val(); }).get().join('');
-  }
-
-  function openGame(gameId) {
-    const game = games.find((x) => x.id === gameId);
-    if (!game) return;
-    $('.rail-game-btn, .game-v-btn').removeClass('active');
-    $(`[data-game="${gameId}"]`).addClass('active');
-    $('#winTitle').text(`${game.icon} ${game.name}`);
-    $('.game-stage').hide();
-    $(game.box).css('display', 'flex');
-    $('#gameOverlay').addClass('open');
-
-    if (gameId === 'tris') resetTris();
-    if (gameId === 'lights') newLights();
-    if (gameId === 'blackjack') resetBlackjack();
-    if (gameId === 'simon') startSimonGame();
-  }
-
-  $('#btn-apri-gioco').on('click', function () {
-    const nick = ($('#nickInput').val() || '').trim() || 'Giocatore';
-    const pin = getPin();
-    if (pin.length < 4) {
-      $('#statusMsg').text('Inserisci un PIN di 4 cifre!');
-      return;
-    }
-    $('#statusMsg').text(`Ciao ${nick}! Lista giochi sbloccata.`);
-    $vList.addClass('open');
-    openGame('simon');
-  });
-
-  $('#btnSairTop').on('click', function () {
-    $('#nickInput').val('');
-    $('.pin-digit').val('');
-    $('#statusMsg').text('Uscito.');
-    $vList.removeClass('open');
-    $('#gameOverlay').removeClass('open');
-  });
-
-  $(document).on('click', '.rail-game-btn, .game-v-btn', function () {
-    openGame($(this).data('game'));
-  });
-
-  $('#closeWinBtn').on('click', function () {
-    $('#gameOverlay').removeClass('open');
-  });
-
-  const colors = ['#00f2ff', '#ff2a6d', '#00e676', '#ffd24d', '#b38cff', '#ff9800'];
-  let colorIdx = 0;
-  let eqTimer = null;
-
-  function setEqActive(active) {
-    if (active) {
-      $eq.css('display', 'flex');
-      clearInterval(eqTimer);
-      eqTimer = setInterval(() => {
-        $('.eq-bar').each(function () {
-          const h = 6 + Math.floor(Math.random() * 44);
-          $(this).css('height', h + 'px');
+    const vid = document.getElementById("siglaVideo");
+    if (vid) {
+      vid.loop = false;
+      vid.style.display = "block";
+      vid.style.visibility = "visible";
+      vid.style.opacity = "1";
+      vid.currentTime = 0;
+      vid.muted = false;
+      vid.volume = 1;
+      const p = vid.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          vid.muted = true;
+          vid.volume = 0;
+          vid.play().catch(() => {});
         });
-      }, 95);
-    } else {
-      clearInterval(eqTimer);
-      $('.eq-bar').css('height', '6px');
-      $eq.hide();
-    }
-  }
-
-  $('#btnRedMini').on('click', function () {
-    if (!isPlayingSession) {
-      startTogetherSequence();
-    } else {
-      stopAllMedia();
-      $('#nokiaBox').removeClass('open');
-    }
-  });
-
-  $('#volSlider').on('input', function () {
-    const v = parseFloat($(this).val() || '1');
-    isMuted = v === 0;
-    if (radioEl && !radioEl.muted) {
-      radioEl.volume = v;
-    }
-    if (videoEl && !videoEl.muted) {
-      videoEl.volume = v;
-    }
-    $('#nokiaTrackMini').text(`VOLUME: ${Math.round(v * 100)}%`);
-  });
-
-  $('.n-key').on('click', function () {
-    const k = String($(this).data('key'));
-    if (k === '1') openGame('simon');
-    else if (k === '2') openGame('blackjack');
-    else if (k === '3') openGame('tris');
-    else if (k === '4') openGame('lights');
-    else if (k === '5') openGame('slot');
-    else if (k === '6') {
-      $('#nokiaBox').toggleClass('open');
-      if ($('#nokiaBox').hasClass('open') && !isPlayingSession) {
-        startTogetherSequence();
       }
-    } else if (k === '7') $('#rightPanel').toggleClass('ghost-on');
-    else if (k === '8') {
-      colorIdx = (colorIdx + 1) % colors.length;
-      $('#rightPanel').css('--nokia-rainbow', colors[colorIdx]);
-    } else if (k === '9') {
-      const $info = $('#nokiaInfoLayer');
-      if ($info.is(':visible')) $info.hide();
-      else $info.css('display', 'flex').html('<span class="info-tag">DIABLO 5</span><div class="info-main">EL CARTAIO</div><div class="info-sub">0-10s: MP4 100% / Stream 0%<br>Dopo 10s: MP4 Loop Muto / Stream 100%</div>');
-    } else if (k === '*') {
-      isMuted = !isMuted;
-      if (radioEl && radioEl.volume > 0) radioEl.muted = isMuted;
-      if (videoEl && videoEl.volume > 0) videoEl.muted = isMuted;
-      $('#nokiaTrackMini').text(isMuted ? 'MUTO ATTIVO' : 'AUDIO ATTIVO');
-    } else if (k === '0') {
-      startTogetherSequence();
-    } else if (k === '#') {
-      $('#nokiaInfoLayer').hide();
-      $('#nokiaBox').removeClass('open');
-      $('#gameOverlay').removeClass('open');
-      stopAllMedia();
+    }
+
+    // Allo scadere dei 10 secondi: ferma la sigla e fa partire lo stream al volume impostato
+    intro10SecTimer = setTimeout(function () {
+      activateStreamAfter10s();
+    }, 10000);
+  }
+
+  document.getElementById("vol-control").addEventListener("input", function () {
+    const vol = getSliderVolume();
+    if (!launched || streamActiveAfter10s) {
+      aud.muted = vol <= 0;
+      aud.volume = vol;
     }
   });
 
-  // 1. SIMON SAYS
-  let simonSeq = [], simonUserIdx = 0, simonPlaying = false, simonScore = 0;
-  function flashPad(idx) {
-    const $p = $(`.simon-pad[data-pad="${idx}"]`).addClass('lit');
-    setTimeout(() => $p.removeClass('lit'), 260);
+  function togglePower() {
+    $("#nokia").toggleClass("power-on");
+    if ($("#nokia").hasClass("power-on")) {
+      launched = true;
+      start10SecSequence();
+      updateRadio();
+      radioInterval = setInterval(updateRadio, 10000);
+    } else {
+      clearIntroTimer();
+      streamActiveAfter10s = false;
+      const vid = document.getElementById("siglaVideo");
+      if (vid) {
+        vid.muted = true;
+        vid.volume = 0;
+        vid.pause();
+      }
+      aud.muted = true;
+      aud.volume = 0;
+      aud.pause();
+      launched = false;
+      clearInterval(radioInterval);
+    }
   }
-  function playSimonSequence() {
-    simonPlaying = false;
-    simonUserIdx = 0;
-    $('#simonStatus').html(`Round: <span id="simonRound">${simonSeq.length}</span> • Osserva la sequenza`);
-    simonSeq.forEach((pad, i) => {
-      setTimeout(() => {
-        flashPad(pad);
-        if (i === simonSeq.length - 1) {
-          setTimeout(() => {
-            simonPlaying = true;
-            $('#simonStatus').html(`Round: <span id="simonRound">${simonSeq.length}</span> • Tocca a te!`);
-          }, 340);
+
+  function openFlaps() { $("#nokia").addClass("open"); }
+  function closeFlaps() { $("#nokia").removeClass("open"); }
+
+  function resetAll() {
+    boomMode = false;
+    turboMode = false;
+    eqMode = false;
+    $("#nokia").removeClass("ghost-on boom-active");
+    $("#info-layer").fadeOut();
+    $("#eq-visualizer").hide();
+    document.documentElement.style.setProperty("--rainbow", "#00f2ff");
+    const coverImg = document.getElementById("nokiaCoverArt");
+    const badge = document.getElementById("coverBadgeLive");
+    if (coverImg) {
+      coverImg.style.display = "none";
+      coverImg.removeAttribute("src");
+    }
+    if (badge) badge.textContent = "MP4";
+    if (launched) {
+      start10SecSequence();
+      updateRadio();
+    }
+  }
+
+  function toggleGhost() { $("#nokia").toggleClass("ghost-on"); }
+  function toggleBoom() { boomMode = !boomMode; $("#nokia").toggleClass("boom-active", boomMode); }
+  function toggleTurbo() { turboMode = !turboMode; }
+
+  function showInfo(num) {
+    if (!launched) return;
+    const layer = $("#info-layer");
+    $("#eq-visualizer").hide();
+    eqMode = false;
+    layer.hide();
+    switch (num) {
+      case 1:
+        const s = ["Capricorno", "Acquario", "Pesci", "Ariete", "Toro", "Gemelli", "Cancro", "Leone", "Vergine", "Bilancia", "Scorpione", "Sagittario"];
+        layer.html(`<b>ZODIACO</b><br>${s[new Date().getMonth()].toUpperCase()}<br>DARK ENERGY`).fadeIn();
+        break;
+      case 2:
+        $.getJSON("https://ipapi.co/json/", d => layer.html(`<b>METEO</b><br>${d.city.toUpperCase()}<br>IP: ${d.ip}`).fadeIn());
+        break;
+      case 3:
+        layer.html(`<b>DATA</b><br>${new Date().toLocaleString()}`).fadeIn();
+        break;
+      case 4:
+        layer.html(`<b>HISTORY</b><br>${historyList.slice(-3).reverse().join("<br>")}`).fadeIn();
+        break;
+      case 5:
+        $.getJSON(ST, d => layer.html(`<b>RADIO LIVE</b><br>${d.uniquelisteners} ASCOLTATORI`).fadeIn());
+        break;
+      case 6:
+        eqMode = true;
+        $("#eq-visualizer").css("display", "flex").fadeIn();
+        break;
+    }
+    if (num !== 0 && num !== 6) setTimeout(() => layer.fadeOut(), 5000);
+  }
+
+  function render() {
+    requestAnimationFrame(render);
+    if (launched) {
+      if (boomMode) {
+        const hue = (Date.now() / 20) % 360;
+        document.documentElement.style.setProperty("--rainbow", `hsl(${hue}, 100%, 50%)`);
+      }
+      if (eqMode) {
+        const t = Date.now() / 120;
+        $(".eq-bar").each((i, bar) => {
+          const h = 10 + Math.abs(Math.sin(t + i * 0.45)) * 42;
+          $(bar).css("height", h + "px");
+        });
+      }
+      const pulse = turboMode ? 1 + Math.abs(Math.sin(Date.now() / 90)) * 0.22 : 1 + Math.abs(Math.sin(Date.now() / 180)) * 0.08;
+      $(".w-vib").css("transform", `scale(${pulse})`);
+    }
+  }
+
+  function updateRadio() {
+    $.getJSON(ST, d => {
+      if (d && d.songtitle) {
+        let t = d.songtitle.toUpperCase();
+        if ($("#ui-marquee").text() !== t) {
+          historyList.push(t);
+          $("#ui-marquee").text(t);
+          $.getJSON(`https://itunes.apple.com/search?term=${encodeURIComponent(t)}&limit=1&callback=?`, r => {
+            const coverImg = document.getElementById("nokiaCoverArt");
+            const badge = document.getElementById("coverBadgeLive");
+            if (r && r.results && r.results[0] && r.results[0].artworkUrl100 && coverImg) {
+              coverImg.onload = function () {
+                coverImg.style.display = "block";
+                if (badge) badge.textContent = "LIVE";
+              };
+              coverImg.src = r.results[0].artworkUrl100.replace("100x100", "600x600");
+            } else if (coverImg) {
+              coverImg.style.display = "none";
+              coverImg.removeAttribute("src");
+              if (badge) badge.textContent = "MP4";
+            }
+          });
         }
-      }, (i + 1) * 520);
-    });
-  }
-  window.startSimonGame = function () {
-    simonSeq = [Math.floor(Math.random() * 4)];
-    simonScore = 0;
-    playSimonSequence();
-  };
-  $('.simon-pad').on('click', function () {
-    if (!simonPlaying) return;
-    const pad = Number($(this).data('pad'));
-    flashPad(pad);
-    if (pad === simonSeq[simonUserIdx]) {
-      simonUserIdx++;
-      simonScore++;
-      const curRec = Number($('#recordValue').text()) || 0;
-      if (simonScore > curRec) $('#recordValue').text(simonScore);
-      if (simonUserIdx === simonSeq.length) {
-        simonPlaying = false;
-        simonSeq.push(Math.floor(Math.random() * 4));
-        setTimeout(playSimonSequence, 650);
       }
-    } else {
+    });
+  }
+
+  $(function () {
+    $("#eq-visualizer").empty();
+    for (let i = 0; i < 32; i++) $("#eq-visualizer").append('<div class="eq-bar"></div>');
+    render();
+
+    const vid = document.getElementById("siglaVideo");
+    if (vid) {
+      vid.loop = false;
+      vid.muted = true;
+      vid.volume = 0;
+    }
+
+    const games = [
+      { id: "simon", name: "Simon Says", icon: "🔴", box: "#simonBox" },
+      { id: "blackjack", name: "Blackjack 21", icon: "🃏", box: "#blackjackBox" },
+      { id: "tris", name: "Tris", icon: "❌", box: "#trisBox" },
+      { id: "lights", name: "Lights Out", icon: "💡", box: "#lightsBox" },
+      { id: "slot", name: "Slot Machine", icon: "🎰", box: "#slotBox" }
+    ];
+
+    const $rail = $("#sideIconRail");
+    const $vList = $("#gamesVerticalList");
+    games.forEach((g) => {
+      $rail.append(`<button type="button" class="rail-game-btn" data-game="${g.id}" title="${g.name}">${g.icon}</button>`);
+      $vList.append(`<button type="button" class="game-v-btn" data-game="${g.id}"><span>${g.icon} ${g.name}</span><span>▶</span></button>`);
+    });
+
+    $(".pin-digit").on("input", function () {
+      this.value = this.value.replace(/\D/g, "").slice(0, 1);
+      if (this.value && $(this).next(".pin-digit").length) {
+        $(this).next(".pin-digit").focus();
+      }
+    }).on("keydown", function (e) {
+      if (e.key === "Backspace" && !this.value && $(this).prev(".pin-digit").length) {
+        $(this).prev(".pin-digit").focus();
+      }
+    });
+
+    function getPin() {
+      return $(".pin-digit").map(function () { return $(this).val(); }).get().join("");
+    }
+
+    function openGame(gameId) {
+      const game = games.find((x) => x.id === gameId);
+      if (!game) return;
+      $(".rail-game-btn, .game-v-btn").removeClass("active");
+      $(`[data-game="${gameId}"]`).addClass("active");
+      $("#winTitle").text(`${game.icon} ${game.name}`);
+      $(".game-stage").hide();
+      $(game.box).css("display", "flex");
+      $("#gameOverlay").addClass("open");
+
+      if (gameId === "tris") resetTris();
+      if (gameId === "lights") newLights();
+      if (gameId === "blackjack") resetBlackjack();
+      if (gameId === "simon") startSimonGame();
+    }
+
+    $("#btn-apri-gioco").on("click", function () {
+      const nick = ($("#nickInput").val() || "").trim() || "Giocatore";
+      const pin = getPin();
+      if (pin.length < 4) {
+        $("#statusMsg").text("Inserisci un PIN di 4 cifre!");
+        return;
+      }
+      $("#statusMsg").text(`Ciao ${nick}! Lista giochi sbloccata.`);
+      $vList.addClass("open");
+      openGame("simon");
+    });
+
+    $("#btnSairTop").on("click", function () {
+      $("#nickInput").val("");
+      $(".pin-digit").val("");
+      $("#statusMsg").text("Uscito.");
+      $vList.removeClass("open");
+      $("#gameOverlay").removeClass("open");
+    });
+
+    $(document).on("click", ".rail-game-btn, .game-v-btn", function () {
+      openGame($(this).data("game"));
+    });
+
+    $("#closeWinBtn").on("click", function () {
+      $("#gameOverlay").removeClass("open");
+    });
+
+    let simonSeq = [], simonUserIdx = 0, simonPlaying = false, simonScore = 0;
+    function flashPad(idx) {
+      const $p = $(`.simon-pad[data-pad="${idx}"]`).addClass("lit");
+      setTimeout(() => $p.removeClass("lit"), 260);
+    }
+    function playSimonSequence() {
       simonPlaying = false;
-      $('#simonStatus').html('Errore! Premi <b>Nuova Sequenza</b>');
+      simonUserIdx = 0;
+      $("#simonStatus").html(`Round: <span id="simonRound">${simonSeq.length}</span> • Osserva la sequenza`);
+      simonSeq.forEach((pad, i) => {
+        setTimeout(() => {
+          flashPad(pad);
+          if (i === simonSeq.length - 1) {
+            setTimeout(() => {
+              simonPlaying = true;
+              $("#simonStatus").html(`Round: <span id="simonRound">${simonSeq.length}</span> • Tocca a te!`);
+            }, 340);
+          }
+        }, (i + 1) * 520);
+      });
     }
-  });
-
-  // 2. BLACKJACK 21
-  let bjDeck = [], bjPlayer = [], bjDealer = [], bjOver = false;
-  function cardVal(c) { return c.r > 10 ? 10 : c.r; }
-  function handSum(hand) {
-    let s = hand.reduce((acc, c) => acc + cardVal(c), 0);
-    let aces = hand.filter((c) => c.r === 1).length;
-    while (s > 21 && aces > 0) { s -= 10; aces--; }
-    return s;
-  }
-  function cardLabel(c) {
-    const map = { 1: 'A', 11: 'J', 12: 'Q', 13: 'K' };
-    return (map[c.r] || c.r) + c.s;
-  }
-  function renderBj() {
-    $('#bjPlayerCards').html(bjPlayer.map((c) => `<div class="bj-card">${cardLabel(c)}</div>`).join(''));
-    $('#bjDealerCards').html(bjDealer.map((c) => `<div class="bj-card">${cardLabel(c)}</div>`).join(''));
-    $('#bjPlayerSum').text(handSum(bjPlayer));
-    $('#bjDealerSum').text(handSum(bjDealer));
-  }
-  window.resetBlackjack = function () {
-    const suits = ['♠', '♥', '♦', '♣'];
-    bjDeck = [];
-    suits.forEach((s) => { for (let r = 1; r <= 13; r++) bjDeck.push({ s, r }); });
-    bjDeck.sort(() => Math.random() - 0.5);
-    bjPlayer = [bjDeck.pop(), bjDeck.pop()];
-    bjDealer = [bjDeck.pop()];
-    bjOver = false;
-    $('#bjStatus').text('Fai 21 senza sballare!');
-    renderBj();
-  };
-  window.bjHit = function () {
-    if (bjOver) return;
-    bjPlayer.push(bjDeck.pop());
-    renderBj();
-    const ps = handSum(bjPlayer);
-    if (ps > 21) { bjOver = true; $('#bjStatus').text('Hai sballato!'); }
-    else if (ps === 21) window.bjStand();
-  };
-  window.bjStand = function () {
-    if (bjOver) return;
-    bjOver = true;
-    while (handSum(bjDealer) < 17) bjDealer.push(bjDeck.pop());
-    renderBj();
-    const ps = handSum(bjPlayer), ds = handSum(bjDealer);
-    if (ds > 21 || ps > ds) $('#bjStatus').text('Hai vinto!');
-    else if (ps === ds) $('#bjStatus').text('Pareggio!');
-    else $('#bjStatus').text('Vince il banco!');
-  };
-
-  // 3. TRIS
-  let trisBoard = Array(9).fill(''), trisOver = false;
-  const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  function checkTrisWin(p) { return wins.some((line) => line.every((i) => trisBoard[i] === p)); }
-  function renderTris() {
-    const $b = $('#trisBoard').empty();
-    trisBoard.forEach((val, idx) => {
-      $b.append(`<div class="tris-cell ${val.toLowerCase()}" data-i="${idx}">${val}</div>`);
+    window.startSimonGame = function () {
+      simonSeq = [Math.floor(Math.random() * 4)];
+      simonScore = 0;
+      playSimonSequence();
+    };
+    $(".simon-pad").on("click", function () {
+      if (!simonPlaying) return;
+      const pad = Number($(this).data("pad"));
+      flashPad(pad);
+      if (pad === simonSeq[simonUserIdx]) {
+        simonUserIdx++;
+        simonScore++;
+        const curRec = Number($("#recordValue").text()) || 0;
+        if (simonScore > curRec) $("#recordValue").text(simonScore);
+        if (simonUserIdx === simonSeq.length) {
+          simonPlaying = false;
+          simonSeq.push(Math.floor(Math.random() * 4));
+          setTimeout(playSimonSequence, 650);
+        }
+      } else {
+        simonPlaying = false;
+        $("#simonStatus").html("Errore! Premi <b>Nuova Sequenza</b>");
+      }
     });
-  }
-  window.resetTris = function () {
-    trisBoard = Array(9).fill('');
-    trisOver = false;
-    $('#trisStatus').text('Tocca a te (X)');
-    renderTris();
-  };
-  $(document).on('click', '.tris-cell', function () {
-    const i = Number($(this).data('i'));
-    if (trisOver || trisBoard[i]) return;
-    trisBoard[i] = 'X';
-    if (checkTrisWin('X')) { trisOver = true; $('#trisStatus').text('Hai vinto!'); renderTris(); return; }
-    if (trisBoard.every(Boolean)) { trisOver = true; $('#trisStatus').text('Pareggio!'); renderTris(); return; }
-    const empty = trisBoard.map((v, idx) => v ? null : idx).filter((x) => x !== null);
-    const bot = empty[Math.floor(Math.random() * empty.length)];
-    trisBoard[bot] = 'O';
-    if (checkTrisWin('O')) { trisOver = true; $('#trisStatus').text('Vince il PC (O)'); }
-    else if (trisBoard.every(Boolean)) { trisOver = true; $('#trisStatus').text('Pareggio!'); }
-    else $('#trisStatus').text('Tocca a te (X)');
-    renderTris();
-  });
 
-  // 4. LIGHTS OUT
-  let lights = Array(16).fill(false);
-  function renderLights() {
-    const $b = $('#lightsBoard').empty();
-    lights.forEach((on, idx) => {
-      $b.append(`<div class="light-cell ${on ? 'on' : ''}" data-l="${idx}"></div>`);
+    let bjDeck = [], bjPlayer = [], bjDealer = [], bjOver = false;
+    function cardVal(c) { return c.r > 10 ? 10 : c.r; }
+    function handSum(hand) {
+      let s = hand.reduce((acc, c) => acc + cardVal(c), 0);
+      let aces = hand.filter((c) => c.r === 1).length;
+      while (s > 21 && aces > 0) { s -= 10; aces--; }
+      return s;
+    }
+    function cardLabel(c) {
+      const map = { 1: "A", 11: "J", 12: "Q", 13: "K" };
+      return (map[c.r] || c.r) + c.s;
+    }
+    function renderBj() {
+      $("#bjPlayerCards").html(bjPlayer.map((c) => `<div class="bj-card">${cardLabel(c)}</div>`).join(""));
+      $("#bjDealerCards").html(bjDealer.map((c) => `<div class="bj-card">${cardLabel(c)}</div>`).join(""));
+      $("#bjPlayerSum").text(handSum(bjPlayer));
+      $("#bjDealerSum").text(handSum(bjDealer));
+    }
+    window.resetBlackjack = function () {
+      const suits = ["♠", "♥", "♦", "♣"];
+      bjDeck = [];
+      suits.forEach((s) => { for (let r = 1; r <= 13; r++) bjDeck.push({ s, r }); });
+      bjDeck.sort(() => Math.random() - 0.5);
+      bjPlayer = [bjDeck.pop(), bjDeck.pop()];
+      bjDealer = [bjDeck.pop()];
+      bjOver = false;
+      $("#bjStatus").text("Fai 21 senza sballare!");
+      renderBj();
+    };
+    window.bjHit = function () {
+      if (bjOver) return;
+      bjPlayer.push(bjDeck.pop());
+      renderBj();
+      const ps = handSum(bjPlayer);
+      if (ps > 21) { bjOver = true; $("#bjStatus").text("Hai sballato!"); }
+      else if (ps === 21) window.bjStand();
+    };
+    window.bjStand = function () {
+      if (bjOver) return;
+      bjOver = true;
+      while (handSum(bjDealer) < 17) bjDealer.push(bjDeck.pop());
+      renderBj();
+      const ps = handSum(bjPlayer), ds = handSum(bjDealer);
+      if (ds > 21 || ps > ds) $("#bjStatus").text("Hai vinto!");
+      else if (ps === ds) $("#bjStatus").text("Pareggio!");
+      else $("#bjStatus").text("Vince il banco!");
+    };
+
+    let trisBoard = Array(9).fill(""), trisOver = false;
+    const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    function checkTrisWin(p) { return wins.some((line) => line.every((i) => trisBoard[i] === p)); }
+    function renderTris() {
+      const $b = $("#trisBoard").empty();
+      trisBoard.forEach((val, idx) => {
+        $b.append(`<div class="tris-cell ${val.toLowerCase()}" data-i="${idx}">${val}</div>`);
+      });
+    }
+    window.resetTris = function () {
+      trisBoard = Array(9).fill("");
+      trisOver = false;
+      $("#trisStatus").text("Tocca a te (X)");
+      renderTris();
+    };
+    $(document).on("click", ".tris-cell", function () {
+      const i = Number($(this).data("i"));
+      if (trisOver || trisBoard[i]) return;
+      trisBoard[i] = "X";
+      if (checkTrisWin("X")) { trisOver = true; $("#trisStatus").text("Hai vinto!"); renderTris(); return; }
+      if (trisBoard.every(Boolean)) { trisOver = true; $("#trisStatus").text("Pareggio!"); renderTris(); return; }
+      const empty = trisBoard.map((v, idx) => v ? null : idx).filter((x) => x !== null);
+      const bot = empty[Math.floor(Math.random() * empty.length)];
+      trisBoard[bot] = "O";
+      if (checkTrisWin("O")) { trisOver = true; $("#trisStatus").text("Vince il PC (O)"); }
+      else if (trisBoard.every(Boolean)) { trisOver = true; $("#trisStatus").text("Pareggio!"); }
+      else $("#trisStatus").text("Tocca a te (X)");
+      renderTris();
     });
-  }
-  function toggleLightIdx(idx) {
-    if (idx < 0 || idx >= 16) return;
-    lights[idx] = !lights[idx];
-  }
-  function flipCross(idx) {
-    toggleLightIdx(idx);
-    if (idx % 4 !== 0) toggleLightIdx(idx - 1);
-    if (idx % 4 !== 3) toggleLightIdx(idx + 1);
-    toggleLightIdx(idx - 4);
-    toggleLightIdx(idx + 4);
-  }
-  window.newLights = function () {
-    lights = Array(16).fill(false);
-    for (let k = 0; k < 6; k++) {
-      flipCross(Math.floor(Math.random() * 16));
-    }
-    if (lights.every((x) => !x)) {
-      flipCross(5);
-    }
-    $('#lightsStatus').text('Spegni tutti i quadrati!');
-    renderLights();
-  };
-  $(document).on('click', '.light-cell', function () {
-    const i = Number($(this).data('l'));
-    flipCross(i);
-    renderLights();
-    if (lights.every((x) => !x)) $('#lightsStatus').text('Complimenti, hai spento tutto!');
-  });
 
-  // 5. SLOT MACHINE
-  let slotCredits = 100;
-  const syms = ['🍒', '🍋', '🔔', '💎', '7️⃣'];
-  window.spinSlot = function () {
-    if (slotCredits < 10) { $('#slotMsg').text('Crediti finiti! Ricarica.'); return; }
-    slotCredits -= 10;
-    const r0 = syms[Math.floor(Math.random() * syms.length)];
-    const r1 = syms[Math.floor(Math.random() * syms.length)];
-    const r2 = syms[Math.floor(Math.random() * syms.length)];
-    $('#reel0').text(r0); $('#reel1').text(r1); $('#reel2').text(r2);
-    if (r0 === r1 && r1 === r2) {
-      slotCredits += 60;
-      $('#slotMsg').text('JACKPOT! +60 crediti!');
-    } else if (r0 === r1 || r1 === r2 || r0 === r2) {
-      slotCredits += 20;
-      $('#slotMsg').text('Coppia! +20 crediti!');
-    } else {
-      $('#slotMsg').text('Ritenta!');
+    let lights = Array(16).fill(false);
+    function renderLights() {
+      const $b = $("#lightsBoard").empty();
+      lights.forEach((on, idx) => {
+        $b.append(`<div class="light-cell ${on ? "on" : ""}" data-l="${idx}"></div>`);
+      });
     }
-    $('#slotCredits').text(slotCredits);
-  };
-  window.resetSlot = function () {
-    slotCredits = 100;
-    $('#slotCredits').text(slotCredits);
-    $('#slotMsg').text('Crediti ricaricati a 100!');
-  };
-});
+    function toggleLightIdx(idx) {
+      if (idx < 0 || idx >= 16) return;
+      lights[idx] = !lights[idx];
+    }
+    function flipCross(idx) {
+      toggleLightIdx(idx);
+      if (idx % 4 !== 0) toggleLightIdx(idx - 1);
+      if (idx % 4 !== 3) toggleLightIdx(idx + 1);
+      toggleLightIdx(idx - 4);
+      toggleLightIdx(idx + 4);
+    }
+    window.newLights = function () {
+      lights = Array(16).fill(false);
+      for (let k = 0; k < 6; k++) {
+        flipCross(Math.floor(Math.random() * 16));
+      }
+      if (lights.every((x) => !x)) {
+        flipCross(5);
+      }
+      $("#lightsStatus").text("Spegni tutti i quadrati!");
+      renderLights();
+    };
+    $(document).on("click", ".light-cell", function () {
+      const i = Number($(this).data("l"));
+      flipCross(i);
+      renderLights();
+      if (lights.every((x) => !x)) $("#lightsStatus").text("Complimenti, hai spento tutto!");
+    });
+
+    let slotCredits = 100;
+    const syms = ["🍒", "🍋", "🔔", "💎", "7️⃣"];
+    window.spinSlot = function () {
+      if (slotCredits < 10) { $("#slotMsg").text("Crediti finiti! Ricarica."); return; }
+      slotCredits -= 10;
+      const r0 = syms[Math.floor(Math.random() * syms.length)];
+      const r1 = syms[Math.floor(Math.random() * syms.length)];
+      const r2 = syms[Math.floor(Math.random() * syms.length)];
+      $("#reel0").text(r0); $("#reel1").text(r1); $("#reel2").text(r2);
+      if (r0 === r1 && r1 === r2) {
+        slotCredits += 60;
+        $("#slotMsg").text("JACKPOT! +60 crediti!");
+      } else if (r0 === r1 || r1 === r2 || r0 === r2) {
+        slotCredits += 20;
+        $("#slotMsg").text("Coppia! +20 crediti!");
+      } else {
+        $("#slotMsg").text("Ritenta!");
+      }
+      $("#slotCredits").text(slotCredits);
+    };
+    window.resetSlot = function () {
+      slotCredits = 100;
+      $("#slotCredits").text(slotCredits);
+      $("#slotMsg").text("Crediti ricaricati a 100!");
+    };
+  });
 </script>
 
 </body>
