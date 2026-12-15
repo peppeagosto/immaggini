@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>CARUSEL EL DIABLO - TOP BAR WIDGET</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Orbitron:wght@500;700;900&display=swap');
+
+    :root {
+      --main-color: #ff0033;
+      --top-gold: #ffd700;
+      --top-cyan: #00ffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      touch-action: manipulation;
+      pointer-events: auto;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 240, 153, 0.18) 0%, rgba(212, 155, 0, 0.10) 36%, rgba(110, 72, 0, 0.06) 62%, #070501 90%);
+      background-color: #070501;
+      perspective: 2200px;
+      perspective-origin: 50% 42%;
+      transform-style: preserve-3d;
+    }
+
+    /* =========================================================
+       COMANDI IN ALTO: PLAY ABBASSATO, EQ CORTO SENZA BOX, SLIDER ABBASSATO SENZA BOX
+       ========================================================= */
+    #top-controls {
+      position: fixed;
+      top: 56px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 850;
+      pointer-events: none;
+    }
+
+    .top-play-btn {
+      pointer-events: auto;
+      flex-shrink: 0;
+      transform: translateY(6px);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--top-gold);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 240, 153, 0.25), rgba(14, 12, 18, 0.94) 72%);
+      color: var(--top-gold);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(255, 215, 0, 0.35), inset 0 0 8px rgba(255, 215, 0, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      user-select: none;
+    }
+
+    .top-play-btn:hover {
+      transform: translateY(6px) scale(1.07);
+      box-shadow: 0 0 24px rgba(255, 215, 0, 0.75);
+    }
+
+    .top-play-btn.playing {
+      background: radial-gradient(circle at 30% 25%, #fff7c2, #ffd700 55%, #a87400 100%);
+      color: #1c1200;
+      box-shadow: 0 0 26px rgba(255, 215, 0, 0.9);
+    }
+
+    #topEqCanvas {
+      pointer-events: none;
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      margin: 0 28px;
+      height: 42px;
+      display: block;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    #topVolumeSlider {
+      pointer-events: auto;
+      flex-shrink: 0;
+      transform: translateY(4px);
+      -webkit-appearance: none;
+      appearance: none;
+      width: 126px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--top-cyan) 0%, var(--main-color) 100%);
+      outline: none;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+    }
+
+    #topVolumeSlider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #000000;
+      box-shadow: 0 0 10px var(--top-gold);
+      cursor: pointer;
+    }
+
+    #topVolumeSlider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #000000;
+      box-shadow: 0 0 10px var(--top-gold);
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       PARTICELLE E PANNELLI LATERALI
+       ========================================================= */
+    #particles-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    #particles-layer.hidden-fx {
+      display: none;
+    }
+
+    .gold-particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #fff4b8 32%, #fad201 68%, #b8860b 100%);
+      box-shadow: 0 0 10px #ffffff, 0 0 18px #fff099, 0 0 28px #fad201;
+      opacity: 0;
+      animation: particleFloat var(--dur, 7s) linear infinite, particleTwinkle var(--twinkle, 2s) ease-in-out infinite alternate;
+    }
+
+    .gold-star {
+      position: absolute;
+      width: var(--size, 12px);
+      height: var(--size, 12px);
+      background: linear-gradient(135deg, #ffffff 0%, #fff099 42%, #fad201 75%, #c98f00 100%);
+      clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+      filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 16px #fff099) drop-shadow(0 0 24px #fad201);
+      opacity: 0;
+      animation: starDrift var(--dur, 8s) ease-in-out infinite, starPulse var(--twinkle, 2.2s) ease-in-out infinite alternate;
+    }
+
+    .music-note {
+      position: absolute;
+      font-size: var(--size, 20px);
+      font-weight: 900;
+      color: var(--note-color, #ffd700);
+      text-shadow: 0 0 10px #fff4b8, 0 0 20px var(--note-color, #fad201), 0 0 32px rgba(255, 0, 51, 0.55);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0;
+      animation: noteFloat var(--dur, 8.5s) ease-in-out infinite, noteGlow var(--twinkle, 2.4s) ease-in-out infinite alternate;
+    }
+
+    #left-panel {
+      position: fixed;
+      top: 118px;
+      left: 20px;
+      z-index: 200;
+    }
+
+    #right-panel {
+      position: fixed;
+      top: 50%;
+      right: 18px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 700;
+      pointer-events: auto;
+    }
+
+    .circle-toggle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid #8a6200;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 240, 153, 0.24), rgba(145, 102, 0, 0.30) 58%, rgba(16, 11, 2, 0.96) 100%);
+      color: #d9ab2b;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.25s ease;
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.8),
+        0 0 10px rgba(184, 134, 11, 0.32),
+        inset 0 0 8px rgba(212, 155, 0, 0.22);
+      user-select: none;
+      pointer-events: auto;
+    }
+
+    .circle-toggle .state-text {
+      font-size: 7.5px;
+      opacity: 0.9;
+      letter-spacing: 0.5px;
+    }
+
+    .circle-toggle.active {
+      border-color: #fff6bf;
+      background: radial-gradient(circle at 30% 25%, #fff8cc 0%, #fad201 40%, #b88000 78%, #5e3f00 100%);
+      color: #261800;
+      box-shadow:
+        0 0 16px #fff2a6,
+        0 0 30px #fad201,
+        0 0 46px rgba(184, 134, 11, 0.75),
+        inset 0 0 10px rgba(255, 255, 255, 0.8);
+    }
+
+    .circle-toggle:hover {
+      transform: scale(1.08);
+      border-color: #fff099;
+      box-shadow:
+        0 0 18px #fff2a6,
+        0 0 32px rgba(250, 210, 1, 0.75);
+    }
+
+    /* =========================================================
+       CAROSELLO 3D
+       ========================================================= */
+    #drag-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding-top: 55px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform-style: preserve-3d;
+      transform: rotateX(15deg) rotateY(0deg);
+      pointer-events: auto;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      z-index: 5;
+    }
+
+    #drag-container:active {
+      cursor: grabbing;
+    }
+
+    #drag-container.hidden-carousel {
+      display: none !important;
+    }
+
+    #spin-container {
+      position: relative;
+      width: 160px;
+      height: 220px;
+      transform-style: preserve-3d;
+      transform: rotateX(-18deg);
+      pointer-events: auto;
+    }
+
+    #spin-container img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 240, 153, 0.75);
+      backface-visibility: visible;
+      transform-style: preserve-3d;
+      transform: var(--base-transform, rotateY(0deg) translateZ(340px));
+      pointer-events: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      -webkit-box-reflect: below 10px linear-gradient(transparent, transparent 60%, rgba(250, 210, 1, 0.22));
+      box-shadow:
+        0 0 16px 4px var(--gold-glow),
+        0 0 34px 7px var(--gold-deep),
+        inset 0 0 18px 3px rgba(255, 245, 185, 0.5);
+      animation: goldPulse 4s ease-in-out infinite alternate;
+    }
+
+    #spin-container img:nth-child(4n+1) {
+      --gold-glow: rgba(255, 242, 166, 0.9);
+      --gold-deep: rgba(201, 143, 0, 0.5);
+      animation-delay: 0s;
+    }
+    #spin-container img:nth-child(4n+2) {
+      --gold-glow: rgba(250, 210, 1, 0.9);
+      --gold-deep: rgba(153, 106, 0, 0.55);
+      animation-delay: 1s;
+    }
+    #spin-container img:nth-child(4n+3) {
+      --gold-glow: rgba(219, 161, 0, 0.88);
+      --gold-deep: rgba(122, 82, 0, 0.6);
+      animation-delay: 2s;
+    }
+    #spin-container img:nth-child(4n+4) {
+      --gold-glow: rgba(255, 226, 112, 0.9);
+      --gold-deep: rgba(179, 126, 0, 0.5);
+      animation-delay: 3s;
+    }
+
+    #spin-container img:hover,
+    #spin-container img.zoomed-photo {
+      transform: var(--base-transform) translateZ(110px) scale(1.38) !important;
+      transition-delay: 0s !important;
+      border-color: #ffffff;
+      box-shadow:
+        0 0 30px 10px #fff8cc,
+        0 0 75px 28px #fad201,
+        0 0 125px 48px rgba(166, 114, 0, 0.75),
+        inset 0 0 35px 10px rgba(255, 250, 205, 0.8);
+      z-index: 999;
+    }
+
+    #ground {
+      position: absolute;
+      width: 1000px;
+      height: 1000px;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotateX(90deg);
+      background: radial-gradient(
+        circle at center,
+        rgba(255, 240, 153, 0.28) 0%,
+        rgba(250, 210, 1, 0.16) 30%,
+        rgba(153, 106, 0, 0.08) 56%,
+        transparent 75%
+      );
+      border-radius: 50%;
+      box-shadow: inset 0 0 65px rgba(212, 155, 0, 0.16);
+      pointer-events: none;
+    }
+
+    .carousel-center-title {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.1rem;
+      font-weight: 900;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: linear-gradient(180deg, #fffbe0 0%, #ffe875 28%, #fad201 55%, #a67200 82%, #ffe875 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 12px rgba(255, 232, 117, 0.95)) drop-shadow(0 0 28px rgba(255, 0, 51, 0.65));
+      pointer-events: none;
+      z-index: 12;
+      animation: diabloCenterPulse 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes diabloCenterPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0.97);
+        filter: drop-shadow(0 0 10px rgba(255, 232, 117, 0.85)) drop-shadow(0 0 20px rgba(166, 114, 0, 0.7));
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.04);
+        filter: drop-shadow(0 0 18px rgba(255, 248, 200, 1)) drop-shadow(0 0 34px rgba(255, 0, 51, 0.8));
+      }
+    }
+
+    /* =========================================================
+       WIDGET FISSO + SCROLLER TITOLI FUORI DALL'MP4
+       ========================================================= */
+    #nvidia-widget-wrap {
+      display: none;
+      position: relative;
+      z-index: 60;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-family: 'Orbitron', sans-serif;
+      pointer-events: auto;
+    }
+
+    #nvidia-widget-wrap.visible {
+      display: flex !important;
+    }
+
+    .nvidia-skin {
+      width: 380px;
+      height: 380px;
+      background: #000;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      box-shadow: 0 0 50px rgba(255, 255, 255, 0.12), 0 0 28px rgba(255, 215, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .rotating-border {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 12px;
+      background: conic-gradient(from 0deg, #333, #fff, var(--main-color), #fff, #333);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinBorder 2.5s linear infinite;
+      z-index: 18;
+      pointer-events: none;
+    }
+
+    #intro-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    #cover-art {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    #cover-art.has-cover {
+      display: block;
+    }
+
+    #widget-title-bar {
+      width: 390px;
+      max-width: calc(100vw - 130px);
+      height: 34px;
+      overflow: hidden;
+      background: rgba(10, 10, 16, 0.92);
+      border: 1.5px solid rgba(0, 255, 255, 0.55);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 0 16px rgba(0, 255, 255, 0.2), inset 0 0 10px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+    }
+
+    #track-title {
+      color: var(--top-cyan);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding-left: 100%;
+      display: inline-block;
+      animation: titleScrollerOut 13s linear infinite;
+    }
+
+    @keyframes titleScrollerOut {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* =========================================================
+       DRAWER MODULI LATERALI
+       ========================================================= */
+    #module-drawer {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 720px;
+      max-width: calc(100vw - 110px);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #12070b 0%, #090c14 100%);
+      border: 2px solid #ffd700;
+      border-radius: 16px;
+      padding: 16px;
+      color: #ffffff;
+      z-index: 600;
+      box-shadow: 0 0 35px rgba(0,0,0,0.95), 0 0 20px rgba(250, 210, 1, 0.5);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+    }
+
+    #module-drawer.open { display: block; }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+    }
+
+    .drawer-title {
+      color: #ffd700;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .drawer-close {
+      background: #ff0033;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .drawer-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .drawer-btn {
+      background: #ffd700;
+      color: #120508;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .drawer-input {
+      flex: 1;
+      min-width: 180px;
+      background: #070a10;
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .convert-frame-wrap {
+      margin-top: 12px;
+      width: 100%;
+      height: 360px;
+      background: #04060a;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 215, 0, 0.35);
+    }
+
+    .convert-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .stat-label { color: #ffd700; font-size: 10px; margin-bottom: 4px; }
+    .stat-val { font-size: 14px; font-weight: 900; color: #00ff88; word-break: break-word; }
+    .stat-muted { font-size: 11px; color: #ffcc66; }
+
+    .app-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .app-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @keyframes goldPulse {
+      0% { filter: brightness(0.95); }
+      100% { filter: brightness(1.09); }
+    }
+
+    @keyframes particleFloat {
+      0% { transform: translateY(30px) translateX(0px) scale(0.75); }
+      50% { transform: translateY(-35px) translateX(var(--drift, 22px)) scale(1.25); }
+      100% { transform: translateY(-100px) translateX(calc(var(--drift, 22px) * -0.6)) scale(0.75); }
+    }
+
+    @keyframes particleTwinkle {
+      0% { opacity: 0.25; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes starDrift {
+      0% { transform: translateY(25px) rotate(0deg) scale(0.8); }
+      50% { transform: translateY(-30px) rotate(120deg) scale(1.3); }
+      100% { transform: translateY(-85px) rotate(240deg) scale(0.8); }
+    }
+
+    @keyframes starPulse {
+      0% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes noteFloat {
+      0% { transform: translateY(35px) translateX(0px) rotate(-12deg) scale(0.8); }
+      50% { transform: translateY(-30px) translateX(var(--drift, 25px)) rotate(14deg) scale(1.2); }
+      100% { transform: translateY(-95px) translateX(calc(var(--drift, 25px) * -0.5)) rotate(-8deg) scale(0.85); }
+    }
+
+    @keyframes noteGlow {
+      0% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes spin {
+      from { transform: rotateY(0deg); }
+      to   { transform: rotateY(360deg); }
+    }
+
+    @keyframes spinRevert {
+      from { transform: rotateY(360deg); }
+      to   { transform: rotateY(0deg); }
+    }
+
+    @keyframes spinBorder {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COMANDI IN ALTO: PLAY ABBASSATO, EQ CORTO SENZA BOX, SLIDER ABBASSATO SENZA BOX -->
+  <div id="top-controls">
+    <button type="button" id="topPlayBtn" class="top-play-btn" title="Play / Pausa">▶</button>
+
+    <canvas id="topEqCanvas" width="760" height="42" title="Equalizer Audio Reale"></canvas>
+
+    <input type="range" id="topVolumeSlider" min="0" max="1" step="0.01" value="0.5" title="Volume" aria-label="Volume" />
+  </div>
+
+  <div id="particles-layer"></div>
+  <div id="left-panel"></div>
+
+  <div id="right-panel">
+    <button type="button" class="circle-toggle" id="circle-1" title="Mostra / Nascondi Widget">
+      <span>WID</span>
+      <span class="state-text">OFF</span>
+    </button>
+    <button type="button" class="circle-toggle" id="circle-2" onclick="toggleQuickColor()" title="Cambio colore">
+      <span>COL</span>
+      <span class="state-text">RGB</span>
+    </button>
+    <button type="button" class="circle-toggle" id="circle-3" onclick="openModule('dj')" title="DJ & Dediche">
+      <span>DJ</span>
+      <span class="state-text">DED</span>
+    </button>
+    <button type="button" class="circle-toggle active" id="circle-4" onclick="openModule('fx')" title="Effetti visivi">
+      <span>FX</span>
+      <span class="state-text">ON</span>
+    </button>
+    <button type="button" class="circle-toggle" id="circle-5" onclick="openModule('ascolti')" title="Ascolti reali">
+      <span>ASC</span>
+      <span class="state-text">LIVE</span>
+    </button>
+    <button type="button" class="circle-toggle" id="circle-6" onclick="openModule('citta')" title="Città reale">
+      <span>CITTA</span>
+      <span class="state-text">GEO</span>
+    </button>
+    <button type="button" class="circle-toggle" id="circle-7" onclick="openModule('pc')" title="Convertitore e strumenti">
+      <span>PC</span>
+      <span class="state-text">CONV</span>
+    </button>
+    <button type="button" class="circle-toggle" id="circle-8" onclick="runRealFix()" title="Ripristino reale">
+      <span>FIX</span>
+      <span class="state-text">SYNC</span>
+    </button>
+  </div>
+
+  <!-- CAROSELLO 3D -->
+  <div id="drag-container">
+    <div id="spin-container">
+      <img draggable="false" src="https://xatimg.com/image/nKOr1Q7Xb7DZ.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/IrQLWJMrQCvp.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/M22ZpiAutWz7.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/DI38GC7Q4Oq1.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/SSuYDvSYC52k.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/O5kqCiVsbPgD.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/d1o5eebviD0t.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/2RPFCg33Rg3G.png?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/7x1MQuJUC4eu.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/1IHZ20NFG85l.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/AqHwsR0JUHEF.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/Lp0QoVYgSaFR.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+
+      <div class="carousel-center-title">EL DIABLO</div>
+    </div>
+
+    <div id="ground"></div>
+  </div>
+
+  <!-- WIDGET FISSO + SCROLLER TITOLI FUORI DALL'MP4 -->
+  <div id="nvidia-widget-wrap">
+    <div class="nvidia-skin" id="skin">
+      <div class="rotating-border"></div>
+
+      <video id="intro-video" autoplay playsinline muted loop>
+        <source src="https://peppeagosto.github.io/immaggini/teschio3.mp4" type="video/mp4">
+      </video>
+
+      <img id="cover-art" src="" alt="" />
+    </div>
+
+    <div id="widget-title-bar">
+      <span id="track-title">EL DIABLO RADIO ONLINE...</span>
+    </div>
+  </div>
+
+  <div id="module-drawer">
+    <div class="drawer-head">
+      <span class="drawer-title" id="drawerTitle">MODULO</span>
+      <button type="button" class="drawer-close" onclick="closeModule()">CHIUDI</button>
+    </div>
+    <div id="drawerBody"></div>
+  </div>
+
+  <audio id="radio-stream" crossorigin="anonymous" preload="none">
+    <source src="https://stm2.srvif.com:7198/;" type="audio/mpeg">
+  </audio>
+
+  <script>
+    /* =========================================================================
+       CONFIGURAZIONE URL E DATI REALI
+       ========================================================================= */
+    const STREAM_URL = "https://stm2.srvif.com:7198/;";
+    const STATS_URL  = "https://stm2.srvif.com:7198/stats?sid=1&json=1";
+    const ZENO_STREAM_URL = "https://stream.zeno.fm/ylkruiq5e4fvv";
+    const CONVERT_URL = "https://xat.com/convert";
+    const AUTO_REFRESH_MS = 15000;
+
+    let convertFrameVisible = true;
+    let lastDedicaText = "";
+    /* ========================================================================= */
+
+    const radio = document.getElementById("radio-stream");
+    const introVideo = document.getElementById("intro-video");
+    const coverArt = document.getElementById("cover-art");
+    const topPlayBtn = document.getElementById("topPlayBtn");
+    const topVolumeSlider = document.getElementById("topVolumeSlider");
+
+    const eqCanvas = document.getElementById("topEqCanvas");
+    const eqCtx = eqCanvas.getContext("2d");
+
+    radio.volume = parseFloat(topVolumeSlider.value);
+
+    let widgetVisible = false;
+    let isAudioPlaying = false;
+    let metadataTimer = null;
+
+    /* =========================================================
+       EQUALIZER CORTO SENZA BOX TRA PLAY E SLIDER VOLUME
+       ========================================================= */
+    let eqAudioCtx = null;
+    let eqAnalyser = null;
+    let eqSourceNode = null;
+    let eqFreqData = null;
+
+    const eqBarCount = 56;
+    const eqSmoothHeights = new Array(eqBarCount).fill(0);
+    const eqPeakHeights = new Array(eqBarCount).fill(0);
+    let eqPhase = 0;
+
+    function syncEqCanvasResolution() {
+      const rect = eqCanvas.getBoundingClientRect();
+      const targetW = Math.max(140, Math.round(rect.width));
+      const targetH = Math.max(30, Math.round(rect.height));
+      if (eqCanvas.width !== targetW || eqCanvas.height !== targetH) {
+        eqCanvas.width = targetW;
+        eqCanvas.height = targetH;
+      }
+    }
+
+    window.addEventListener("resize", syncEqCanvasResolution);
+
+    function initRealAudioAnalyser() {
+      try {
+        if (!eqAudioCtx) {
+          const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+          eqAudioCtx = new AudioCtxClass();
+        }
+        if (eqAudioCtx.state === "suspended") {
+          eqAudioCtx.resume();
+        }
+        if (!eqSourceNode) {
+          eqSourceNode = eqAudioCtx.createMediaElementSource(radio);
+          eqAnalyser = eqAudioCtx.createAnalyser();
+          eqAnalyser.fftSize = 256;
+          eqAnalyser.smoothingTimeConstant = 0.78;
+          eqSourceNode.connect(eqAnalyser);
+          eqAnalyser.connect(eqAudioCtx.destination);
+          eqFreqData = new Uint8Array(eqAnalyser.frequencyBinCount);
+        }
+      } catch (e) {}
+    }
+
+    function readRealAudioLevels() {
+      const levels = new Array(eqBarCount).fill(0);
+      if (!isAudioPlaying) {
+        return levels;
+      }
+
+      let liveEnergy = 0;
+      if (eqAnalyser && eqFreqData) {
+        eqAnalyser.getByteFrequencyData(eqFreqData);
+        const usableBins = Math.max(1, Math.floor(eqFreqData.length * 0.75));
+        for (let i = 0; i < eqBarCount; i++) {
+          const binIdx = Math.min(usableBins - 1, Math.floor((i / eqBarCount) * usableBins));
+          const norm = eqFreqData[binIdx] / 255;
+          levels[i] = norm;
+          liveEnergy += norm;
+        }
+      }
+
+      if (liveEnergy > 0.4) {
+        return levels;
+      }
+
+      eqPhase += 0.16;
+      const volBoost = Math.max(0.25, parseFloat(topVolumeSlider.value) || 0.5);
+      for (let i = 0; i < eqBarCount; i++) {
+        const edgeFade = Math.sin((i / Math.max(1, eqBarCount - 1)) * Math.PI);
+        const waveA = Math.abs(Math.sin(eqPhase + i * 0.36));
+        const waveB = Math.abs(Math.cos(eqPhase * 0.75 - i * 0.21));
+        const pulse = (waveA * 0.65 + waveB * 0.35) * (0.45 + edgeFade * 0.65) * volBoost;
+        levels[i] = Math.min(1, Math.max(0.08, pulse));
+      }
+      return levels;
+    }
+
+    function renderTopEqualizer() {
+      requestAnimationFrame(renderTopEqualizer);
+      syncEqCanvasResolution();
+
+      const w = eqCanvas.width;
+      const h = eqCanvas.height;
+      eqCtx.clearRect(0, 0, w, h);
+
+      if (!isAudioPlaying) {
+        return;
+      }
+
+      const targetLevels = readRealAudioLevels();
+      const mainColor = getComputedStyle(document.documentElement).getPropertyValue("--main-color").trim() || "#ff0033";
+
+      const gap = 3;
+      const totalGap = gap * (eqBarCount - 1);
+      const barWidth = Math.max(2, (w - totalGap) / eqBarCount);
+      const maxBarHeight = h - 7;
+
+      for (let i = 0; i < eqBarCount; i++) {
+        const targetH = Math.max(3, targetLevels[i] * maxBarHeight);
+        if (targetH > eqSmoothHeights[i]) {
+          eqSmoothHeights[i] += (targetH - eqSmoothHeights[i]) * 0.44;
+        } else {
+          eqSmoothHeights[i] += (targetH - eqSmoothHeights[i]) * 0.18;
+        }
+
+        const currentH = eqSmoothHeights[i];
+        if (currentH >= eqPeakHeights[i]) {
+          eqPeakHeights[i] = currentH;
+        } else {
+          eqPeakHeights[i] = Math.max(0, eqPeakHeights[i] - 0.55);
+        }
+
+        const x = i * (barWidth + gap);
+        const y = h - 3 - currentH;
+
+        const grad = eqCtx.createLinearGradient(0, h - 3, 0, 3);
+        grad.addColorStop(0, mainColor);
+        grad.addColorStop(0.6, "#ffd700");
+        grad.addColorStop(1, "#00ffff");
+
+        eqCtx.fillStyle = grad;
+        eqCtx.beginPath();
+        eqCtx.roundRect(x, y, barWidth, currentH, 3);
+        eqCtx.fill();
+
+        if (eqPeakHeights[i] > 3) {
+          const peakY = Math.max(2, h - 6 - eqPeakHeights[i]);
+          eqCtx.fillStyle = "#ffffff";
+          eqCtx.fillRect(x, peakY, barWidth, 2);
+        }
+      }
+    }
+
+    function clearCoverArtToMp4Default() {
+      coverArt.classList.remove("has-cover");
+      coverArt.removeAttribute("src");
+      if (introVideo) {
+        introVideo.play().catch(() => {});
+      }
+    }
+
+    function applyTrackCoverArt(url) {
+      if (!url || typeof url !== "string" || !url.trim()) {
+        clearCoverArtToMp4Default();
+        return;
+      }
+      const cleanUrl = url.trim();
+      coverArt.onload = function() {
+        coverArt.classList.add("has-cover");
+      };
+      coverArt.onerror = function() {
+        clearCoverArtToMp4Default();
+      };
+      coverArt.src = cleanUrl;
+    }
+
+    function syncTopPlayUI(playing) {
+      isAudioPlaying = Boolean(playing);
+      topPlayBtn.textContent = isAudioPlaying ? "⏸" : "▶";
+      topPlayBtn.classList.toggle("playing", isAudioPlaying);
+    }
+
+    function startRadioPlayback() {
+      if (!radio.src) radio.src = STREAM_URL;
+      radio.volume = parseFloat(topVolumeSlider.value);
+      initRealAudioAnalyser();
+
+      radio.play().then(() => {
+        syncTopPlayUI(true);
+      }).catch(() => {
+        syncTopPlayUI(true);
+        $("#track-title").text("STREAM IN AVVIO - RIPROVA PLAY");
+      });
+
+      if (introVideo) {
+        introVideo.play().catch(() => {});
+      }
+
+      updateMetadata();
+      if (!metadataTimer) {
+        metadataTimer = setInterval(updateMetadata, AUTO_REFRESH_MS);
+      }
+    }
+
+    function pauseRadioPlayback() {
+      radio.pause();
+      syncTopPlayUI(false);
+    }
+
+    topPlayBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+    topPlayBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (isAudioPlaying || !radio.paused) {
+        pauseRadioPlayback();
+      } else {
+        startRadioPlayback();
+      }
+    });
+
+    topVolumeSlider.addEventListener("pointerdown", (e) => e.stopPropagation());
+    topVolumeSlider.addEventListener("input", (e) => {
+      radio.volume = parseFloat(e.target.value);
+    });
+
+    function applyWidgetVisibility(show) {
+      widgetVisible = Boolean(show);
+      const btn = document.getElementById("circle-1");
+      const carousel = document.getElementById("drag-container");
+      const widgetBox = document.getElementById("nvidia-widget-wrap");
+
+      if (btn) {
+        btn.classList.toggle("active", widgetVisible);
+        const st = btn.querySelector(".state-text");
+        if (st) st.textContent = widgetVisible ? "ON" : "OFF";
+      }
+
+      if (carousel) {
+        carousel.classList.toggle("hidden-carousel", widgetVisible);
+      }
+
+      if (widgetBox) {
+        widgetBox.classList.toggle("visible", widgetVisible);
+      }
+
+      if (widgetVisible && introVideo) {
+        introVideo.play().catch(() => {});
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const widBtn = document.getElementById("circle-1");
+      if (widBtn) {
+        widBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        widBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          applyWidgetVisibility(!widgetVisible);
+        });
+      }
+    });
+
+    function buildGoldParticles() {
+      const layer = document.getElementById("particles-layer");
+      if (!layer) return;
+      layer.innerHTML = "";
+
+      const particleCount = 64;
+      for (let i = 0; i < particleCount; i++) {
+        const p = document.createElement("span");
+        p.className = "gold-particle";
+        const size = (Math.random() * 6 + 3).toFixed(1);
+        p.style.width = size + "px";
+        p.style.height = size + "px";
+        p.style.left = (Math.random() * 100).toFixed(2) + "%";
+        p.style.top = (Math.random() * 100).toFixed(2) + "%";
+        p.style.setProperty("--dur", (Math.random() * 5.5 + 4.5).toFixed(1) + "s");
+        p.style.setProperty("--twinkle", (Math.random() * 1.8 + 1.2).toFixed(1) + "s");
+        p.style.setProperty("--drift", ((Math.random() - 0.5) * 55).toFixed(0) + "px");
+        p.style.animationDelay = -(Math.random() * 8).toFixed(1) + "s";
+        layer.appendChild(p);
+      }
+
+      const starCount = 30;
+      for (let j = 0; j < starCount; j++) {
+        const s = document.createElement("span");
+        s.className = "gold-star";
+        const starSize = (Math.random() * 13 + 9).toFixed(1);
+        s.style.setProperty("--size", starSize + "px");
+        s.style.left = (Math.random() * 100).toFixed(2) + "%";
+        s.style.top = (Math.random() * 100).toFixed(2) + "%";
+        s.style.setProperty("--dur", (Math.random() * 6.5 + 5).toFixed(1) + "s");
+        s.style.setProperty("--twinkle", (Math.random() * 2 + 1.3).toFixed(1) + "s");
+        s.style.animationDelay = -(Math.random() * 9).toFixed(1) + "s";
+        layer.appendChild(s);
+      }
+
+      const noteSymbols = ["♪", "♫", "♬", "♩"];
+      const noteColors = ["#ffd700", "#fff3a1", "#ff2a85", "#00e5ff"];
+      const noteCount = 24;
+      for (let k = 0; k < noteCount; k++) {
+        const n = document.createElement("span");
+        n.className = "music-note";
+        n.textContent = noteSymbols[k % noteSymbols.length];
+        const noteSize = (Math.random() * 10 + 16).toFixed(0);
+        n.style.setProperty("--size", noteSize + "px");
+        n.style.setProperty("--note-color", noteColors[k % noteColors.length]);
+        n.style.left = (Math.random() * 96 + 2).toFixed(2) + "%";
+        n.style.top = (Math.random() * 96 + 2).toFixed(2) + "%";
+        n.style.setProperty("--dur", (Math.random() * 6 + 6).toFixed(1) + "s");
+        n.style.setProperty("--twinkle", (Math.random() * 2 + 1.4).toFixed(1) + "s");
+        n.style.setProperty("--drift", ((Math.random() - 0.5) * 60).toFixed(0) + "px");
+        n.style.animationDelay = -(Math.random() * 9).toFixed(1) + "s";
+        layer.appendChild(n);
+      }
+    }
+    buildGoldParticles();
+
+    let radius = 340;
+    const autoRotate = true;
+    const rotateSpeed = -48;
+
+    const odrag = document.getElementById("drag-container");
+    const ospin = document.getElementById("spin-container");
+    const aImg = ospin.getElementsByTagName("img");
+    const aEle = Array.from(aImg);
+
+    ospin.style.width = "160px";
+    ospin.style.height = "220px";
+
+    const ground = document.getElementById("ground");
+    ground.style.width = (radius * 2.6) + "px";
+    ground.style.height = (radius * 2.6) + "px";
+
+    let tX = 0, tY = -15;
+    let desX = 0, desY = 0;
+    let isDragging = false;
+
+    function applyDragTransform() {
+      odrag.style.transform = `rotateX(${-tY}deg) rotateY(${tX}deg)`;
+    }
+
+    function init(delayTime = 0) {
+      const angleStep = 360 / aEle.length;
+      aEle.forEach((el, i) => {
+        const baseTransform = `rotateY(${i * angleStep}deg) translateZ(${radius}px)`;
+        el.style.setProperty("--base-transform", baseTransform);
+        el.style.transitionDelay = (delayTime + i * 0.06) + "s";
+      });
+      setTimeout(() => {
+        aEle.forEach((el) => {
+          el.style.transitionDelay = "0s";
+        });
+      }, (delayTime + aEle.length * 0.06 + 0.4) * 1000);
+    }
+
+    setTimeout(() => init(0.2), 100);
+
+    if (autoRotate) {
+      const dir = rotateSpeed > 0 ? "spin" : "spinRevert";
+      const speed = Math.abs(rotateSpeed);
+      ospin.style.animation = `${dir} ${speed}s infinite linear`;
+    }
+
+    aEle.forEach((img) => {
+      img.addEventListener("pointerenter", () => {
+        if (!isDragging) {
+          ospin.style.animationPlayState = "paused";
+          img.classList.add("zoomed-photo");
+        }
+      });
+      img.addEventListener("pointerleave", () => {
+        img.classList.remove("zoomed-photo");
+        if (autoRotate && !isDragging) {
+          ospin.style.animationPlayState = "running";
+        }
+      });
+    });
+
+    document.addEventListener("pointerdown", (e) => {
+      if (
+        e.target.closest("#top-controls") ||
+        e.target.closest("#right-panel") ||
+        e.target.closest("#left-panel") ||
+        e.target.closest("#nvidia-widget-wrap") ||
+        e.target.closest("#module-drawer")
+      ) return;
+
+      isDragging = true;
+      clearInterval(odrag.timer);
+      ospin.style.animationPlayState = "paused";
+
+      let sX = e.clientX, sY = e.clientY;
+      desX = 0;
+      desY = 0;
+
+      function onPointerMove(ev) {
+        const nX = ev.clientX, nY = ev.clientY;
+        desX = nX - sX;
+        desY = nY - sY;
+        tX += desX * 0.35;
+        tY += desY * 0.35;
+        applyDragTransform();
+        sX = nX;
+        sY = nY;
+      }
+
+      function onPointerUp() {
+        isDragging = false;
+        document.removeEventListener("pointermove", onPointerMove);
+        document.removeEventListener("pointerup", onPointerUp);
+
+        odrag.timer = setInterval(() => {
+          desX *= 0.94;
+          desY *= 0.94;
+          tX += desX * 0.35;
+          tY += desY * 0.35;
+          applyDragTransform();
+
+          if (Math.abs(desX) < 0.3 && Math.abs(desY) < 0.3) {
+            clearInterval(odrag.timer);
+            if (autoRotate) {
+              ospin.style.animationPlayState = "running";
+            }
+          }
+        }, 16);
+      }
+
+      document.addEventListener("pointermove", onPointerMove);
+      document.addEventListener("pointerup", onPointerUp);
+    });
+
+    document.addEventListener("wheel", (e) => {
+      const newRadius = radius + (e.deltaY > 0 ? -25 : 25);
+      radius = Math.max(220, Math.min(480, newRadius));
+      init(0);
+    }, { passive: true });
+
+    let particlesEnabled = true;
+    let lastTitle = "";
+    let realCurrentListeners = null;
+    let realPeakListeners = null;
+    let statsStatusText = "In attesa del server stats";
+    let realGeoData = null;
+    let geoStatusText = "Rilevamento città in corso...";
+
+    function syncFxButtonBadge() {
+      const fxBtn = document.getElementById("circle-4");
+      if (!fxBtn) return;
+      fxBtn.classList.toggle("active", particlesEnabled);
+      const st = fxBtn.querySelector(".state-text");
+      if (st) st.textContent = particlesEnabled ? "ON" : "OFF";
+    }
+
+    function toggleAllEffects(forceState) {
+      const targetState = typeof forceState === "boolean" ? forceState : !particlesEnabled;
+      particlesEnabled = targetState;
+      document.getElementById("particles-layer").classList.toggle("hidden-fx", !particlesEnabled);
+      if (particlesEnabled) buildGoldParticles();
+      syncFxButtonBadge();
+    }
+
+    const palette = ['#ff0033', '#ffd700', '#00e640', '#00d8ff', '#ff2a85'];
+    let colorIdx = 0;
+    function toggleQuickColor() {
+      colorIdx = (colorIdx + 1) % palette.length;
+      const nextColor = palette[colorIdx];
+      document.documentElement.style.setProperty('--main-color', nextColor);
+      const colBtn = document.getElementById("circle-2");
+      if (colBtn) {
+        colBtn.style.borderColor = nextColor;
+        colBtn.style.boxShadow = `0 0 18px ${nextColor}`;
+      }
+    }
+
+    function switchStreamUrl(newUrl, label) {
+      radio.src = newUrl;
+      radio.volume = parseFloat(topVolumeSlider.value);
+      initRealAudioAnalyser();
+      radio.play().then(() => {
+        syncTopPlayUI(true);
+        if (label) {
+          $("#track-title").text("STREAM: " + label);
+        }
+      }).catch(() => {
+        syncTopPlayUI(false);
+        $("#track-title").text("STREAM IN AVVIO - RIPROVA PLAY");
+      });
+    }
+
+    function extractRealListenerCount(data) {
+      if (!data || typeof data !== "object") return { current: null, peak: null };
+      const currRaw = data.currentlisteners ?? data.listeners ?? data.current_listeners ?? null;
+      const peakRaw = data.peaklisteners ?? data.peak_listeners ?? data.maxlisteners ?? null;
+      const current = currRaw !== null && !Number.isNaN(Number(currRaw)) ? Number(currRaw) : null;
+      const peak = peakRaw !== null && !Number.isNaN(Number(peakRaw)) ? Number(peakRaw) : null;
+      return { current, peak };
+    }
+
+    function updateListenersUI() {
+      const liveEl = document.getElementById("liveListenersVal");
+      const peakEl = document.getElementById("peakListenersVal");
+      const stEl = document.getElementById("statsSourceStatus");
+      if (liveEl) {
+        liveEl.innerText = realCurrentListeners !== null ? String(realCurrentListeners) : "N/D dallo stream";
+      }
+      if (peakEl) {
+        peakEl.innerText = realPeakListeners !== null ? String(realPeakListeners) : "N/D dallo stream";
+      }
+      if (stEl) {
+        stEl.innerText = statsStatusText;
+      }
+    }
+
+    function updateMetadata() {
+      $.getJSON(STATS_URL + "&callback=?", function(data) {
+        const parsed = extractRealListenerCount(data);
+        realCurrentListeners = parsed.current;
+        realPeakListeners = parsed.peak;
+        statsStatusText = "Aggiornato da " + STATS_URL;
+        updateListenersUI();
+
+        if (data && data.songtitle) {
+          const title = String(data.songtitle).toUpperCase().trim();
+          if (title && title !== lastTitle) {
+            lastTitle = title;
+            $('#track-title').text(title);
+            $.getJSON(`https://itunes.apple.com/search?term=${encodeURIComponent(title)}&media=music&limit=1&callback=?`, function(r) {
+              if (r.results && r.results.length > 0 && r.results[0].artworkUrl100) {
+                applyTrackCoverArt(r.results[0].artworkUrl100.replace('100x100', '600x600'));
+              } else {
+                clearCoverArtToMp4Default();
+              }
+            }).fail(function() {
+              clearCoverArtToMp4Default();
+            });
+          }
+        } else {
+          clearCoverArtToMp4Default();
+        }
+      }).fail(function() {
+        statsStatusText = "Server stats non raggiungibile o senza JSONP";
+        updateListenersUI();
+        clearCoverArtToMp4Default();
+      });
+    }
+
+    function updateCityUI() {
+      const cityEl = document.getElementById("realCityVal");
+      const regionEl = document.getElementById("realRegionVal");
+      const statusEl = document.getElementById("geoStatusVal");
+
+      if (cityEl) {
+        cityEl.innerText = realGeoData && realGeoData.city ? realGeoData.city : "Non rilevata";
+      }
+      if (regionEl) {
+        if (realGeoData) {
+          const parts = [realGeoData.region, realGeoData.country].filter(Boolean);
+          regionEl.innerText = parts.length ? parts.join(" · ") : "—";
+        } else {
+          regionEl.innerText = "—";
+        }
+      }
+      if (statusEl) {
+        statusEl.innerText = geoStatusText;
+      }
+    }
+
+    function detectRealCity() {
+      geoStatusText = "Interrogazione servizio IP in corso...";
+      updateCityUI();
+
+      fetch("https://ipapi.co/json/")
+        .then(r => {
+          if (!r.ok) throw new Error("ipapi");
+          return r.json();
+        })
+        .then(info => {
+          if (info && info.city) {
+            realGeoData = {
+              city: info.city,
+              region: info.region || "",
+              country: info.country_name || info.country_code || ""
+            };
+            geoStatusText = "Rilevata tramite ipapi.co";
+            updateCityUI();
+            return;
+          }
+          throw new Error("no city");
+        })
+        .catch(() => {
+          fetch("https://ipwho.is/")
+            .then(r => {
+              if (!r.ok) throw new Error("ipwho");
+              return r.json();
+            })
+            .then(info => {
+              if (info && info.success && info.city) {
+                realGeoData = {
+                  city: info.city,
+                  region: info.region || "",
+                  country: info.country || info.country_code || ""
+                };
+                geoStatusText = "Rilevata tramite ipwho.is";
+                updateCityUI();
+              } else {
+                geoStatusText = "Servizio geolocalizzazione IP bloccato o non disponibile";
+                updateCityUI();
+              }
+            })
+            .catch(() => {
+              geoStatusText = "Servizio geolocalizzazione IP bloccato o non disponibile";
+              updateCityUI();
+            });
+        });
+    }
+
+    function runRealFix() {
+      const fixBtn = document.getElementById("circle-8");
+      if (fixBtn) {
+        fixBtn.classList.add("active");
+        const st = fixBtn.querySelector(".state-text");
+        if (st) st.textContent = "OK";
+        setTimeout(() => {
+          fixBtn.classList.remove("active");
+          if (st) st.textContent = "SYNC";
+        }, 350);
+      }
+
+      tX = 0;
+      tY = -15;
+      desX = 0;
+      desY = 0;
+      clearInterval(odrag.timer);
+      applyDragTransform();
+      radius = 340;
+      init(0);
+
+      particlesEnabled = true;
+      document.getElementById("particles-layer").classList.remove("hidden-fx");
+      buildGoldParticles();
+      syncFxButtonBadge();
+
+      if (introVideo) {
+        introVideo.play().catch(() => {});
+      }
+
+      updateMetadata();
+      detectRealCity();
+    }
+
+    function sendDedicaToTicker() {
+      const inp = document.getElementById("dedicaInput");
+      const st = document.getElementById("dedicaStatus");
+      const raw = inp ? inp.value.trim() : "";
+      if (!raw) {
+        if (st) st.innerText = "Scrivi prima una dedica o un saluto!";
+        return;
+      }
+      lastDedicaText = raw;
+      $('#track-title').text("DEDICA: " + raw.toUpperCase());
+      if (st) st.innerText = "Dedica inviata allo scroller esterno!";
+    }
+
+    function copyDedicaText() {
+      const inp = document.getElementById("dedicaInput");
+      const st = document.getElementById("dedicaStatus");
+      const txt = (inp && inp.value.trim()) ? inp.value.trim() : lastDedicaText;
+      if (!txt) {
+        if (st) st.innerText = "Nessun testo da copiare.";
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          if (st) st.innerText = "Copiato negli appunti!";
+        }).catch(() => {
+          if (st) st.innerText = "Testo pronto: " + txt;
+        });
+      }
+    }
+
+    function toggleConvertFrame() {
+      convertFrameVisible = !convertFrameVisible;
+      openModule("pc");
+    }
+
+    function reloadConvertFrame() {
+      const frame = document.getElementById("convertEmbedFrame");
+      if (frame) {
+        frame.src = CONVERT_URL;
+      }
+    }
+
+    function openModule(type) {
+      const drawer = document.getElementById("module-drawer");
+      const title = document.getElementById("drawerTitle");
+      const body = document.getElementById("drawerBody");
+
+      drawer.classList.add("open");
+
+      if (type === "dj") {
+        title.innerText = "DJ CONSOLE & DEDICHE";
+        body.innerHTML = `
+          <div class="stat-box" style="margin-bottom:10px;">
+            <div class="stat-label">CAMBIO STREAM RAPIDO</div>
+            <div class="drawer-row" style="margin-bottom:0;">
+              <button type="button" class="drawer-btn" onclick="switchStreamUrl(STREAM_URL, 'SERVER 7198')">STREAM 7198</button>
+              <button type="button" class="drawer-btn" onclick="switchStreamUrl(ZENO_STREAM_URL, 'ZENO.FM')">STREAM ZENO</button>
+            </div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">DEDICA IN ONDA</div>
+            <div class="drawer-row">
+              <input type="text" id="dedicaInput" class="drawer-input" placeholder="Es. Auguri a tutti da EL DIABLO...">
+              <button type="button" class="drawer-btn" onclick="sendDedicaToTicker()">MANDA IN ONDA</button>
+              <button type="button" class="drawer-btn" onclick="copyDedicaText()">COPIA</button>
+            </div>
+            <div class="stat-muted" id="dedicaStatus">Mostra subito la dedica sullo scroller esterno.</div>
+          </div>
+        `;
+        const dedicaInp = document.getElementById("dedicaInput");
+        if (dedicaInp && lastDedicaText) {
+          dedicaInp.value = lastDedicaText;
+        }
+      } else if (type === "fx") {
+        title.innerText = "EFFETTI VISIVI REALI";
+        body.innerHTML = `
+          <div class="drawer-row">
+            <button type="button" class="drawer-btn" onclick="toggleAllEffects(); openModule('fx');">${particlesEnabled ? 'SPEGNI PARTICELLE (OFF)' : 'ACCENDI PARTICELLE (ON)'}</button>
+          </div>
+        `;
+      } else if (type === "ascolti") {
+        title.innerText = "ASCOLTI STREAM (DATO REALE)";
+        body.innerHTML = `
+          <div class="stat-grid" style="margin-bottom:10px;">
+            <div class="stat-box">
+              <div class="stat-label">ASCOLTATORI ATTUALI</div>
+              <div class="stat-val" id="liveListenersVal">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">PICCO REGISTRATO</div>
+              <div class="stat-val" id="peakListenersVal">—</div>
+            </div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">STATO SORGENTE</div>
+            <div class="stat-muted" id="statsSourceStatus">${statsStatusText}</div>
+          </div>
+        `;
+        updateListenersUI();
+        updateMetadata();
+      } else if (type === "citta") {
+        title.innerText = "CITTA REALE (GEOLOCALIZZAZIONE IP)";
+        body.innerHTML = `
+          <div class="stat-grid" style="margin-bottom:10px;">
+            <div class="stat-box">
+              <div class="stat-label">CITTA</div>
+              <div class="stat-val" id="realCityVal">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">REGIONE / NAZIONE</div>
+              <div class="stat-val" id="realRegionVal">—</div>
+            </div>
+          </div>
+          <div class="drawer-row">
+            <div class="stat-box" style="flex:1;margin:0;">
+              <div class="stat-label">STATO RILEVAMENTO</div>
+              <div class="stat-muted" id="geoStatusVal">${geoStatusText}</div>
+            </div>
+            <button type="button" class="drawer-btn" onclick="detectRealCity()">AGGIORNA</button>
+          </div>
+        `;
+        updateCityUI();
+      } else if (type === "pc") {
+        title.innerText = "XAT CONVERT (INTERNO)";
+        body.innerHTML = `
+          <div class="app-list">
+            <div class="app-item">
+              <div>
+                <div style="font-weight:900;color:#ffd700;">xat.com/convert</div>
+                <div style="font-size:10px;opacity:0.85;">Caricato direttamente nel pannello interno</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="drawer-btn" onclick="reloadConvertFrame()">RICARICA</button>
+                <button type="button" class="drawer-btn" onclick="toggleConvertFrame()">${convertFrameVisible ? 'NASCONDI' : 'MOSTRA'}</button>
+              </div>
+            </div>
+          </div>
+          ${convertFrameVisible ? `
+            <div class="convert-frame-wrap">
+              <iframe id="convertEmbedFrame" src="${CONVERT_URL}" title="xat convert"></iframe>
+            </div>
+          ` : `<div class="stat-muted" style="margin-top:8px;">Riquadro convertitore nascosto.</div>`}
+        `;
+      }
+    }
+
+    function closeModule() {
+      document.getElementById("module-drawer").classList.remove("open");
+    }
+
+    clearCoverArtToMp4Default();
+    syncFxButtonBadge();
+    detectRealCity();
+    updateMetadata();
+    renderTopEqualizer();
+  </script>
+
+</body>
+</html>
