@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>CARUSEL DIABLOS - CHRISTMAS PLAYER</title>
+  <title>CARUSEL EL DIABLO - CHRISTMAS PLAYER</title>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Orbitron:wght@500;700;900&display=swap');
@@ -55,21 +55,33 @@
     .gold-particle {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 0%, #fff099 35%, #fad201 70%, #b8860b 100%);
-      box-shadow: 0 0 8px #fff2a6, 0 0 16px #fad201;
+      background: radial-gradient(circle, #ffffff 0%, #fff4b8 32%, #fad201 68%, #b8860b 100%);
+      box-shadow: 0 0 10px #ffffff, 0 0 18px #fff099, 0 0 28px #fad201;
       opacity: 0;
-      animation: particleFloat var(--dur, 7s) linear infinite, particleTwinkle var(--twinkle, 2.2s) ease-in-out infinite alternate;
+      animation: particleFloat var(--dur, 7s) linear infinite, particleTwinkle var(--twinkle, 2s) ease-in-out infinite alternate;
     }
 
     .gold-star {
       position: absolute;
-      width: var(--size, 10px);
-      height: var(--size, 10px);
-      background: linear-gradient(135deg, #ffffff 0%, #ffe875 45%, #c98f00 100%);
+      width: var(--size, 12px);
+      height: var(--size, 12px);
+      background: linear-gradient(135deg, #ffffff 0%, #fff099 42%, #fad201 75%, #c98f00 100%);
       clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
-      filter: drop-shadow(0 0 6px #fff2a6) drop-shadow(0 0 14px #fad201);
+      filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 16px #fff099) drop-shadow(0 0 24px #fad201);
       opacity: 0;
-      animation: starDrift var(--dur, 9s) ease-in-out infinite, starPulse var(--twinkle, 2.5s) ease-in-out infinite alternate;
+      animation: starDrift var(--dur, 8s) ease-in-out infinite, starPulse var(--twinkle, 2.2s) ease-in-out infinite alternate;
+    }
+
+    .music-note {
+      position: absolute;
+      font-size: var(--size, 20px);
+      font-weight: 900;
+      color: var(--note-color, #ffd700);
+      text-shadow: 0 0 10px #fff4b8, 0 0 20px var(--note-color, #fad201), 0 0 32px rgba(255, 0, 51, 0.55);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0;
+      animation: noteFloat var(--dur, 8.5s) ease-in-out infinite, noteGlow var(--twinkle, 2.4s) ease-in-out infinite alternate;
     }
 
     #left-panel {
@@ -242,24 +254,35 @@
       pointer-events: none;
     }
 
-    marquee {
+    .carousel-center-title {
       position: absolute;
-      top: 6%;
+      top: 50%;
       left: 50%;
-      transform: translateX(-50%);
-      font-family: "Courier New", Courier, monospace;
-      font-size: 2.5rem;
-      font-weight: bold;
-      letter-spacing: 3px;
+      transform: translate(-50%, -50%);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.1rem;
+      font-weight: 900;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      white-space: nowrap;
       background: linear-gradient(180deg, #fffbe0 0%, #ffe875 28%, #fad201 55%, #a67200 82%, #ffe875 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 10px rgba(255, 232, 117, 0.85)) drop-shadow(0 0 24px rgba(166, 114, 0, 0.7));
-      width: 95%;
-      max-width: 1100px;
-      white-space: nowrap;
+      filter: drop-shadow(0 0 12px rgba(255, 232, 117, 0.95)) drop-shadow(0 0 28px rgba(255, 0, 51, 0.65));
       pointer-events: none;
-      z-index: 10;
+      z-index: 12;
+      animation: diabloCenterPulse 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes diabloCenterPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0.97);
+        filter: drop-shadow(0 0 10px rgba(255, 232, 117, 0.85)) drop-shadow(0 0 20px rgba(166, 114, 0, 0.7));
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.04);
+        filter: drop-shadow(0 0 18px rgba(255, 248, 200, 1)) drop-shadow(0 0 34px rgba(255, 0, 51, 0.8));
+      }
     }
 
     #widget-box {
@@ -814,24 +837,35 @@
     }
 
     @keyframes particleFloat {
-      0% { transform: translateY(25px) translateX(0px) scale(0.7); }
-      50% { transform: translateY(-35px) translateX(var(--drift, 18px)) scale(1.15); }
-      100% { transform: translateY(-95px) translateX(calc(var(--drift, 18px) * -0.5)) scale(0.75); }
+      0% { transform: translateY(30px) translateX(0px) scale(0.75); }
+      50% { transform: translateY(-35px) translateX(var(--drift, 22px)) scale(1.25); }
+      100% { transform: translateY(-100px) translateX(calc(var(--drift, 22px) * -0.6)) scale(0.75); }
     }
 
     @keyframes particleTwinkle {
-      0% { opacity: 0.15; }
-      100% { opacity: 0.95; }
+      0% { opacity: 0.25; }
+      100% { opacity: 1; }
     }
 
     @keyframes starDrift {
-      0% { transform: translateY(20px) rotate(0deg) scale(0.8); }
-      50% { transform: translateY(-25px) rotate(90deg) scale(1.2); }
-      100% { transform: translateY(-75px) rotate(180deg) scale(0.8); }
+      0% { transform: translateY(25px) rotate(0deg) scale(0.8); }
+      50% { transform: translateY(-30px) rotate(120deg) scale(1.3); }
+      100% { transform: translateY(-85px) rotate(240deg) scale(0.8); }
     }
 
     @keyframes starPulse {
-      0% { opacity: 0.2; }
+      0% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes noteFloat {
+      0% { transform: translateY(35px) translateX(0px) rotate(-12deg) scale(0.8); }
+      50% { transform: translateY(-30px) translateX(var(--drift, 25px)) rotate(14deg) scale(1.2); }
+      100% { transform: translateY(-95px) translateX(calc(var(--drift, 25px) * -0.5)) rotate(-8deg) scale(0.85); }
+    }
+
+    @keyframes noteGlow {
+      0% { opacity: 0.3; }
       100% { opacity: 1; }
     }
 
@@ -852,7 +886,7 @@
   <div id="left-panel"></div>
 
   <div id="right-panel">
-    <button type="button" class="circle-toggle" id="circle-1" title="play">
+    <button type="button" class="circle-toggle" id="circle-1" title="Apri / Chiudi Widget">
       <span>play</span>
       <span class="state-text">OFF</span>
     </button>
@@ -901,9 +935,7 @@
       <img src="https://xatimg.com/image/AqHwsR0JUHEF.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
       <img src="https://xatimg.com/image/Lp0QoVYgSaFR.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
 
-      <marquee behavior="alternate" scrollamount="10">
-        ★ ANONYMOUS ★ BELLE DONNE ★ ANONYMOUS ★
-      </marquee>
+      <div class="carousel-center-title">EL DIABLO</div>
     </div>
 
     <div id="ground"></div>
@@ -1123,14 +1155,6 @@
           applyPlayWidgetState(false);
         });
       }
-
-      document.addEventListener("click", (e) => {
-        if (playWidgetOpen) return;
-        if (e.target.closest("#right-panel") || e.target.closest("#module-drawer")) return;
-        if (e.target.closest("#drag-container") || e.target.closest("#spin-container") || e.target.tagName === "IMG") {
-          applyPlayWidgetState(true);
-        }
-      }, true);
     });
 
     function buildGoldParticles() {
@@ -1138,34 +1162,53 @@
       if (!layer) return;
       layer.innerHTML = "";
 
-      const particleCount = 42;
+      const particleCount = 64;
       for (let i = 0; i < particleCount; i++) {
         const p = document.createElement("span");
         p.className = "gold-particle";
-        const size = (Math.random() * 5 + 2.5).toFixed(1);
+        const size = (Math.random() * 6 + 3).toFixed(1);
         p.style.width = size + "px";
         p.style.height = size + "px";
         p.style.left = (Math.random() * 100).toFixed(2) + "%";
         p.style.top = (Math.random() * 100).toFixed(2) + "%";
-        p.style.setProperty("--dur", (Math.random() * 6 + 5).toFixed(1) + "s");
-        p.style.setProperty("--twinkle", (Math.random() * 2 + 1.4).toFixed(1) + "s");
-        p.style.setProperty("--drift", ((Math.random() - 0.5) * 45).toFixed(0) + "px");
+        p.style.setProperty("--dur", (Math.random() * 5.5 + 4.5).toFixed(1) + "s");
+        p.style.setProperty("--twinkle", (Math.random() * 1.8 + 1.2).toFixed(1) + "s");
+        p.style.setProperty("--drift", ((Math.random() - 0.5) * 55).toFixed(0) + "px");
         p.style.animationDelay = -(Math.random() * 8).toFixed(1) + "s";
         layer.appendChild(p);
       }
 
-      const starCount = 18;
+      const starCount = 30;
       for (let j = 0; j < starCount; j++) {
         const s = document.createElement("span");
         s.className = "gold-star";
-        const starSize = (Math.random() * 10 + 8).toFixed(1);
+        const starSize = (Math.random() * 13 + 9).toFixed(1);
         s.style.setProperty("--size", starSize + "px");
         s.style.left = (Math.random() * 100).toFixed(2) + "%";
         s.style.top = (Math.random() * 100).toFixed(2) + "%";
-        s.style.setProperty("--dur", (Math.random() * 7 + 6).toFixed(1) + "s");
-        s.style.setProperty("--twinkle", (Math.random() * 2.2 + 1.6).toFixed(1) + "s");
+        s.style.setProperty("--dur", (Math.random() * 6.5 + 5).toFixed(1) + "s");
+        s.style.setProperty("--twinkle", (Math.random() * 2 + 1.3).toFixed(1) + "s");
         s.style.animationDelay = -(Math.random() * 9).toFixed(1) + "s";
         layer.appendChild(s);
+      }
+
+      const noteSymbols = ["♪", "♫", "♬", "♩"];
+      const noteColors = ["#ffd700", "#fff3a1", "#ff2a85", "#00e5ff"];
+      const noteCount = 24;
+      for (let k = 0; k < noteCount; k++) {
+        const n = document.createElement("span");
+        n.className = "music-note";
+        n.textContent = noteSymbols[k % noteSymbols.length];
+        const noteSize = (Math.random() * 10 + 16).toFixed(0);
+        n.style.setProperty("--size", noteSize + "px");
+        n.style.setProperty("--note-color", noteColors[k % noteColors.length]);
+        n.style.left = (Math.random() * 96 + 2).toFixed(2) + "%";
+        n.style.top = (Math.random() * 96 + 2).toFixed(2) + "%";
+        n.style.setProperty("--dur", (Math.random() * 6 + 6).toFixed(1) + "s");
+        n.style.setProperty("--twinkle", (Math.random() * 2 + 1.4).toFixed(1) + "s");
+        n.style.setProperty("--drift", ((Math.random() - 0.5) * 60).toFixed(0) + "px");
+        n.style.animationDelay = -(Math.random() * 9).toFixed(1) + "s";
+        layer.appendChild(n);
       }
     }
     buildGoldParticles();
@@ -1319,6 +1362,27 @@
       if (st) st.textContent = anyFx ? "ON" : "OFF";
     }
 
+    function toggleAllEffects(forceState) {
+      const targetState = typeof forceState === "boolean"
+        ? forceState
+        : !(snowEnabled || lightsEnabled || particlesEnabled || isDancing);
+
+      snowEnabled = targetState;
+      lightsEnabled = targetState;
+      particlesEnabled = targetState;
+      isDancing = targetState;
+
+      document.getElementById("lightsBar").classList.toggle("hidden-fx", !lightsEnabled);
+      document.getElementById("particles-layer").classList.toggle("hidden-fx", !particlesEnabled);
+      if (particlesEnabled) buildGoldParticles();
+
+      danceBtn.classList.toggle("btn-active", isDancing);
+      core.classList.toggle("dancing-fx", isDancing);
+      stage.classList.toggle("is-dancing", isDancing);
+
+      syncFxButtonBadge();
+    }
+
     function playBellChime(pitchOffset = 0) {
       try {
         if (!audioCtx) {
@@ -1431,9 +1495,6 @@
 
     function switchStreamUrl(newUrl, label) {
       unlockSoundEffects();
-      if (!playWidgetOpen) {
-        applyPlayWidgetState(true);
-      }
       audio.src = newUrl;
       audio.play().then(() => {
         playBtn.innerText = '⏸';
@@ -1509,9 +1570,6 @@
     }
 
     function toggleQuickColor() {
-      if (!playWidgetOpen) {
-        applyPlayWidgetState(true);
-      }
       bomColori();
     }
 
@@ -1676,7 +1734,7 @@
         setTimeout(() => {
           fixBtn.classList.remove("active");
           if (st) st.textContent = "SYNC";
-        }, 650);
+        }, 350);
       }
 
       tX = 0;
@@ -1709,9 +1767,6 @@
         return;
       }
       lastDedicaText = raw;
-      if (!playWidgetOpen) {
-        applyPlayWidgetState(true);
-      }
       trackDisplay.innerText = "🎄💌 DEDICA: " + raw.toUpperCase() + " 🎅✨";
       if (st) st.innerText = "Dedica inviata al display scorrevole!";
     }
@@ -1778,8 +1833,12 @@
           dedicaInp.value = lastDedicaText;
         }
       } else if (type === "fx") {
+        const anyFx = snowEnabled || lightsEnabled || particlesEnabled || isDancing;
         title.innerText = "EFFETTI VISIVI REALI";
         body.innerHTML = `
+          <div class="drawer-row">
+            <button type="button" class="drawer-btn" onclick="toggleAllEffects(); openModule('fx');">${anyFx ? 'SPEGNI TUTTI GLI FX (OFF)' : 'ACCENDI TUTTI GLI FX (ON)'}</button>
+          </div>
           <div class="stat-grid">
             <div class="stat-box">
               <div class="stat-label">NEVE NATALIZIA</div>
@@ -1790,7 +1849,7 @@
               <button type="button" class="drawer-btn" onclick="lightsEnabled = !lightsEnabled; document.getElementById('lightsBar').classList.toggle('hidden-fx', !lightsEnabled); syncFxButtonBadge(); openModule('fx');">${lightsEnabled ? 'ATTIVE (ON)' : 'SPENTE (OFF)'}</button>
             </div>
             <div class="stat-box">
-              <div class="stat-label">PARTICELLE ORO</div>
+              <div class="stat-label">PARTICELLE, STELLE & NOTE</div>
               <button type="button" class="drawer-btn" onclick="particlesEnabled = !particlesEnabled; document.getElementById('particles-layer').classList.toggle('hidden-fx', !particlesEnabled); syncFxButtonBadge(); openModule('fx');">${particlesEnabled ? 'ATTIVE (ON)' : 'SPENTE (OFF)'}</button>
             </div>
             <div class="stat-box">
