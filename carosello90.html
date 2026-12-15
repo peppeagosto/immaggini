@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -44,17 +43,17 @@
     }
 
     /* =========================================================
-       COMANDI IN ALTO: ABBASSATI E CON SLIDER POCHISSIMO PIU ALTO DI PLAY
+       COMANDI IN ALTO: PLAY ABBASSATO, EQ CORTO SENZA BOX, SLIDER ABBASSATO SENZA BOX
        ========================================================= */
     #top-controls {
       position: fixed;
       top: 56px;
-      left: 18px;
-      right: 18px;
+      left: 20px;
+      right: 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       z-index: 850;
       pointer-events: none;
     }
@@ -62,6 +61,7 @@
     .top-play-btn {
       pointer-events: auto;
       flex-shrink: 0;
+      transform: translateY(6px);
       width: 48px;
       height: 48px;
       border-radius: 50%;
@@ -81,7 +81,7 @@
     }
 
     .top-play-btn:hover {
-      transform: scale(1.07);
+      transform: translateY(6px) scale(1.07);
       box-shadow: 0 0 24px rgba(255, 215, 0, 0.75);
     }
 
@@ -96,42 +96,27 @@
       flex: 1;
       width: 100%;
       min-width: 0;
-      height: 46px;
+      margin: 0 28px;
+      height: 42px;
       display: block;
       background: transparent;
       border: none;
       box-shadow: none;
     }
 
-    .top-volume-box {
+    #topVolumeSlider {
       pointer-events: auto;
       flex-shrink: 0;
-      transform: translateY(-6px);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 215, 0, 0.65);
-      background: rgba(12, 12, 18, 0.9);
-      color: var(--top-gold);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      box-shadow: 0 0 16px rgba(255, 215, 0, 0.25);
-      user-select: none;
-    }
-
-    #topVolumeSlider {
+      transform: translateY(4px);
       -webkit-appearance: none;
       appearance: none;
-      width: 120px;
+      width: 126px;
       height: 8px;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--top-cyan) 0%, var(--main-color) 100%);
       outline: none;
       cursor: pointer;
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
     }
 
     #topVolumeSlider::-webkit-slider-thumb {
@@ -720,17 +705,13 @@
 </head>
 <body>
 
-  <!-- COMANDI IN ALTO: ABBASSATI E CON SLIDER POCHISSIMO PIU ALTO DI PLAY -->
+  <!-- COMANDI IN ALTO: PLAY ABBASSATO, EQ CORTO SENZA BOX, SLIDER ABBASSATO SENZA BOX -->
   <div id="top-controls">
     <button type="button" id="topPlayBtn" class="top-play-btn" title="Play / Pausa">▶</button>
 
-    <canvas id="topEqCanvas" width="900" height="46" title="Equalizer Audio Reale"></canvas>
+    <canvas id="topEqCanvas" width="760" height="42" title="Equalizer Audio Reale"></canvas>
 
-    <div class="top-volume-box">
-      <span>VOL</span>
-      <input type="range" id="topVolumeSlider" min="0" max="1" step="0.01" value="0.5" title="Volume" />
-      <span id="topVolumeLabel">50%</span>
-    </div>
+    <input type="range" id="topVolumeSlider" min="0" max="1" step="0.01" value="0.5" title="Volume" aria-label="Volume" />
   </div>
 
   <div id="particles-layer"></div>
@@ -841,7 +822,6 @@
     const coverArt = document.getElementById("cover-art");
     const topPlayBtn = document.getElementById("topPlayBtn");
     const topVolumeSlider = document.getElementById("topVolumeSlider");
-    const topVolumeLabel = document.getElementById("topVolumeLabel");
 
     const eqCanvas = document.getElementById("topEqCanvas");
     const eqCtx = eqCanvas.getContext("2d");
@@ -853,22 +833,22 @@
     let metadataTimer = null;
 
     /* =========================================================
-       EQUALIZER LUNGO SENZA BOX TRA PLAY E SLIDER VOLUME
+       EQUALIZER CORTO SENZA BOX TRA PLAY E SLIDER VOLUME
        ========================================================= */
     let eqAudioCtx = null;
     let eqAnalyser = null;
     let eqSourceNode = null;
     let eqFreqData = null;
 
-    const eqBarCount = 72;
+    const eqBarCount = 56;
     const eqSmoothHeights = new Array(eqBarCount).fill(0);
     const eqPeakHeights = new Array(eqBarCount).fill(0);
     let eqPhase = 0;
 
     function syncEqCanvasResolution() {
       const rect = eqCanvas.getBoundingClientRect();
-      const targetW = Math.max(180, Math.round(rect.width));
-      const targetH = Math.max(32, Math.round(rect.height));
+      const targetW = Math.max(140, Math.round(rect.width));
+      const targetH = Math.max(30, Math.round(rect.height));
       if (eqCanvas.width !== targetW || eqCanvas.height !== targetH) {
         eqCanvas.width = targetW;
         eqCanvas.height = targetH;
@@ -950,7 +930,7 @@
       const gap = 3;
       const totalGap = gap * (eqBarCount - 1);
       const barWidth = Math.max(2, (w - totalGap) / eqBarCount);
-      const maxBarHeight = h - 8;
+      const maxBarHeight = h - 7;
 
       for (let i = 0; i < eqBarCount; i++) {
         const targetH = Math.max(3, targetLevels[i] * maxBarHeight);
@@ -968,9 +948,9 @@
         }
 
         const x = i * (barWidth + gap);
-        const y = h - 4 - currentH;
+        const y = h - 3 - currentH;
 
-        const grad = eqCtx.createLinearGradient(0, h - 4, 0, 4);
+        const grad = eqCtx.createLinearGradient(0, h - 3, 0, 3);
         grad.addColorStop(0, mainColor);
         grad.addColorStop(0.6, "#ffd700");
         grad.addColorStop(1, "#00ffff");
@@ -981,7 +961,7 @@
         eqCtx.fill();
 
         if (eqPeakHeights[i] > 3) {
-          const peakY = Math.max(2, h - 7 - eqPeakHeights[i]);
+          const peakY = Math.max(2, h - 6 - eqPeakHeights[i]);
           eqCtx.fillStyle = "#ffffff";
           eqCtx.fillRect(x, peakY, barWidth, 2);
         }
@@ -1057,9 +1037,7 @@
 
     topVolumeSlider.addEventListener("pointerdown", (e) => e.stopPropagation());
     topVolumeSlider.addEventListener("input", (e) => {
-      const vol = parseFloat(e.target.value);
-      radio.volume = vol;
-      topVolumeLabel.textContent = Math.round(vol * 100) + "%";
+      radio.volume = parseFloat(e.target.value);
     });
 
     function applyWidgetVisibility(show) {
