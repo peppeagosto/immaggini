@@ -23,7 +23,7 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      touch-action: none;
+      touch-action: manipulation;
       pointer-events: auto;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
@@ -88,7 +88,7 @@
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      z-index: 500;
+      z-index: 700;
       pointer-events: auto;
     }
 
@@ -680,7 +680,7 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 820px;
+      width: 720px;
       max-width: calc(100vw - 110px);
       max-height: 90vh;
       overflow-y: auto;
@@ -729,6 +729,7 @@
       display: flex;
       gap: 8px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .drawer-btn {
@@ -743,21 +744,17 @@
       cursor: pointer;
     }
 
-    .film-frame-wrap {
-      width: 100%;
-      height: 540px;
-      max-height: 70vh;
-      background: #04060a;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 215, 0, 0.35);
-    }
-
-    .film-frame-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
+    .drawer-input {
+      flex: 1;
+      min-width: 180px;
+      background: #070a10;
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      outline: none;
     }
 
     .convert-frame-wrap {
@@ -807,6 +804,8 @@
       background: rgba(255, 255, 255, 0.04);
       border-radius: 8px;
       border: 1px solid rgba(255, 215, 0, 0.2);
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     @keyframes goldPulse {
@@ -861,9 +860,9 @@
       <span>COL</span>
       <span class="state-text">RGB</span>
     </button>
-    <button type="button" class="circle-toggle" id="circle-3" onclick="openModule('film')" title="Film">
-      <span>FILM</span>
-      <span class="state-text">TV</span>
+    <button type="button" class="circle-toggle" id="circle-3" onclick="openModule('dj')" title="DJ & Dediche">
+      <span>DJ</span>
+      <span class="state-text">DED</span>
     </button>
     <button type="button" class="circle-toggle active" id="circle-4" onclick="openModule('fx')" title="Effetti visivi">
       <span>FX</span>
@@ -1066,908 +1065,16 @@
 
   <script>
     /* =========================================================================
-       CONFIGURAZIONE URL E DATI REALI (MODIFICA QUI SENZA TOCCARE IL RESTO)
+       CONFIGURAZIONE URL E DATI REALI
        ========================================================================= */
     const STREAM_URL = "https://stm2.srvif.com:7198/;";
     const STATS_URL  = "https://stm2.srvif.com:7198/stats?sid=1&json=1";
+    const ZENO_STREAM_URL = "https://stream.zeno.fm/ylkruiq5e4fvv";
     const CONVERT_URL = "https://xat.com/convert";
     const AUTO_REFRESH_MS = 15000;
 
     let convertFrameVisible = true;
-
-    const FILM_TV_HTML = `<!DOCTYPE html>
-<html lang="it">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Samsung QLED Neo 8K Luxury Edition - Smart Media & YouTube Station</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"><\/script>
-  <style>
-    @keyframes rainbowFlow {
-      0% { filter: hue-rotate(0deg); }
-      100% { filter: hue-rotate(360deg); }
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
-
-    body {
-      background: radial-gradient(circle at 50% 25%, #1c2230 0%, #090b10 65%, #040507 100%);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Segoe UI', Roboto, sans-serif;
-      color: #fff;
-      overflow-x: hidden;
-      padding: 16px 10px;
-    }
-
-    .tv-wrapper {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      max-width: 760px;
-    }
-
-    .tv-ambilight {
-      position: absolute;
-      top: 1%;
-      left: 2%;
-      width: 96%;
-      height: 76%;
-      background: radial-gradient(ellipse at center, rgba(0, 210, 255, 0.5) 0%, rgba(212, 175, 55, 0.25) 45%, rgba(138, 43, 226, 0.25) 65%, transparent 85%);
-      filter: blur(50px);
-      z-index: 1;
-      pointer-events: none;
-      transition: all 0.5s ease;
-    }
-
-    .tv-chassis {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 10px 10px 0 10px;
-      background: linear-gradient(145deg, #2b303b 0%, #14171d 35%, #0d0f14 70%, #262b36 100%);
-      border-radius: 18px 18px 10px 10px;
-      border: 2px solid #d4af37;
-      box-shadow:
-        0 0 0 1px rgba(255, 223, 120, 0.4),
-        0 0 35px rgba(212, 175, 55, 0.25),
-        0 20px 45px rgba(0, 0, 0, 0.95),
-        inset 0 1px 2px rgba(255, 255, 255, 0.25);
-    }
-
-    .tv-frame {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-top: 4px solid #00d2ff;
-      border-right: 4px solid #f59e0b;
-      border-bottom: 4px solid #ff0033;
-      border-left: 4px solid #d946ef;
-      border-radius: 10px;
-      box-shadow:
-        inset 0 0 25px rgba(0, 0, 0, 0.9),
-        0 0 18px rgba(0, 210, 255, 0.35);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tv-frame::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 42%);
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    #videoPlayer, #ytIframe, #radioImage {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #000;
-      z-index: 3;
-      border: none;
-    }
-    #ytIframe, #radioImage { display: none; }
-    #radioImage { object-fit: cover; object-position: center; width: 100%; height: 100%; z-index: 4; }
-    audio { display: none; }
-
-    .tv-chin {
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      height: 48px;
-      background: linear-gradient(180deg, #1b1f27 0%, #0e1015 55%, #171a22 100%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 18px;
-      border-bottom-left-radius: 10px;
-      border-bottom-right-radius: 10px;
-      border-top: 1px solid rgba(212, 175, 55, 0.35);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
-    }
-
-    .chin-left-cluster, .chin-right-cluster {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .speaker-grille {
-      width: 56px;
-      height: 18px;
-      border-radius: 6px;
-      background-color: #090b0f;
-      background-image: radial-gradient(#384152 1.2px, transparent 1.2px);
-      background-size: 5px 5px;
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
-    }
-
-    .knob-unit {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .galactic-knob {
-      position: relative;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #4b5563, #1f242d 60%, #0b0d12 100%);
-      border: 2px solid #d4af37;
-      box-shadow:
-        0 0 10px rgba(0, 229, 255, 0.45),
-        0 4px 8px rgba(0, 0, 0, 0.9),
-        inset 0 1px 2px rgba(255, 255, 255, 0.4);
-      cursor: pointer;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-    }
-
-    .galactic-knob::before {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 3px;
-      height: 7px;
-      border-radius: 2px;
-      background: #00e5ff;
-      box-shadow: 0 0 6px #00e5ff;
-    }
-
-    .knob-label {
-      font-size: 7px;
-      letter-spacing: 1px;
-      color: #9ca3af;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .led-bank {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      background: #080a0e;
-      padding: 4px 7px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .led-indicator { width: 6px; height: 6px; border-radius: 50%; }
-    .led-green { background: #10b981; box-shadow: 0 0 7px #10b981; }
-    .led-red { background: #ef4444; box-shadow: 0 0 7px #ef4444; }
-    .led-turquoise { background: #06b6d4; box-shadow: 0 0 7px #06b6d4; }
-    .led-orange { background: #f59e0b; box-shadow: 0 0 7px #f59e0b; }
-
-    .center-brand-plate {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(180deg, #161920 0%, #0a0c10 100%);
-      padding: 3px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
-    }
-
-    .samsung-logo {
-      font-size: 8px;
-      letter-spacing: 3px;
-      font-weight: 800;
-      color: #e5e7eb;
-      text-transform: uppercase;
-      opacity: 0.9;
-    }
-
-    .el-diablo-brand {
-      font-size: 11px;
-      letter-spacing: 3px;
-      font-weight: 900;
-      background: linear-gradient(90deg, #ff0055, #ff9900, #33cc33, #00ffff, #9933ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: rainbowFlow 4s linear infinite;
-      text-transform: uppercase;
-    }
-
-    .standby-led {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #00e5ff;
-      box-shadow: 0 0 10px #00e5ff;
-    }
-
-    .tv-neck {
-      z-index: 1;
-      width: 120px;
-      height: 22px;
-      background: linear-gradient(90deg, #14171d 0%, #4b5563 25%, #d4af37 50%, #4b5563 75%, #14171d 100%);
-      clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%);
-    }
-
-    .tv-base {
-      z-index: 1;
-      width: 300px;
-      height: 12px;
-      background: linear-gradient(90deg, #111318 0%, #374151 20%, #f3d06b 50%, #374151 80%, #111318 100%);
-      border-radius: 4px 4px 10px 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.45);
-    }
-
-    .screen-overlay {
-      position: absolute;
-      top: 12px;
-      left: 16px;
-      z-index: 6;
-      background: rgba(12, 16, 23, 0.78);
-      backdrop-filter: blur(8px);
-      padding: 5px 12px;
-      border-radius: 20px;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: #00e5ff;
-      pointer-events: none;
-    }
-    .pulsing-dot { width: 8px; height: 8px; border-radius: 50%; background: #00e5ff; animation: pulseLed 1.2s infinite; }
-    @keyframes pulseLed { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-    .tv-marquee-container {
-      position: absolute;
-      bottom: 10px;
-      left: 0;
-      width: 100%;
-      z-index: 6;
-      display: none;
-      overflow: hidden;
-      white-space: nowrap;
-      pointer-events: none;
-      background: rgba(0, 0, 0, 0.65);
-      padding: 4px 0;
-    }
-    .scrolling-text {
-      display: inline-block;
-      padding-left: 100%;
-      animation: scrollText 14s linear infinite;
-      color: #00e5ff;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-    @keyframes scrollText { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-
-    .led-console-bar {
-      margin-top: 14px;
-      width: 100%;
-      max-width: 760px;
-      background: rgba(15, 18, 25, 0.92);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      border-radius: 16px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .controls-left, .controls-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .led-btn {
-      background: #11141c;
-      border: 1px solid #242936;
-      color: #e0e6ed;
-      padding: 8px 11px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
-    }
-    .led-btn-blue:hover { border-color: #00d2ff; color: #00d2ff; }
-    .led-btn-amber:hover { border-color: #f59e0b; color: #f59e0b; }
-    .led-btn-red:hover { border-color: #ff0033; color: #ff0033; }
-    .led-btn-folder:hover, .led-btn-folder.active { border-color: #3b82f6; color: #3b82f6; }
-    .led-btn-zeno:hover, .led-btn-zeno.active { border-color: #d946ef; color: #d946ef; }
-    .led-btn-anel:hover, .led-btn-anel.active { border-color: #10b981; color: #10b981; }
-
-    .center-search-box { flex: 1; min-width: 180px; position: relative; display: flex; align-items: center; }
-    .center-search-box i { position: absolute; left: 12px; color: #00d2ff; font-size: 12px; }
-    .center-search-box input {
-      width: 100%;
-      background: #090c12;
-      border: 1px solid #1f2737;
-      border-radius: 24px;
-      padding: 8px 32px;
-      color: #fff;
-      font-size: 12px;
-      outline: none;
-    }
-    .clear-search { position: absolute; right: 10px; background: transparent; border: none; color: #64748b; cursor: pointer; }
-
-    #playlistModal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-content {
-      background: #11151f;
-      border: 1px solid #d4af37;
-      border-radius: 16px;
-      width: 92%;
-      max-width: 500px;
-      max-height: 85vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .modal-header {
-      padding: 14px 16px;
-      background: #161c2a;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #222d44;
-      font-weight: 700;
-      color: #3b82f6;
-      font-size: 14px;
-    }
-    .modal-header button { background: none; border: none; color: #94a3b8; font-size: 15px; cursor: pointer; }
-    .modal-body { padding: 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; }
-    .add-link-group { display: flex; gap: 8px; }
-    .add-link-group input {
-      flex: 1;
-      background: #090c12;
-      border: 1px solid #222d44;
-      border-radius: 8px;
-      padding: 8px 12px;
-      color: #fff;
-      font-size: 12px;
-      outline: none;
-    }
-    .add-link-group button {
-      background: #3b82f6;
-      color: #fff;
-      border: none;
-      padding: 0 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .links-counter { font-size: 11px; color: #94a3b8; }
-    .saved-links-list { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; }
-    .saved-link-item {
-      background: #161c2a;
-      border: 1px solid #222d44;
-      border-radius: 8px;
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .link-info { display: flex; align-items: center; gap: 8px; overflow: hidden; flex: 1; }
-    .link-num { background: #0f172a; color: #3b82f6; font-weight: 700; font-size: 11px; padding: 3px 7px; border-radius: 6px; }
-    .link-url { font-size: 11px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .link-actions { display: flex; gap: 6px; }
-    .btn-action {
-      background: #0f172a;
-      border: 1px solid #1e293b;
-      color: #94a3b8;
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .btn-action.play:hover { background: #10b981; color: #fff; }
-    .btn-action.delete:hover { background: #ef4444; color: #fff; }
-    input[type="file"] { display: none; }
-  </style>
-</head>
-<body>
-  <div class="tv-wrapper">
-    <div class="tv-ambilight" id="ambilight"></div>
-    <div class="tv-chassis">
-      <div class="tv-frame">
-        <div class="screen-overlay" id="screenStatus">
-          <div class="pulsing-dot"></div>
-          <span id="statusText">Samsung Smart QLED • Pronto</span>
-        </div>
-        <video id="videoPlayer" controls playsinline></video>
-        <iframe id="ytIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        <img id="radioImage" class="promo-photo" src="" alt="Radio Cover">
-        <div class="tv-marquee-container" id="tvMarqueeContainer">
-          <div class="scrolling-text" id="marqueeText">🎵 IN RIPRODUZIONE... 🎵</div>
-        </div>
-      </div>
-
-      <div class="tv-chin">
-        <div class="chin-left-cluster">
-          <div class="knob-unit">
-            <div class="galactic-knob" onclick="this.style.transform='rotate(' + (Math.floor(Math.random()*300)-150) + 'deg)'"></div>
-            <span class="knob-label">VOL</span>
-          </div>
-          <div class="speaker-grille"></div>
-          <div class="led-bank">
-            <div class="led-indicator led-green"></div>
-            <div class="led-indicator led-red"></div>
-          </div>
-        </div>
-
-        <div class="center-brand-plate">
-          <span class="samsung-logo">SAMSUNG QLED 8K</span>
-          <span class="el-diablo-brand">EL DIABLO</span>
-        </div>
-
-        <div class="chin-right-cluster">
-          <div class="led-bank">
-            <div class="led-indicator led-turquoise"></div>
-            <div class="led-indicator led-orange"></div>
-            <div class="standby-led"></div>
-          </div>
-          <div class="speaker-grille"></div>
-          <div class="knob-unit">
-            <div class="galactic-knob" onclick="this.style.transform='rotate(' + (Math.floor(Math.random()*300)-150) + 'deg)'"></div>
-            <span class="knob-label">CH</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="tv-neck"></div>
-    <div class="tv-base"></div>
-  </div>
-
-  <div class="led-console-bar">
-    <div class="controls-left">
-      <label for="filePicker" class="led-btn led-btn-amber" title="Carica file MP4 dal PC">
-        <i class="fa-solid fa-folder-open"></i> MP4
-      </label>
-      <input type="file" id="filePicker" accept="video/mp4,video/*" multiple>
-
-      <button class="led-btn led-btn-folder" id="btnOpenPlaylist" title="Gestisci cartella link (max 20)">
-        <i class="fa-solid fa-folder-tree"></i> Playlist (<span id="playlistCount">0</span>/20)
-      </button>
-
-      <button class="led-btn led-btn-red" id="btnTestYT" title="Carica embed di test">
-        <i class="fa-brands fa-youtube"></i> Prova Film
-      </button>
-      <button class="led-btn led-btn-blue" id="btnPrev"><i class="fa-solid fa-backward-step"></i></button>
-      <button class="led-btn led-btn-blue" id="btnNext"><i class="fa-solid fa-forward-step"></i></button>
-    </div>
-
-    <div class="center-search-box">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="text" id="searchInput" placeholder="Cerca o incolla link YouTube + Invio...">
-      <button class="clear-search" id="btnClearSearch"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-
-    <div class="controls-right">
-      <button class="led-btn led-btn-zeno" id="btnRadioZeno"><i class="fa-solid fa-tower-broadcast"></i> Radio Zeno</button>
-      <button class="led-btn led-btn-anel" id="btnRadioAnel"><i class="fa-solid fa-radio"></i> Radio Anel</button>
-    </div>
-  </div>
-
-  <div id="playlistModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <span><i class="fa-solid fa-folder-tree"></i> Cartella Link YouTube (Max 20)</span>
-        <button id="btnClosePlaylist"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="modal-body">
-        <div class="add-link-group">
-          <input type="text" id="newLinkInput" placeholder="Incolla link (es. https://youtu.be/...)">
-          <button id="btnAddLink"><i class="fa-solid fa-plus"></i> Salva</button>
-        </div>
-        <div class="links-counter" id="linksCounterText">Link salvati: 0 / 20</div>
-        <div class="saved-links-list" id="savedLinksContainer"></div>
-      </div>
-    </div>
-  </div>
-
-  <audio id="radioPlayer" preload="none"></audio>
-
-  <script>
-    const video = document.getElementById('videoPlayer');
-    const ytIframe = document.getElementById('ytIframe');
-    const radio = document.getElementById('radioPlayer');
-    const radioImage = document.getElementById('radioImage');
-    const tvMarqueeContainer = document.getElementById('tvMarqueeContainer');
-    const marqueeText = document.getElementById('marqueeText');
-    const filePicker = document.getElementById('filePicker');
-    const searchInput = document.getElementById('searchInput');
-    const btnClearSearch = document.getElementById('btnClearSearch');
-    const statusText = document.getElementById('statusText');
-    const ambilight = document.getElementById('ambilight');
-    const btnTestYT = document.getElementById('btnTestYT');
-    const btnPrev = document.getElementById('btnPrev');
-    const btnNext = document.getElementById('btnNext');
-    const btnRadioZeno = document.getElementById('btnRadioZeno');
-    const btnRadioAnel = document.getElementById('btnRadioAnel');
-
-    const btnOpenPlaylist = document.getElementById('btnOpenPlaylist');
-    const playlistModal = document.getElementById('playlistModal');
-    const btnClosePlaylist = document.getElementById('btnClosePlaylist');
-    const newLinkInput = document.getElementById('newLinkInput');
-    const btnAddLink = document.getElementById('btnAddLink');
-    const savedLinksContainer = document.getElementById('savedLinksContainer');
-    const playlistCount = document.getElementById('playlistCount');
-    const linksCounterText = document.getElementById('linksCounterText');
-
-    const STREAM_ANEL = "https://stm2.srvif.com:7198/stream";
-    const ZENO_ID = "ylkruiq5e4fvv";
-    const STREAM_ZENO = "https://stream.zeno.fm/" + ZENO_ID;
-    const IMG_ANEL_DEFAULT = "https://xatimg.com/image/RRP4WNw7116C.jpg";
-    const IMG_ZENO_DEFAULT = "https://xatimg.com/image/ICpNfKSPEPvh.jpg";
-
-    let localPlaylist = [];
-    let currentIndex = -1;
-    let lastTitle = "";
-    let radioTimer = null;
-
-    let savedYouTubeLinks = [];
-    try {
-      savedYouTubeLinks = JSON.parse(localStorage.getItem('elDiabloYTPlaylist') || '[]');
-    } catch (e) {
-      savedYouTubeLinks = [];
-    }
-
-    function updatePlaylistUI() {
-      savedLinksContainer.innerHTML = '';
-      playlistCount.textContent = savedYouTubeLinks.length;
-      linksCounterText.textContent = "Link salvati: " + savedYouTubeLinks.length + " / 20";
-
-      if (savedYouTubeLinks.length === 0) {
-        savedLinksContainer.innerHTML = '<div style="text-align:center;color:#64748b;padding:16px;font-size:12px;">Nessun link salvato. Incolla un link YouTube qui sopra!</div>';
-        return;
-      }
-
-      savedYouTubeLinks.forEach((link, idx) => {
-        const div = document.createElement('div');
-        div.className = 'saved-link-item';
-        div.innerHTML = \`
-          <div class="link-info">
-            <span class="link-num">#\${idx + 1}</span>
-            <span class="link-url" title="\${link}">\${link}</span>
-          </div>
-          <div class="link-actions">
-            <button class="btn-action play" onclick="playSavedLink(\${idx})" title="Riproduci"><i class="fa-solid fa-play"></i></button>
-            <button class="btn-action delete" onclick="deleteSavedLink(\${idx})" title="Elimina"><i class="fa-solid fa-trash"></i></button>
-          </div>
-        \`;
-        savedLinksContainer.appendChild(div);
-      });
-    }
-
-    function savePlaylistToStorage() {
-      try {
-        localStorage.setItem('elDiabloYTPlaylist', JSON.stringify(savedYouTubeLinks));
-      } catch (e) {}
-      updatePlaylistUI();
-    }
-
-    btnAddLink.addEventListener('click', () => {
-      const val = newLinkInput.value.trim();
-      if (!val) return;
-      const vidId = parseYouTubeId(val);
-      if (!vidId) return;
-      if (savedYouTubeLinks.length >= 20) return;
-      savedYouTubeLinks.push(val);
-      newLinkInput.value = '';
-      savePlaylistToStorage();
-    });
-
-    window.playSavedLink = function(index) {
-      const url = savedYouTubeLinks[index];
-      const vidId = parseYouTubeId(url);
-      if (vidId) {
-        showYouTube("https://www.youtube.com/embed/" + vidId + "?autoplay=1&rel=0", "Link #" + (index + 1));
-        playlistModal.style.display = "none";
-      }
-    };
-
-    window.deleteSavedLink = function(index) {
-      savedYouTubeLinks.splice(index, 1);
-      savePlaylistToStorage();
-    };
-
-    btnOpenPlaylist.addEventListener('click', () => {
-      playlistModal.style.display = "flex";
-    });
-
-    btnClosePlaylist.addEventListener('click', () => {
-      playlistModal.style.display = "none";
-    });
-
-    window.addEventListener('click', (e) => {
-      if (e.target === playlistModal) playlistModal.style.display = "none";
-    });
-
-    function parseYouTubeId(input) {
-      const str = input.trim();
-      if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
-      const match = str.match(/(?:youtu\\.be\\/|youtube\\.com\\/(?:embed\\/|v\\/|watch\\?v=|watch\\?.+&v=|video\\/|shorts\\/))([\\w-]{11})/);
-      return match ? match[1] : null;
-    }
-
-    function setScrollingText(text) {
-      marqueeText.style.display = "none";
-      void marqueeText.offsetWidth;
-      marqueeText.textContent = text;
-      marqueeText.style.display = "inline-block";
-    }
-
-    function fetchAnelRadioFast() {
-      $.ajax({
-        url: "https://stm2.srvif.com:7198/stats?sid=1&json=1",
-        dataType: "jsonp",
-        timeout: 4000,
-        success: function(data) {
-          let title = "";
-          if (data && data.songtitle) {
-            title = data.songtitle.replace(/<[^>]+>/g, '').trim();
-          }
-          processTrackTitle(title, IMG_ANEL_DEFAULT, "ANEL", null);
-        },
-        error: function() {
-          if (lastTitle === "") {
-            setScrollingText("🎵 ORA IN ONDA: RADIO ANEL 🎵");
-            $("#radioImage").attr("src", IMG_ANEL_DEFAULT);
-          }
-        }
-      });
-    }
-
-    async function fetchZenoRadioFast() {
-      try {
-        const res = await fetch("https://zenoplay.zenomedia.com/api/zenofm/nowplaying/" + ZENO_ID + "?t=" + Date.now());
-        const data = await res.json();
-        let title = "";
-        let cover = null;
-        if (data && data.title) {
-          title = data.title.trim();
-          if (data.image) cover = data.image;
-        }
-        processTrackTitle(title, IMG_ZENO_DEFAULT, "ZENO", cover);
-      } catch (e) {
-        if (lastTitle === "") {
-          setScrollingText("🎵 ORA IN ONDA: RADIO ZENO 🎵");
-          $("#radioImage").attr("src", IMG_ZENO_DEFAULT);
-        }
-      }
-    }
-
-    function processTrackTitle(title, defaultImg, stationName, directCover) {
-      if (title && title !== "" && title !== lastTitle) {
-        lastTitle = title;
-        setScrollingText("🎵 IN RIPRODUZIONE: " + title.toUpperCase() + " 🎵");
-        if (directCover) {
-          $("#radioImage").attr("src", directCover);
-          return;
-        }
-        const itunesUrl = "https://itunes.apple.com/search?term=" + encodeURIComponent(title) + "&media=music&limit=1";
-        $.ajax({
-          url: itunesUrl,
-          dataType: "jsonp",
-          timeout: 3000,
-          success: function(res) {
-            if (res.results && res.results[0] && res.results[0].artworkUrl100) {
-              const highRes = res.results[0].artworkUrl100.replace("100x100bb", "600x600bb").replace("100x100", "600x600");
-              const img = new Image();
-              img.src = highRes;
-              img.onload = () => {
-                $("#radioImage").attr("src", highRes);
-              };
-            } else {
-              $("#radioImage").attr("src", defaultImg);
-            }
-          },
-          error: function() {
-            $("#radioImage").attr("src", defaultImg);
-          }
-        });
-      } else if (!title && lastTitle === "") {
-        setScrollingText("🎵 ORA IN ONDA: RADIO " + stationName + " 🎵");
-        $("#radioImage").attr("src", defaultImg);
-      }
-    }
-
-    function showYouTube(url, label) {
-      stopRadio();
-      video.pause();
-      video.style.display = "none";
-      radioImage.style.display = "none";
-      tvMarqueeContainer.style.display = "none";
-      ytIframe.style.display = "block";
-      ytIframe.src = url;
-      statusText.textContent = "Film • " + (label || "Video");
-      ambilight.style.background = "radial-gradient(ellipse at center, rgba(255, 0, 51, 0.45) 0%, rgba(212, 175, 55, 0.25) 55%, transparent 80%)";
-    }
-
-    function showLocalVideo() {
-      stopRadio();
-      ytIframe.src = "";
-      ytIframe.style.display = "none";
-      radioImage.style.display = "none";
-      tvMarqueeContainer.style.display = "none";
-      video.style.display = "block";
-    }
-
-    btnTestYT.addEventListener('click', () => {
-      showYouTube("https://www.youtube.com/embed/aqz-KE-bpKQ?autoplay=1&rel=0", "Big Buck Bunny 4K");
-    });
-
-    filePicker.addEventListener('change', (e) => {
-      localPlaylist = Array.from(e.target.files).filter(f => f.type.startsWith('video/') || f.name.endsWith('.mp4'));
-      if (localPlaylist.length > 0) {
-        currentIndex = 0;
-        playLocalIndex(0);
-      }
-    });
-
-    function playLocalIndex(idx) {
-      if (idx < 0 || idx >= localPlaylist.length) return;
-      showLocalVideo();
-      currentIndex = idx;
-      const file = localPlaylist[currentIndex];
-      video.src = URL.createObjectURL(file);
-      video.play().catch(() => {});
-      statusText.textContent = "MP4 • " + file.name;
-      ambilight.style.background = "radial-gradient(ellipse at center, rgba(0, 210, 255, 0.45) 0%, rgba(138, 43, 226, 0.25) 55%, transparent 80%)";
-    }
-
-    searchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        const q = searchInput.value.trim();
-        if (!q) return;
-        const vidId = parseYouTubeId(q);
-        if (vidId) {
-          showYouTube("https://www.youtube.com/embed/" + vidId + "?autoplay=1&rel=0", vidId);
-          return;
-        }
-        const foundIdx = localPlaylist.findIndex(f => f.name.toLowerCase().includes(q.toLowerCase()));
-        if (foundIdx !== -1) playLocalIndex(foundIdx);
-        else statusText.textContent = 'Nessun risultato per "' + q + '"';
-      }
-    });
-
-    btnClearSearch.addEventListener('click', () => {
-      searchInput.value = '';
-    });
-
-    btnPrev.addEventListener('click', () => {
-      if (video.style.display !== "none") {
-        if (video.currentTime > 4) video.currentTime = 0;
-        else if (currentIndex > 0) playLocalIndex(currentIndex - 1);
-      }
-    });
-
-    btnNext.addEventListener('click', () => {
-      if (video.style.display !== "none" && currentIndex < localPlaylist.length - 1) {
-        playLocalIndex(currentIndex + 1);
-      }
-    });
-
-    video.addEventListener('ended', () => {
-      if (currentIndex < localPlaylist.length - 1) playLocalIndex(currentIndex + 1);
-    });
-
-    function stopRadio() {
-      radio.pause();
-      radio.removeAttribute('src');
-      radio.load();
-      radioImage.style.display = "none";
-      tvMarqueeContainer.style.display = "none";
-      btnRadioZeno.classList.remove('active');
-      btnRadioAnel.classList.remove('active');
-      lastTitle = "";
-      if (radioTimer) {
-        clearInterval(radioTimer);
-        radioTimer = null;
-      }
-    }
-
-    btnRadioZeno.addEventListener('click', () => {
-      video.pause();
-      video.style.display = "none";
-      ytIframe.src = "";
-      ytIframe.style.display = "none";
-
-      if (btnRadioZeno.classList.contains('active')) {
-        stopRadio();
-        statusText.textContent = "Samsung Smart QLED • Pronto";
-        return;
-      }
-      stopRadio();
-      btnRadioZeno.classList.add('active');
-      radio.src = STREAM_ZENO;
-      radio.volume = 0.7;
-      radio.play().catch(() => {});
-      radioImage.src = IMG_ZENO_DEFAULT;
-      radioImage.style.display = "block";
-      tvMarqueeContainer.style.display = "block";
-      statusText.textContent = "Radio Zeno • Live";
-      fetchZenoRadioFast();
-      radioTimer = setInterval(fetchZenoRadioFast, 5000);
-    });
-
-    btnRadioAnel.addEventListener('click', () => {
-      video.pause();
-      video.style.display = "none";
-      ytIframe.src = "";
-      ytIframe.style.display = "none";
-
-      if (btnRadioAnel.classList.contains('active')) {
-        stopRadio();
-        statusText.textContent = "Samsung Smart QLED • Pronto";
-        return;
-      }
-      stopRadio();
-      btnRadioAnel.classList.add('active');
-      radio.src = STREAM_ANEL;
-      radio.volume = 0.7;
-      radio.play().catch(() => {});
-      radioImage.src = IMG_ANEL_DEFAULT;
-      radioImage.style.display = "block";
-      tvMarqueeContainer.style.display = "block";
-      statusText.textContent = "Radio Anel • Live";
-      fetchAnelRadioFast();
-      radioTimer = setInterval(fetchAnelRadioFast, 5000);
-    });
-
-    updatePlaylistUI();
-  <\/script>
-</body>
-</html>`;
+    let lastDedicaText = "";
     /* ========================================================================= */
 
     let playWidgetOpen = false;
@@ -2322,10 +1429,29 @@
       }
     }
 
+    function switchStreamUrl(newUrl, label) {
+      unlockSoundEffects();
+      if (!playWidgetOpen) {
+        applyPlayWidgetState(true);
+      }
+      audio.src = newUrl;
+      audio.play().then(() => {
+        playBtn.innerText = '⏸';
+        playBtn.classList.add('btn-active');
+        stage.classList.add('is-playing');
+        dustCaps.forEach(cap => cap.classList.add('ripple-fx'));
+        if (label) {
+          trackDisplay.innerText = "🎄🎶 STREAM ATTIVO: " + label + " ❄️🎅";
+        }
+      }).catch(() => {
+        trackDisplay.innerText = "🎄⚠️ STREAM IN AVVIO O BLOCCATO DAL BROWSER - RIPROVA PLAY! 🎅";
+      });
+    }
+
     function togglePlay() {
       unlockSoundEffects();
       if (audio.paused) {
-        audio.src = STREAM_URL;
+        if (!audio.src) audio.src = STREAM_URL;
         audio.play().then(() => {
           playBtn.innerText = '⏸';
           playBtn.classList.add('btn-active');
@@ -2371,11 +1497,21 @@
       colorIdx = (colorIdx + 1) % christmasPalette.length;
       const nextColor = christmasPalette[colorIdx];
       document.documentElement.style.setProperty('--main-color', nextColor);
-      bomBtn.classList.add('btn-active');
-      setTimeout(() => bomBtn.classList.remove('btn-active'), 350);
+      if (bomBtn) {
+        bomBtn.classList.add('btn-active');
+        setTimeout(() => bomBtn.classList.remove('btn-active'), 350);
+      }
+      const colBtn = document.getElementById("circle-2");
+      if (colBtn) {
+        colBtn.style.borderColor = nextColor;
+        colBtn.style.boxShadow = `0 0 18px ${nextColor}`;
+      }
     }
 
     function toggleQuickColor() {
+      if (!playWidgetOpen) {
+        applyPlayWidgetState(true);
+      }
       bomColori();
     }
 
@@ -2564,10 +1700,36 @@
       detectRealCity();
     }
 
-    function reloadFilmTvFrame() {
-      const frame = document.getElementById("filmTvFrame");
-      if (frame) {
-        frame.srcdoc = FILM_TV_HTML;
+    function sendDedicaToTicker() {
+      const inp = document.getElementById("dedicaInput");
+      const st = document.getElementById("dedicaStatus");
+      const raw = inp ? inp.value.trim() : "";
+      if (!raw) {
+        if (st) st.innerText = "Scrivi prima una dedica o un saluto!";
+        return;
+      }
+      lastDedicaText = raw;
+      if (!playWidgetOpen) {
+        applyPlayWidgetState(true);
+      }
+      trackDisplay.innerText = "🎄💌 DEDICA: " + raw.toUpperCase() + " 🎅✨";
+      if (st) st.innerText = "Dedica inviata al display scorrevole!";
+    }
+
+    function copyDedicaText() {
+      const inp = document.getElementById("dedicaInput");
+      const st = document.getElementById("dedicaStatus");
+      const txt = (inp && inp.value.trim()) ? inp.value.trim() : lastDedicaText;
+      if (!txt) {
+        if (st) st.innerText = "Nessun testo da copiare.";
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          if (st) st.innerText = "Copiato negli appunti!";
+        }).catch(() => {
+          if (st) st.innerText = "Testo pronto: " + txt;
+        });
       }
     }
 
@@ -2590,25 +1752,30 @@
 
       drawer.classList.add("open");
 
-      if (type === "film") {
-        title.innerText = "FILM";
+      if (type === "dj") {
+        title.innerText = "DJ CONSOLE & DEDICHE";
         body.innerHTML = `
-          <div class="drawer-row" style="justify-content:flex-end;">
-            <button type="button" class="drawer-btn" onclick="reloadFilmTvFrame()">RICARICA TV</button>
+          <div class="stat-box" style="margin-bottom:10px;">
+            <div class="stat-label">CAMBIO STREAM RAPIDO</div>
+            <div class="drawer-row" style="margin-bottom:0;">
+              <button type="button" class="drawer-btn" onclick="switchStreamUrl(STREAM_URL, 'SERVER 7198')">STREAM 7198</button>
+              <button type="button" class="drawer-btn" onclick="switchStreamUrl(ZENO_STREAM_URL, 'ZENO.FM')">STREAM ZENO</button>
+              <button type="button" class="drawer-btn" onclick="ringChristmasBells(0); ringChristmasBells(1);">SUONA CAMPANE 🔔</button>
+            </div>
           </div>
-          <div class="film-frame-wrap">
-            <iframe
-              id="filmTvFrame"
-              title="Film TV Player"
-              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-            ></iframe>
+          <div class="stat-box">
+            <div class="stat-label">DEDICA IN ONDA (DISPLAY SCORREVOLE)</div>
+            <div class="drawer-row">
+              <input type="text" id="dedicaInput" class="drawer-input" placeholder="Es. Auguri a tutti da EL DIABLO...">
+              <button type="button" class="drawer-btn" onclick="sendDedicaToTicker()">MANDA IN ONDA</button>
+              <button type="button" class="drawer-btn" onclick="copyDedicaText()">COPIA</button>
+            </div>
+            <div class="stat-muted" id="dedicaStatus">Mostra subito la dedica sul display del player.</div>
           </div>
         `;
-        const frame = document.getElementById("filmTvFrame");
-        if (frame) {
-          frame.srcdoc = FILM_TV_HTML;
+        const dedicaInp = document.getElementById("dedicaInput");
+        if (dedicaInp && lastDedicaText) {
+          dedicaInp.value = lastDedicaText;
         }
       } else if (type === "fx") {
         title.innerText = "EFFETTI VISIVI REALI";
