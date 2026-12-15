@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>CARUSEL DIABLOS - GOLD PARTICLES 3D</title>
+  <title>CARUSEL DIABLOS - CHRISTMAS PLAYER</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Orbitron:wght@500;700;900&display=swap');
+
+    :root {
+      --main-color: #ff0033;
+    }
 
     * {
       margin: 0;
@@ -68,7 +73,7 @@
       position: fixed;
       top: 20px;
       left: 20px;
-      z-index: 100;
+      z-index: 200;
     }
 
     /* Pannello a destra con soli 8 cerchi rotondi toggle ON/OFF */
@@ -81,7 +86,8 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      z-index: 100;
+      z-index: 500;
+      pointer-events: auto;
     }
 
     .circle-toggle {
@@ -91,6 +97,7 @@
       border: 2px solid #8a6200;
       background: radial-gradient(circle at 30% 25%, rgba(255, 240, 153, 0.24), rgba(145, 102, 0, 0.30) 58%, rgba(16, 11, 2, 0.96) 100%);
       color: #d9ab2b;
+      font-family: inherit;
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.6px;
@@ -106,6 +113,7 @@
         0 0 10px rgba(184, 134, 11, 0.32),
         inset 0 0 8px rgba(212, 155, 0, 0.22);
       user-select: none;
+      pointer-events: auto;
     }
 
     .circle-toggle .state-text {
@@ -147,7 +155,7 @@
     }
 
     #drag-container.hidden-carousel {
-      display: none;
+      display: none !important;
     }
 
     #spin-container {
@@ -169,6 +177,7 @@
       border: 1.5px solid rgba(255, 240, 153, 0.75);
       backface-visibility: visible;
       transform-style: preserve-3d;
+      cursor: pointer;
       transition: all 0.5s ease;
       -webkit-box-reflect: below 10px linear-gradient(transparent, transparent 60%, rgba(250, 210, 1, 0.22));
       box-shadow:
@@ -248,385 +257,415 @@
       z-index: 10;
     }
 
-    /* Widget portale centrale (attivato dal tasto 1 play) */
+    /* Widget Player Natale centrale */
     #widget-box {
       display: none;
       position: relative;
-      z-index: 20;
-      width: 630px;
+      z-index: 50;
+      width: 920px;
       max-width: calc(100vw - 110px);
-      max-height: 88vh;
-      overflow-y: auto;
-      font-family: 'Share Tech Mono', monospace;
-      color: #00ff88;
+      max-height: 94vh;
+      font-family: 'Orbitron', sans-serif;
     }
 
     #widget-box.visible {
-      display: flex;
+      display: flex !important;
       justify-content: center;
       align-items: center;
     }
 
-    .portal-deck {
+    .christmas-wrapper {
+      position: relative;
       width: 100%;
-      min-height: 410px;
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 230px 1fr;
-      gap: 16px;
-      align-items: center;
-      background:
-        radial-gradient(ellipse at 24% 52%, rgba(0, 229, 255, 0.16), transparent 54%),
-        radial-gradient(ellipse at 82% 20%, rgba(0, 255, 136, 0.12), transparent 46%),
-        linear-gradient(155deg, rgba(2, 12, 16, 0.97), rgba(1, 5, 8, 0.99));
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      border-radius: 36px 12px 36px 12px;
-      box-shadow:
-        0 0 36px rgba(0, 229, 255, 0.18),
-        inset 0 0 34px rgba(0, 255, 136, 0.08);
-      overflow: hidden;
-    }
-
-    .top-strip {
-      grid-column: 1 / -1;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(0, 229, 255, 0.28);
+      gap: 8px;
+      transform: scale(0.92);
+      transform-origin: center center;
     }
 
-    .portal-trigger-pill {
+    .back-carousel-bar {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      z-index: 30;
+    }
+
+    .back-carousel-btn {
       font-family: 'Orbitron', sans-serif;
       font-size: 10px;
       font-weight: 900;
-      letter-spacing: 1.6px;
-      color: #02120d;
-      background: linear-gradient(90deg, #00ff88, #00e5ff);
-      border: none;
+      letter-spacing: 1px;
+      color: #261800;
+      background: linear-gradient(90deg, #fff3a1, #fad201);
+      border: 1px solid #fff8cc;
       border-radius: 999px;
       padding: 5px 14px;
       cursor: pointer;
-      box-shadow: 0 0 14px rgba(0, 255, 136, 0.45);
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 0 14px rgba(250, 210, 1, 0.55);
     }
 
-    .portal-trigger-pill:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 20px rgba(0, 229, 255, 0.75);
+    .back-carousel-btn:hover {
+      filter: brightness(1.1);
     }
 
-    .time-toggle-btn {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      color: #00e5ff;
-      background: rgba(0, 20, 28, 0.9);
-      border: 1px solid rgba(0, 229, 255, 0.55);
-      border-radius: 999px;
-      padding: 4px 14px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .time-toggle-btn:hover {
-      border-color: #00ff88;
-      color: #ffffff;
-    }
-
-    .vortex-stage {
+    .stage-container {
       position: relative;
-      width: 216px;
-      height: 216px;
-      margin: 0 auto;
+      width: 920px;
+      max-width: 100%;
+      height: 500px;
+      background: linear-gradient(180deg, #0b111e 0%, #120508 50%, #070b12 100%);
+      border: 2px solid #2a1a1a;
+      border-radius: 20px;
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
+      padding: 20px;
+      box-shadow:
+        0 0 50px rgba(0,0,0,0.9),
+        0 0 20px var(--main-color),
+        inset 0 0 40px rgba(0,0,0,0.9),
+        inset 0 0 8px var(--main-color);
+      transition: box-shadow 0.5s ease, border-color 0.5s ease;
+      z-index: 1;
+    }
+
+    .stage-container::before, .stage-container::after {
+      content: '';
+      position: absolute;
+      left: 10%;
+      width: 80%;
+      height: 14px;
+      background: linear-gradient(90deg, #ff0033, #ffd700, #00e640, #ffffff, #ff0033);
+      background-size: 200% 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.5), 0 0 18px var(--main-color);
+      filter: blur(0.8px);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .stage-container::before { top: -7px; animation: breath 2.5s ease-in-out infinite alternate, rgb-flow 3s linear infinite; }
+    .stage-container::after { bottom: -7px; animation: breath 2.5s ease-in-out infinite alternate-reverse, rgb-flow 3s linear infinite; }
+
+    @keyframes breath { 0% { opacity: 0.35; width: 35%; left: 32.5%; } 100% { opacity: 1; width: 80%; left: 10%; } }
+    @keyframes rgb-flow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+    .christmas-lights {
+      position: absolute;
+      top: 6px;
+      left: 25px;
+      right: 25px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: relative;
+      animation: twinkle 1.4s infinite alternate;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px; left: 2px;
+      width: 6px; height: 4px;
+      background: #222;
+      border-radius: 2px;
+    }
+
+    .bulb.red    { background: #ff1e42; box-shadow: 0 0 12px #ff1e42, 0 0 20px #ff1e42; animation-delay: 0s; }
+    .bulb.gold   { background: #ffd700; box-shadow: 0 0 12px #ffd700, 0 0 20px #ffd700; animation-delay: 0.35s; }
+    .bulb.green  { background: #00ff55; box-shadow: 0 0 12px #00ff55, 0 0 20px #00ff55; animation-delay: 0.7s; }
+    .bulb.ice    { background: #e0f7ff; box-shadow: 0 0 12px #00e5ff, 0 0 20px #ffffff; animation-delay: 1.05s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.35; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .speaker-stack {
+      position: relative;
+      display: flex; flex-direction: column; gap: 15px; width: 120px;
+      align-items: center; padding: 15px 0; border-radius: 12px;
+      background: repeating-linear-gradient(45deg, #100608, #100608 6px, #190a0d 6px, #190a0d 12px);
+      border-left: 2px solid #2b181b; border-right: 2px solid #2b181b;
+      border-top: 4px solid #ffffff;
+      border-bottom: 3px solid var(--main-color);
+      box-shadow: 0 0 18px var(--main-color), inset 0 0 30px rgba(0,0,0,0.9), 0 -4px 12px rgba(255,255,255,0.4);
+      transition: all 0.5s ease;
+    }
+
+    .woofer {
+      width: 105px; height: 105px; border-radius: 50%; background: #070508; border: 3px solid #1a1012;
+      position: relative; display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 5px 15px rgba(0,0,0,1), 0 5px 10px rgba(0,0,0,0.5); z-index: 2;
+    }
+
+    .steel-ring {
+      width: 94px; height: 94px; border-radius: 50%; background: linear-gradient(145deg, #5c4918, #1a1205);
+      border: 2px solid var(--main-color); display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.8), inset 0 0 6px #000; transition: border-color 0.5s ease; position: relative;
+    }
+
+    .steel-ring::before {
+      content: '';
+      position: absolute; width: 100%; height: 100%; border-radius: 50%;
+      background-image: radial-gradient(circle 2.5px at 50% 6px, #ffd700 100%, transparent 0), radial-gradient(circle 2.5px at 50% 84px, #ffd700 100%, transparent 0), radial-gradient(circle 2.5px at 6px 50%, #ffd700 100%, transparent 0), radial-gradient(circle 2.5px at 84px 50%, #ffd700 100%, transparent 0);
+      pointer-events: none; z-index: 5; opacity: 0.85;
+    }
+
+    .bell-woofer {
+      background: radial-gradient(circle, #2a080e 0%, #070508 85%);
       cursor: pointer;
     }
 
-    .vortex-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+    .bell-ring {
+      background: radial-gradient(circle, #3d1218 0%, #140608 100%);
       overflow: visible;
     }
 
-    .ring-tilt-a {
-      transform-origin: 132px 132px;
-      animation: swirlCW 14s linear infinite;
-    }
-
-    .ring-tilt-b {
-      transform-origin: 132px 132px;
-      animation: swirlCCW 9s linear infinite;
-    }
-
-    .ring-tilt-c {
-      transform-origin: 132px 132px;
-      animation: swirlCW 5.5s linear infinite;
-    }
-
-    .vortex-stage.surge .ring-tilt-a,
-    .vortex-stage.surge .ring-tilt-b,
-    .vortex-stage.surge .ring-tilt-c {
-      animation-duration: 2.2s;
-      filter: brightness(1.65);
-    }
-
-    .vortex-core-hud {
-      position: relative;
-      z-index: 3;
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(0, 229, 255, 0.24), rgba(0, 255, 136, 0.08) 55%, rgba(1, 7, 10, 0.94) 82%);
-      box-shadow:
-        0 0 28px rgba(0, 229, 255, 0.35),
-        inset 0 0 22px rgba(0, 255, 136, 0.25);
+    .bell-swing-wrap {
+      width: 84px;
+      height: 84px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 10px;
-      gap: 4px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transform-origin: 50% 14%;
+      filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.9));
+      animation: bell-swing-left 1.8s ease-in-out infinite alternate;
     }
 
-    .vortex-stage:hover .vortex-core-hud {
-      transform: scale(1.04);
-      box-shadow:
-        0 0 36px rgba(0, 255, 136, 0.55),
-        inset 0 0 26px rgba(0, 229, 255, 0.4);
+    #bellRight {
+      animation: bell-swing-right 1.8s ease-in-out infinite alternate;
     }
 
-    .vortex-pulse-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #00e5ff;
-      box-shadow: 0 0 12px #00e5ff, 0 0 24px #00ff88;
-      animation: coreThrob 1.3s ease-in-out infinite alternate;
+    .is-playing .bell-swing-wrap { animation-duration: 0.85s; }
+    .is-dancing .bell-swing-wrap { animation-duration: 0.45s; }
+
+    @keyframes bell-swing-left {
+      0%   { transform: rotate(-18deg) scale(1); filter: drop-shadow(0 0 8px #ffd700); }
+      50%  { transform: rotate(0deg) scale(1.06); filter: drop-shadow(0 0 16px #fff3a1); }
+      100% { transform: rotate(18deg) scale(1); filter: drop-shadow(0 0 8px #ffd700); }
     }
 
-    .vortex-city-name {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.9px;
-      color: #ffffff;
-      text-shadow: 0 0 12px #00e5ff;
-      max-width: 100px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    @keyframes bell-swing-right {
+      0%   { transform: rotate(18deg) scale(1); filter: drop-shadow(0 0 8px #ffd700); }
+      50%  { transform: rotate(0deg) scale(1.06); filter: drop-shadow(0 0 16px #fff3a1); }
+      100% { transform: rotate(-18deg) scale(1); filter: drop-shadow(0 0 8px #ffd700); }
     }
 
-    .vortex-sub-info {
-      font-size: 9px;
-      color: #00ff88;
+    .bell-clapper {
+      transform-origin: 50px 72px;
+      animation: clapper-swing 1.8s ease-in-out infinite alternate;
     }
 
-    .vortex-action-tag {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 6.5px;
-      letter-spacing: 1px;
-      color: #00e5ff;
-      opacity: 0.9;
+    .is-playing .bell-clapper { animation-duration: 0.85s; }
+    .is-dancing .bell-clapper { animation-duration: 0.45s; }
+
+    @keyframes clapper-swing {
+      0%   { transform: translateX(7px); }
+      100% { transform: translateX(-7px); }
     }
 
-    .rift-column {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-width: 0;
+    .bell-woofer:hover .bell-swing-wrap {
+      filter: drop-shadow(0 0 18px #ffd700) drop-shadow(0 0 26px #ff0033) !important;
     }
 
-    .rift-selector-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 12px;
-      background: rgba(0, 22, 28, 0.88);
-      border: 1px solid rgba(0, 229, 255, 0.5);
-      border-radius: 22px 6px 22px 6px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
+    .bell-ringing {
+      animation: manual-bell-ring 0.65s ease-in-out !important;
     }
 
-    .rift-selector-bar:hover {
-      border-color: #00ff88;
-      background: rgba(0, 38, 36, 0.94);
+    @keyframes manual-bell-ring {
+      0%   { transform: rotate(0deg) scale(1.1); }
+      15%  { transform: rotate(28deg) scale(1.15); }
+      30%  { transform: rotate(-26deg) scale(1.15); }
+      45%  { transform: rotate(20deg) scale(1.1); }
+      60%  { transform: rotate(-15deg) scale(1.06); }
+      75%  { transform: rotate(8deg) scale(1.03); }
+      100% { transform: rotate(0deg) scale(1); }
     }
 
-    .rift-selector-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
+    .cone-membrane {
+      width: 80px; height: 80px; border-radius: 50%; border: 7px solid #1a0f12;
+      background: radial-gradient(circle, #080406 10%, #241015 50%, #0d0608 90%);
+      box-shadow: inset 0 0 15px #000; display: flex; align-items: center; justify-content: center;
+      transform-origin: center; will-change: transform;
     }
 
-    .rift-badge {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 7.5px;
-      font-weight: 900;
-      color: #02120d;
-      background: #00e5ff;
-      padding: 2px 7px;
-      border-radius: 999px;
-      flex-shrink: 0;
+    .dust-cap {
+      width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffd700 0%, #99001a 55%, #1a0005 100%);
+      box-shadow: 0 3px 5px rgba(0,0,0,0.9), 0 0 10px var(--main-color); z-index: 3; position: relative;
+    }
+    .dust-cap::after {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%); width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--main-color); opacity: 0; pointer-events: none;
+    }
+    .ripple-fx::after { animation: sonic-wave 0.6s ease-out infinite; }
+
+    @keyframes sonic-wave {
+      0% { width: 100%; height: 100%; opacity: 0.8; border-width: 2px; }
+      100% { width: 400%; height: 400%; opacity: 0; border-width: 0px; }
     }
 
-    #rift-city-label {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
+    .center-matrix {
+      position: relative;
+      flex-grow: 1; height: 440px; margin: 0 20px;
+      background: radial-gradient(circle at 50% 35%, #132238 0%, #090d16 55%, #04060a 100%);
+      border: 2px solid var(--main-color);
+      border-top: 3px solid rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      display: flex; justify-content: center; align-items: center;
+      overflow: hidden; transition: border-color 0.5s ease;
+      box-shadow: 0 0 25px rgba(0,0,0,0.85), inset 0 0 30px rgba(255, 255, 255, 0.06);
+    }
+
+    .side-greeting {
+      position: absolute;
+      top: 39%;
+      transform: translateY(-50%);
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 36px;
       font-weight: 700;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    #rift-city-meta {
-      font-size: 10.5px;
-      color: #00ff88;
-      white-space: nowrap;
-    }
-
-    .rift-controls {
-      display: flex;
-      gap: 8px;
-    }
-
-    .rift-btn {
-      flex: 1;
-      padding: 8px 12px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 9.5px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: #02120d;
-      background: linear-gradient(120deg, #00ff88, #00e5ff);
-      border: none;
-      border-radius: 18px 4px 18px 4px;
-      cursor: pointer;
-      transition: transform 0.15s ease, filter 0.2s ease;
-    }
-
-    .rift-btn:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.15);
-    }
-
-    .rift-btn.wipe {
-      color: #ffffff;
-      background: linear-gradient(120deg, #ff4d6d, #991b34);
-    }
-
-    .rift-stream-list {
-      background: rgba(1, 10, 14, 0.92);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      border-radius: 8px 26px 8px 26px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      max-height: 190px;
-      overflow-y: auto;
-    }
-
-    .rift-node-item {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 10px;
-      background: rgba(0, 24, 26, 0.72);
-      border: 1px solid rgba(0, 229, 255, 0.22);
-      border-radius: 14px 4px 14px 4px;
-      color: #b8ffe4;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 11.5px;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.15s ease;
-    }
-
-    .rift-node-item:hover {
-      border-color: #00e5ff;
-      color: #ffffff;
-      background: rgba(0, 50, 56, 0.85);
-    }
-
-    .rift-node-item.active-node {
-      border-color: #00ff88;
-      color: #ffffff;
-      background: rgba(0, 255, 136, 0.16);
-      box-shadow: inset 3px 0 0 #00ff88;
-    }
-
-    .rift-node-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .rift-node-city {
-      font-weight: bold;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .rift-node-time {
-      color: #00e5ff;
-      font-size: 10.5px;
-      flex-shrink: 0;
-    }
-
-    .flag-img {
-      width: 16px;
-      height: 12px;
-      object-fit: cover;
-      border-radius: 2px;
-      flex-shrink: 0;
-    }
-
-    .empty-rift-msg {
-      padding: 14px 10px;
+      color: #ffd700;
       text-align: center;
-      font-size: 11.5px;
-      color: #00e5ff;
-      cursor: pointer;
+      line-height: 1.15;
+      z-index: 5;
+      pointer-events: none;
+      letter-spacing: 1px;
+      animation: gold-shimmer 1.2s infinite alternate;
     }
 
-    @media (max-width: 680px) {
-      .portal-deck {
-        grid-template-columns: 1fr;
-      }
+    .side-greeting.left { left: 22px; }
+    .side-greeting.right { right: 22px; }
+
+    .hat-letter {
+      position: relative;
+      display: inline-block;
     }
 
-    @keyframes swirlCW {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
+    .santa-hat-svg {
+      position: absolute;
+      top: -19px;
+      left: -9px;
+      width: 30px;
+      height: 26px;
+      transform: rotate(-16deg);
+      filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8));
+      pointer-events: none;
     }
 
-    @keyframes swirlCCW {
-      from { transform: rotate(360deg); }
-      to   { transform: rotate(0deg); }
+    @keyframes gold-shimmer {
+      0% { text-shadow: 0 0 6px #fff, 0 0 12px #ffd700, 0 0 20px #ff0033; }
+      100% { text-shadow: 0 0 10px #fff, 0 0 18px #00e640, 0 0 28px #ffd700; }
     }
 
-    @keyframes coreThrob {
-      0%   { transform: scale(0.8); background: #00ff88; }
-      100% { transform: scale(1.35); background: #00e5ff; }
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: #ffffff;
+      text-shadow: 0 0 8px #ffffff, 0 0 14px #a8e6ff;
+      user-select: none;
+      pointer-events: none;
+      z-index: 4;
+      animation: snowfall linear infinite;
     }
+    @keyframes snowfall {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(390px) translateX(35px) rotate(360deg); opacity: 0; }
+    }
+
+    .pulse-core {
+      width: 250px; height: 250px;
+      border: 4px solid var(--main-color); border-radius: 50%;
+      box-shadow: 0 0 35px var(--main-color), 0 0 18px rgba(255, 215, 0, 0.6);
+      z-index: 3;
+      transition: border-color 0.5s ease, box-shadow 0.5s ease;
+      will-change: transform;
+      perspective: 1000px;
+      background: radial-gradient(circle, #7a0018 0%, #240007 70%, #090204 100%);
+      transform: translateY(-48px) scale(1);
+    }
+
+    .flip-inner {
+      width: 100%; height: 100%; position: relative;
+      transform-style: preserve-3d; border-radius: 50%;
+      animation: coin-flip 8s infinite cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+
+    @keyframes coin-flip {
+      0%, 40% { transform: rotateY(0deg); }
+      50%, 90% { transform: rotateY(180deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    .flip-front, .flip-back {
+      position: absolute; width: 100%; height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: #3d000c;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .flip-front img, .flip-back img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    .dancing-fx { box-shadow: 0 0 50px var(--main-color), inset 0 0 30px #ffd700 !important; border-width: 6px !important; }
+
+    .engine-box {
+      position: absolute; bottom: 35px; left: 0; width: 100%; height: 65px;
+      background: rgba(8, 4, 10, 0.94); border-top: 2px solid var(--main-color);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; z-index: 10; transition: border-color 0.5s ease;
+    }
+
+    .center-controls { display: flex; align-items: center; gap: 15px; }
+
+    .circle-btn {
+      width: 45px; height: 45px; border-radius: 50%;
+      border: 2px solid var(--main-color); background: #14080c; color: var(--main-color);
+      cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px;
+      transition: all 0.2s;
+    }
+
+    .circle-btn:hover { background: var(--main-color); color: #000; box-shadow: 0 0 15px var(--main-color); transform: scale(1.1); }
+    .circle-btn:active { transform: scale(0.9); }
+    .btn-active { background: var(--main-color); color: #000; box-shadow: 0 0 15px var(--main-color); }
+
+    .volume-ctrl { display: flex; align-items: center; gap: 5px; color: var(--main-color); font-size: 14px; font-weight: bold; transition: color 0.5s ease; margin: 0 10px; }
+    .christmas-wrapper input[type="range"] { accent-color: var(--main-color); cursor: pointer; transition: accent-color 0.5s ease; width: 90px; }
+
+    .digital-display {
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 35px;
+      background: rgba(5, 2, 8, 0.92); border-top: 1px solid #3a1a22; box-shadow: inset 0 0 15px rgba(0,0,0,1);
+      overflow: hidden; display: flex; align-items: center; z-index: 10;
+    }
+    .marquee-text {
+      white-space: nowrap; color: var(--main-color); font-size: 14px; font-weight: bold;
+      letter-spacing: 2px; text-shadow: 0 0 8px var(--main-color); animation: scroll-left 15s linear infinite;
+    }
+    @keyframes scroll-left { 0% { transform: translateX(450px); } 100% { transform: translateX(-100%); } }
 
     @keyframes goldPulse {
       0% { filter: brightness(0.95); }
@@ -676,38 +715,38 @@
 
   <!-- 8 CERCHI ROTONDI TOGGLE ON/OFF A DESTRA -->
   <div id="right-panel">
-    <div class="circle-toggle" id="circle-1" title="play" onclick="togglePlayWidget()">
+    <button type="button" class="circle-toggle" id="circle-1" title="play">
       <span>play</span>
       <span class="state-text">OFF</span>
-    </div>
-    <div class="circle-toggle" id="circle-2" title="Apri Link 2" onclick="toggleCircleLink(2)">
+    </button>
+    <button type="button" class="circle-toggle" id="circle-2" title="Apri Link 2" data-link="https://xat.com/RADIO_CUORE_CRIK_CROK">
       <span>L2</span>
       <span class="state-text">OFF</span>
-    </div>
-    <div class="circle-toggle" id="circle-3" title="Apri Link 3" onclick="toggleCircleLink(3)">
+    </button>
+    <button type="button" class="circle-toggle" id="circle-3" title="Apri Link 3" data-link="https://xat.com">
       <span>L3</span>
       <span class="state-text">OFF</span>
-    </div>
-    <div class="circle-toggle" id="circle-4" title="Apri Link 4" onclick="toggleCircleLink(4)">
+    </button>
+    <button type="button" class="circle-toggle" id="circle-4" title="Apri Link 4" data-link="https://xat.com">
       <span>L4</span>
       <span class="state-text">OFF</span>
-    </div>
-    <div class="circle-toggle" id="circle-5" title="Apri Link 5" onclick="toggleCircleLink(5)">
+    </button>
+    <button type="button" class="circle-toggle" id="circle-5" title="Apri Link 5" data-link="https://xat.com">
       <span>L5</span>
       <span class="state-text">OFF</span>
-    </div>
-    <div class="circle-toggle" id="circle-6" title="Apri Link 6" onclick="toggleCircleLink(6)">
+    </button>
+    <button type="button" class="circle-toggle" id="circle-6" title="Apri Link 6" data-link="https://xat.com">
       <span>L6</span>
       <span class="state-text">OFF</span>
-    </div>
-    <div class="circle-toggle" id="circle-7" title="Apri Link 7" onclick="toggleCircleLink(7)">
+    </button>
+    <button type="button" class="circle-toggle" id="circle-7" title="Apri Link 7" data-link="https://xat.com">
       <span>L7</span>
       <span class="state-text">OFF</span>
-    </div>
-    <div class="circle-toggle" id="circle-8" title="Apri Link 8" onclick="toggleCircleLink(8)">
+    </button>
+    <button type="button" class="circle-toggle" id="circle-8" title="Apri Link 8" data-link="https://xat.com">
       <span>L8</span>
       <span class="state-text">OFF</span>
-    </div>
+    </button>
   </div>
 
   <!-- CAROSELLO 3D AL CENTRO -->
@@ -734,126 +773,245 @@
     <div id="ground"></div>
   </div>
 
-  <!-- WIDGET CENTRALE (COMPAIONO QUANDO TASTO 1 PLAY E' ON) -->
+  <!-- WIDGET CENTRALE CON PLAYER NATALE -->
   <div id="widget-box">
-    <div class="portal-deck">
-      <div class="top-strip">
-        <button type="button" class="portal-trigger-pill" id="top-scan-btn" title="Clicca per rilevare città">
-          PORTALE // ATTIVA
-        </button>
-        <button type="button" class="time-toggle-btn" id="clock-btn" title="Clicca per cambiare formato ora">
-          00/00/0000 00:00:00
-        </button>
+    <div class="christmas-wrapper">
+      <div class="back-carousel-bar">
+        <button type="button" class="back-carousel-btn" id="close-widget-btn">◀ TORNA AL CAROSELLO</button>
       </div>
 
-      <div class="vortex-stage" id="vortex-portal-btn" title="Clicca per attivare il vortice e rilevare città">
-        <svg class="vortex-svg" viewBox="0 0 264 264">
-          <defs>
-            <linearGradient id="vortexGradA" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#00ff88" stop-opacity="0.95" />
-              <stop offset="50%" stop-color="#00e5ff" stop-opacity="0.7" />
-              <stop offset="100%" stop-color="#00ff88" stop-opacity="0.05" />
-            </linearGradient>
-            <linearGradient id="vortexGradB" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.9" />
-              <stop offset="60%" stop-color="#00ff88" stop-opacity="0.45" />
-              <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.04" />
-            </linearGradient>
-          </defs>
-
-          <g class="ring-tilt-a">
-            <ellipse cx="132" cy="132" rx="122" ry="74" transform="rotate(-24 132 132)"
-                     fill="none" stroke="url(#vortexGradA)" stroke-width="2.6" stroke-dasharray="68 24 18 28" />
-            <path d="M 22 132 C 55 44, 209 44, 242 132"
-                  fill="none" stroke="#00e5ff" stroke-width="1.4" stroke-opacity="0.55" />
-          </g>
-
-          <g class="ring-tilt-b">
-            <ellipse cx="132" cy="132" rx="108" ry="62" transform="rotate(34 132 132)"
-                     fill="none" stroke="url(#vortexGradB)" stroke-width="2.4" stroke-dasharray="46 20 12 22" />
-            <path d="M 38 148 C 78 228, 186 228, 226 148"
-                  fill="none" stroke="#00ff88" stroke-width="1.4" stroke-opacity="0.55" />
-          </g>
-
-          <g class="ring-tilt-c">
-            <ellipse cx="132" cy="132" rx="86" ry="52" transform="rotate(-55 132 132)"
-                     fill="none" stroke="#00e5ff" stroke-width="2" stroke-dasharray="32 16 8 18" />
-          </g>
-        </svg>
-
-        <div class="vortex-core-hud">
-          <div class="vortex-pulse-dot"></div>
-          <div class="vortex-city-name" id="vortex-city">VARCO CHIUSO</div>
-          <div class="vortex-sub-info" id="vortex-sub">IN ATTESA</div>
-          <div class="vortex-action-tag">[CLICCA VORTICE]</div>
+      <div class="stage-container" id="stage">
+        <div class="christmas-lights">
+          <div class="bulb red"></div><div class="bulb gold"></div><div class="bulb green"></div><div class="bulb ice"></div>
+          <div class="bulb red"></div><div class="bulb gold"></div><div class="bulb green"></div><div class="bulb ice"></div>
+          <div class="bulb red"></div><div class="bulb gold"></div><div class="bulb green"></div><div class="bulb ice"></div>
+          <div class="bulb red"></div><div class="bulb gold"></div><div class="bulb green"></div><div class="bulb ice"></div>
+          <div class="bulb red"></div><div class="bulb gold"></div><div class="bulb green"></div><div class="bulb ice"></div>
         </div>
-      </div>
 
-      <div class="rift-column">
-        <div class="rift-selector-bar" id="rift-cycle-btn" title="Clicca per scorrere le città o aprirne una nuova">
-          <div class="rift-selector-left">
-            <span id="rift-flag"></span>
-            <span class="rift-badge">VARCO CITTA</span>
-            <span id="rift-city-label">NESSUN NODO</span>
+        <div class="speaker-stack">
+          <div class="woofer bell-woofer" onclick="ringChristmasBells(0)" title="Suona la campana!">
+            <div class="steel-ring bell-ring">
+              <div class="bell-swing-wrap" id="bellLeft">
+                <svg viewBox="0 0 100 100" width="78" height="78" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="goldBellL" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fff3a1"/>
+                      <stop offset="40%" stop-color="#ffd700"/>
+                      <stop offset="80%" stop-color="#c98a00"/>
+                      <stop offset="100%" stop-color="#7a4e00"/>
+                    </linearGradient>
+                    <radialGradient id="clapperGradL" cx="35%" cy="35%">
+                      <stop offset="0%" stop-color="#fff8c4"/>
+                      <stop offset="60%" stop-color="#d49400"/>
+                      <stop offset="100%" stop-color="#5c3a00"/>
+                    </radialGradient>
+                  </defs>
+                  <circle class="bell-clapper" cx="50" cy="83" r="8" fill="url(#clapperGradL)"/>
+                  <circle cx="50" cy="14" r="6" fill="none" stroke="#ffd700" stroke-width="3.5"/>
+                  <path d="M50 18 C31 18, 26 36, 23 58 C21 69, 13 74, 13 78 L87 78 C87 74, 79 69, 77 58 C74 36, 69 18, 50 18 Z" fill="url(#goldBellL)" stroke="#fff099" stroke-width="1"/>
+                  <path d="M36 26 C32 38, 30 52, 26 66" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+                  <rect x="13" y="73" width="74" height="5" rx="2.5" fill="#b87b00"/>
+                  <path d="M50 22 C38 12, 24 16, 26 26 C34 25, 42 26, 50 22 Z" fill="#00b336"/>
+                  <path d="M50 22 C62 12, 76 16, 74 26 C66 25, 58 26, 50 22 Z" fill="#00992e"/>
+                  <path d="M50 22 L34 13 L38 25 Z" fill="#e60026"/>
+                  <path d="M50 22 L66 13 L62 25 Z" fill="#ff1a40"/>
+                  <circle cx="50" cy="22" r="4.5" fill="#ff0033" stroke="#ffd700" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
           </div>
-          <span id="rift-city-meta">CLICCA</span>
+          <div class="woofer"><div class="steel-ring"><div class="cone-membrane"><div class="dust-cap"></div></div></div></div>
+          <div class="woofer"><div class="steel-ring"><div class="cone-membrane"><div class="dust-cap"></div></div></div></div>
         </div>
 
-        <div class="rift-controls">
-          <button type="button" class="rift-btn" id="btn-open-rift">APRI VARCO</button>
-          <button type="button" class="rift-btn wipe" id="btn-wipe-rift">AZZERA</button>
+        <div class="center-matrix">
+          <div class="side-greeting left">
+            <span class="hat-letter">B
+              <svg class="santa-hat-svg" viewBox="0 0 64 56" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 42 C14 14, 34 6, 52 24 C42 26, 40 36, 44 42 Z" fill="#e60026"/>
+                <rect x="6" y="38" width="42" height="10" rx="5" fill="#ffffff"/>
+                <circle cx="54" cy="26" r="7" fill="#ffffff"/>
+              </svg>
+            </span>uon<br>Ascolto
+          </div>
+
+          <canvas id="visualizer" width="400" height="400" style="position:absolute; top:39%; left:50%; transform:translate(-50%, -50%); z-index:2; pointer-events:none;"></canvas>
+
+          <div id="core" class="pulse-core">
+            <div class="flip-inner">
+              <div id="flipFront" class="flip-front">
+                <img id="imgFront" src="https://xatimg.com/image/v2qBL5Q8IvGZ.png" alt="Cover Front" onerror="applyFallbackCover(this)">
+              </div>
+              <div id="flipBack" class="flip-back">
+                <img id="imgBack" src="https://xatimg.com/image/v2qBL5Q8IvGZ.png" alt="Cover Back" onerror="applyFallbackCover(this)">
+              </div>
+            </div>
+          </div>
+
+          <div class="side-greeting right">
+            Buon<br><span class="hat-letter">N
+              <svg class="santa-hat-svg" viewBox="0 0 64 56" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 42 C14 14, 34 6, 52 24 C42 26, 40 36, 44 42 Z" fill="#e60026"/>
+                <rect x="6" y="38" width="42" height="10" rx="5" fill="#ffffff"/>
+                <circle cx="54" cy="26" r="7" fill="#ffffff"/>
+              </svg>
+            </span>atale
+          </div>
+
+          <audio id="radio" src="https://stm2.srvif.com:7198/;" preload="none"></audio>
+
+          <div class="engine-box">
+            <button id="danceBtn" class="circle-btn" onclick="toggleDance()" title="Turbo Ballo Natalizio">🎅</button>
+            <div class="center-controls">
+              <button id="playBtn" class="circle-btn" onclick="togglePlay()">▶</button>
+              <div class="volume-ctrl">
+                <span>VOL</span>
+                <input type="range" id="vol" min="0" max="1" step="0.01" value="0.5" oninput="updateVolume(this.value)">
+              </div>
+              <button class="circle-btn" onclick="stopAudio()">⏹</button>
+            </div>
+            <button id="bomBtn" class="circle-btn" onclick="bomColori()" title="Luci di Natale RGB">🎄</button>
+          </div>
+
+          <div class="digital-display">
+            <div id="trackDisplay" class="marquee-text">
+              🎄❄️ PREMI PLAY PER AVVIARE PERFECT RADIO - BUON NATALE! ❄️🎅
+            </div>
+          </div>
         </div>
 
-        <div class="rift-stream-list" id="rift-list"></div>
+        <div class="speaker-stack">
+          <div class="woofer bell-woofer" onclick="ringChristmasBells(1)" title="Suona la campana!">
+            <div class="steel-ring bell-ring">
+              <div class="bell-swing-wrap" id="bellRight">
+                <svg viewBox="0 0 100 100" width="78" height="78" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="goldBellR" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fff3a1"/>
+                      <stop offset="40%" stop-color="#ffd700"/>
+                      <stop offset="80%" stop-color="#c98a00"/>
+                      <stop offset="100%" stop-color="#7a4e00"/>
+                    </linearGradient>
+                    <radialGradient id="clapperGradR" cx="35%" cy="35%">
+                      <stop offset="0%" stop-color="#fff8c4"/>
+                      <stop offset="60%" stop-color="#d49400"/>
+                      <stop offset="100%" stop-color="#5c3a00"/>
+                    </radialGradient>
+                  </defs>
+                  <circle class="bell-clapper" cx="50" cy="83" r="8" fill="url(#clapperGradR)"/>
+                  <circle cx="50" cy="14" r="6" fill="none" stroke="#ffd700" stroke-width="3.5"/>
+                  <path d="M50 18 C31 18, 26 36, 23 58 C21 69, 13 74, 13 78 L87 78 C87 74, 79 69, 77 58 C74 36, 69 18, 50 18 Z" fill="url(#goldBellR)" stroke="#fff099" stroke-width="1"/>
+                  <path d="M36 26 C32 38, 30 52, 26 66" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+                  <rect x="13" y="73" width="74" height="5" rx="2.5" fill="#b87b00"/>
+                  <path d="M50 22 C38 12, 24 16, 26 26 C34 25, 42 26, 50 22 Z" fill="#00b336"/>
+                  <path d="M50 22 C62 12, 76 16, 74 26 C66 25, 58 26, 50 22 Z" fill="#00992e"/>
+                  <path d="M50 22 L34 13 L38 25 Z" fill="#e60026"/>
+                  <path d="M50 22 L66 13 L62 25 Z" fill="#ff1a40"/>
+                  <circle cx="50" cy="22" r="4.5" fill="#ff0033" stroke="#ffd700" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="woofer"><div class="steel-ring"><div class="cone-membrane"><div class="dust-cap"></div></div></div></div>
+          <div class="woofer"><div class="steel-ring"><div class="cone-membrane"><div class="dust-cap"></div></div></div></div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const circleLinks = {
-      2: "https://xat.com/RADIO_CUORE_CRIK_CROK",
-      3: "https://xat.com",
-      4: "https://xat.com",
-      5: "https://xat.com",
-      6: "https://xat.com",
-      7: "https://xat.com",
-      8: "https://xat.com"
-    };
+    let playWidgetOpen = false;
 
-    function togglePlayWidget() {
+    function applyPlayWidgetState(isOpen) {
+      playWidgetOpen = Boolean(isOpen);
       const btn = document.getElementById("circle-1");
       const carousel = document.getElementById("drag-container");
       const widgetBox = document.getElementById("widget-box");
-      if (!btn || !carousel || !widgetBox) return;
 
-      const isOn = btn.classList.toggle("active");
-      const stateText = btn.querySelector(".state-text");
-      if (stateText) {
-        stateText.textContent = isOn ? "ON" : "OFF";
+      if (btn) {
+        btn.classList.toggle("active", playWidgetOpen);
+        const stateText = btn.querySelector(".state-text");
+        if (stateText) {
+          stateText.textContent = playWidgetOpen ? "ON" : "OFF";
+        }
       }
 
-      if (isOn) {
-        carousel.classList.add("hidden-carousel");
-        widgetBox.classList.add("visible");
-      } else {
-        widgetBox.classList.remove("visible");
-        carousel.classList.remove("hidden-carousel");
+      if (carousel) {
+        carousel.classList.toggle("hidden-carousel", playWidgetOpen);
+      }
+
+      if (widgetBox) {
+        widgetBox.classList.toggle("visible", playWidgetOpen);
       }
     }
 
-    function toggleCircleLink(num) {
-      const el = document.getElementById("circle-" + num);
-      if (!el) return;
-      const isActive = el.classList.toggle("active");
-      const stateText = el.querySelector(".state-text");
-      if (stateText) {
-        stateText.textContent = isActive ? "ON" : "OFF";
+    document.addEventListener("DOMContentLoaded", () => {
+      const playBtn = document.getElementById("circle-1");
+      if (playBtn) {
+        playBtn.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+        });
+        playBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          applyPlayWidgetState(!playWidgetOpen);
+        });
       }
-      const url = circleLinks[num];
-      if (url) {
-        window.open(url, "_blank", "noopener,noreferrer");
+
+      const closeWidgetBtn = document.getElementById("close-widget-btn");
+      if (closeWidgetBtn) {
+        closeWidgetBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          applyPlayWidgetState(false);
+        });
       }
-    }
+
+      document.querySelectorAll("#spin-container img").forEach((img) => {
+        let moved = false;
+        let startX = 0;
+        let startY = 0;
+
+        img.addEventListener("pointerdown", (e) => {
+          moved = false;
+          startX = e.clientX;
+          startY = e.clientY;
+        });
+
+        img.addEventListener("pointermove", (e) => {
+          if (Math.abs(e.clientX - startX) > 6 || Math.abs(e.clientY - startY) > 6) {
+            moved = true;
+          }
+        });
+
+        img.addEventListener("click", (e) => {
+          if (moved) return;
+          e.preventDefault();
+          e.stopPropagation();
+          applyPlayWidgetState(!playWidgetOpen);
+        });
+      });
+
+      document.querySelectorAll("#right-panel .circle-toggle[data-link]").forEach((btn) => {
+        btn.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+        });
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const isActive = btn.classList.toggle("active");
+          const stateText = btn.querySelector(".state-text");
+          if (stateText) {
+            stateText.textContent = isActive ? "ON" : "OFF";
+          }
+          const url = btn.getAttribute("data-link");
+          if (url) {
+            window.open(url, "_blank", "noopener,noreferrer");
+          }
+        });
+      });
+    });
 
     (function createGoldEffects() {
       const layer = document.getElementById("particles-layer");
@@ -969,193 +1127,283 @@
       init(0.1);
     }, { passive: true });
 
-    /* Logica portale */
-    const STORAGE_KEY = "vortex_city_rift_nodes";
-    let nodes = [];
-    let activeIdx = -1;
-    let format12h = false;
+    /* Logica Player Natale */
+    const stage = document.getElementById('stage');
+    const audio = document.getElementById('radio');
+    const playBtn = document.getElementById('playBtn');
+    const danceBtn = document.getElementById('danceBtn');
+    const bomBtn = document.getElementById('bomBtn');
+    const core = document.getElementById('core');
+    const imgFront = document.getElementById('imgFront');
+    const imgBack = document.getElementById('imgBack');
+    const trackDisplay = document.getElementById('trackDisplay');
 
-    const vortexStage = document.getElementById("vortex-portal-btn");
-    const vortexCity = document.getElementById("vortex-city");
-    const vortexSub = document.getElementById("vortex-sub");
-    const riftCityLabel = document.getElementById("rift-city-label");
-    const riftCityMeta = document.getElementById("rift-city-meta");
-    const riftFlag = document.getElementById("rift-flag");
-    const riftList = document.getElementById("rift-list");
-    const btnOpenRift = document.getElementById("btn-open-rift");
-    const btnWipeRift = document.getElementById("btn-wipe-rift");
-    const topScanBtn = document.getElementById("top-scan-btn");
-    const riftCycleBtn = document.getElementById("rift-cycle-btn");
-    const clockBtn = document.getElementById("clock-btn");
+    const bellLeft = document.getElementById('bellLeft');
+    const bellRight = document.getElementById('bellRight');
 
-    function updateClock() {
-      const now = new Date();
-      const pad = n => String(n).padStart(2, "0");
-      const d = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
-      let h = now.getHours();
-      let ap = "";
-      if (format12h) {
-        ap = h >= 12 ? " PM" : " AM";
-        h = h % 12 || 12;
-      }
-      const t = `${pad(h)}:${pad(now.getMinutes())}:${pad(now.getSeconds())}${ap}`;
-      clockBtn.textContent = `${d} ${t}`;
+    const canvas = document.getElementById('visualizer');
+    const ctx = canvas.getContext('2d');
+
+    const membranes = document.querySelectorAll('.cone-membrane');
+    const dustCaps = document.querySelectorAll('.dust-cap');
+    const defaultCover = "https://xatimg.com/image/v2qBL5Q8IvGZ.png";
+
+    const fallbackSvgCover = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+        <defs>
+          <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8a001c"/>
+            <stop offset="65%" stop-color="#2b0008"/>
+            <stop offset="100%" stop-color="#090204"/>
+          </radialGradient>
+        </defs>
+        <circle cx="150" cy="150" r="150" fill="url(#bg)"/>
+        <circle cx="150" cy="150" r="132" fill="none" stroke="#ffd700" stroke-width="3" stroke-dasharray="10 6"/>
+        <circle cx="150" cy="150" r="95" fill="none" stroke="#ff0033" stroke-width="2" opacity="0.7"/>
+        <text x="150" y="138" text-anchor="middle" fill="#ffd700" font-family="Arial Black, sans-serif" font-size="30" font-weight="bold">PERFECT</text>
+        <text x="150" y="172" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">CHRISTMAS VIP</text>
+        <text x="150" y="206" text-anchor="middle" font-size="28">🎄🎅🎄</text>
+      </svg>
+    `);
+
+    let validDefaultCover = defaultCover;
+    function applyFallbackCover(imgEl) {
+      validDefaultCover = fallbackSvgCover;
+      imgEl.onerror = null;
+      imgEl.src = fallbackSvgCover;
     }
 
-    function nowStamp() {
-      const now = new Date();
-      const pad = n => String(n).padStart(2, "0");
-      return `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-    }
+    audio.volume = document.getElementById('vol').value;
+    let audioCtx = null;
+    let isDancing = false;
+    let fetchInterval = null;
+    let lastTitle = "";
+    let simPhase = 0;
 
-    function flagMarkup(cc) {
-      const code = String(cc || "").toLowerCase();
-      if (code && code.length === 2) {
-        return `<img class="flag-img" src="https://flagcdn.com/24x18/${code}.png" alt="${code}" onerror="this.style.display='none'">`;
-      }
-      return "";
-    }
+    function playBellChime(pitchOffset = 0) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
 
-    function triggerSurge() {
-      vortexStage.classList.remove("surge");
-      void vortexStage.offsetWidth;
-      vortexStage.classList.add("surge");
-      setTimeout(() => vortexStage.classList.remove("surge"), 900);
-    }
+        const now = audioCtx.currentTime;
+        const freqs = pitchOffset === 0 ? [1318.5, 2637, 3951] : [1568.0, 3136, 4704];
 
-    function focusNode(index) {
-      if (!nodes.length) {
-        activeIdx = -1;
-        vortexCity.textContent = "VARCO CHIUSO";
-        vortexSub.textContent = "IN ATTESA";
-        riftCityLabel.textContent = "NESSUN NODO";
-        riftCityMeta.textContent = "CLICCA";
-        riftFlag.innerHTML = "";
-        renderNodes();
-        return;
-      }
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now);
 
-      activeIdx = ((index % nodes.length) + nodes.length) % nodes.length;
-      const n = nodes[activeIdx];
-      const city = String(n.city || "LOCALITA").toUpperCase();
-      const cc = String(n.countryCode || "IT").toUpperCase();
+          const vol = (0.14 / (idx + 1));
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.3 - idx * 0.25);
 
-      vortexCity.textContent = city;
-      vortexSub.textContent = `${cc} • ${n.time}`;
-      riftCityLabel.textContent = city;
-      riftCityMeta.textContent = `${n.ip || "LOCAL"} // ${n.time}`;
-      riftFlag.innerHTML = flagMarkup(n.countryCode);
-
-      triggerSurge();
-      renderNodes();
-    }
-
-    function renderNodes() {
-      if (!nodes.length) {
-        riftList.innerHTML = `<div class="empty-rift-msg" id="empty-click-scan">Nessuna città agganciata — clicca qui o su APRI VARCO</div>`;
-        const el = document.getElementById("empty-click-scan");
-        if (el) el.addEventListener("click", detectCityRift);
-        return;
-      }
-
-      riftList.innerHTML = nodes.map((item, idx) => {
-        const active = idx === activeIdx ? "active-node" : "";
-        const city = String(item.city || "LOCALITA").toUpperCase();
-        return `
-          <button type="button" class="rift-node-item ${active}" data-idx="${idx}">
-            <span class="rift-node-left">
-              ${flagMarkup(item.countryCode)}
-              <span class="rift-node-city">${city}</span>
-              <span>[${item.ip || "LOCAL"}]</span>
-            </span>
-            <span class="rift-node-time">${item.time}</span>
-          </button>
-        `;
-      }).join("");
-
-      riftList.querySelectorAll(".rift-node-item").forEach(btn => {
-        btn.addEventListener("click", () => {
-          focusNode(Number(btn.getAttribute("data-idx")));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.35);
         });
+      } catch (e) {}
+    }
+
+    function ringChristmasBells(side) {
+      playBellChime(side);
+      const target = side === 0 ? bellLeft : bellRight;
+      target.classList.remove('bell-ringing');
+      void target.offsetWidth;
+      target.classList.add('bell-ringing');
+      setTimeout(() => target.classList.remove('bell-ringing'), 680);
+    }
+
+    function createSnow() {
+      const matrix = document.querySelector('.center-matrix');
+      if (!matrix) return;
+      const symbols = ['❄', '❅', '❆', '•'];
+      setInterval(() => {
+        const flake = document.createElement('div');
+        flake.classList.add('snowflake');
+        flake.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+        flake.style.left = (Math.random() * 94 + 3) + '%';
+        flake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+        const duration = (Math.random() * 3 + 3.5);
+        flake.style.animationDuration = duration + 's';
+        matrix.appendChild(flake);
+        setTimeout(() => flake.remove(), duration * 1000);
+      }, 220);
+    }
+    createSnow();
+
+    function unlockSoundEffects() {
+      if (!audioCtx) {
+        try {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        } catch (e) {}
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function visualizeBass() {
+      requestAnimationFrame(visualizeBass);
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const radius = 135;
+      const bars = 40;
+
+      if (!audio.paused) {
+        simPhase += 0.16;
+        const computedColor = getComputedStyle(document.documentElement).getPropertyValue('--main-color').trim() || '#ff0033';
+        const beat = Math.abs(Math.sin(simPhase));
+        const bassScale = 1 + (beat * (isDancing ? 0.18 : 0.08));
+        const membraneScale = 1 + (beat * (isDancing ? 0.25 : 0.12));
+
+        core.style.transform = `translateY(-48px) scale(${bassScale})`;
+        membranes.forEach(m => m.style.transform = `scale(${membraneScale})`);
+
+        for (let i = 0; i < bars; i++) {
+          const angle = (i / bars) * Math.PI * 2;
+          const wave = Math.abs(Math.sin(simPhase * 1.4 + i * 0.45));
+          const barHeight = (10 + wave * (isDancing ? 48 : 28)) * (0.7 + beat * 0.4);
+          const x1 = cx + Math.cos(angle) * radius;
+          const y1 = cy + Math.sin(angle) * radius;
+          const x2 = cx + Math.cos(angle) * (radius + barHeight);
+          const y2 = cy + Math.sin(angle) * (radius + barHeight);
+
+          ctx.strokeStyle = i % 2 === 0 ? computedColor : '#ffd700';
+          ctx.lineWidth = 4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+      } else {
+        core.style.transform = 'translateY(-48px) scale(1)';
+        membranes.forEach(m => m.style.transform = 'scale(1)');
+      }
+    }
+
+    function togglePlay() {
+      unlockSoundEffects();
+      if (audio.paused) {
+        audio.play().then(() => {
+          playBtn.innerText = '⏸';
+          playBtn.classList.add('btn-active');
+          stage.classList.add('is-playing');
+          dustCaps.forEach(cap => cap.classList.add('ripple-fx'));
+          fetchTrackInfo();
+          if (!fetchInterval) fetchInterval = setInterval(fetchTrackInfo, 15000);
+        }).catch(() => {
+          trackDisplay.innerText = "🎄⚠️ STREAM IN AVVIO O BLOCCATO DAL BROWSER - RIPROVA PLAY! 🎅";
+        });
+      } else {
+        audio.pause();
+        playBtn.innerText = '▶';
+        playBtn.classList.remove('btn-active');
+        stage.classList.remove('is-playing');
+        dustCaps.forEach(cap => cap.classList.remove('ripple-fx'));
+        if (fetchInterval) {
+          clearInterval(fetchInterval);
+          fetchInterval = null;
+        }
+        trackDisplay.innerText = "🎄❄️ IN PAUSA - PREMI PLAY PER RIPRENDERE PERFECT RADIO! ❄️🎅";
+      }
+    }
+
+    function stopAudio() {
+      audio.pause();
+      audio.currentTime = 0;
+      playBtn.innerText = '▶';
+      playBtn.classList.remove('btn-active');
+      stage.classList.remove('is-playing');
+      dustCaps.forEach(cap => cap.classList.remove('ripple-fx'));
+      if (fetchInterval) {
+        clearInterval(fetchInterval);
+        fetchInterval = null;
+      }
+      trackDisplay.innerText = "🎄❄️ FERMATO - BUON NATALE E BUONE FESTE! ❄️🎅";
+    }
+
+    function updateVolume(val) {
+      audio.volume = parseFloat(val);
+    }
+
+    function toggleDance() {
+      unlockSoundEffects();
+      isDancing = !isDancing;
+      danceBtn.classList.toggle('btn-active', isDancing);
+      core.classList.toggle('dancing-fx', isDancing);
+      stage.classList.toggle('is-dancing', isDancing);
+    }
+
+    const christmasPalette = ['#ff0033', '#ffd700', '#00e640', '#00d8ff', '#ff2a85'];
+    let colorIdx = 0;
+    function bomColori() {
+      colorIdx = (colorIdx + 1) % christmasPalette.length;
+      const nextColor = christmasPalette[colorIdx];
+      document.documentElement.style.setProperty('--main-color', nextColor);
+      bomBtn.classList.add('btn-active');
+      setTimeout(() => bomBtn.classList.remove('btn-active'), 350);
+    }
+
+    function setCovers(url) {
+      const finalUrl = url || validDefaultCover;
+      imgFront.src = finalUrl;
+      imgBack.src = finalUrl;
+    }
+
+    function fetchTrackInfo() {
+      const statsUrl = "https://stm2.srvif.com:7198/stats?sid=1&json=1";
+      $.ajax({
+        url: statsUrl,
+        dataType: "jsonp",
+        timeout: 4000,
+        success: function(data) {
+          if (data && data.songtitle) {
+            const title = String(data.songtitle).trim();
+            if (title && title !== lastTitle) {
+              lastTitle = title;
+              trackDisplay.innerText = "🎄🎶 IN ONDA: " + title.toUpperCase() + " ❄️🎅";
+              fetchCoverArt(title);
+            }
+          }
+        },
+        error: function() {
+          if (!lastTitle) {
+            trackDisplay.innerText = "🎄🎶 PERFECT RADIO - BUON NATALE SU STM2.SRVIF.COM:7198 ❄️🎅";
+          }
+        }
       });
     }
 
-    function persistNodes() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(nodes));
-      } catch (_) {}
-    }
-
-    function restoreNodes() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        nodes = Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
-        nodes = [];
-      }
-      focusNode(nodes.length ? 0 : -1);
-    }
-
-    async function detectCityRift() {
-      vortexCity.textContent = "APERTURA...";
-      vortexSub.textContent = "SONDA ATTIVA";
-      triggerSurge();
-
-      let city = "TORINO";
-      let countryCode = "it";
-      let ip = "LOCAL";
-
-      try {
-        const r = await fetch("https://ipapi.co/json/", { cache: "no-store" });
-        if (r.ok) {
-          const j = await r.json();
-          if (j && j.city) city = String(j.city);
-          if (j && j.country_code) countryCode = String(j.country_code).toLowerCase();
-          if (j && j.ip) ip = String(j.ip);
+    function fetchCoverArt(songTitle) {
+      const cleanQuery = encodeURIComponent(songTitle.replace(/[-_]+/g, " ").trim());
+      if (!cleanQuery) return;
+      $.ajax({
+        url: `https://itunes.apple.com/search?term=${cleanQuery}&media=music&limit=1`,
+        dataType: "jsonp",
+        timeout: 4000,
+        success: function(res) {
+          if (res && res.results && res.results.length > 0 && res.results[0].artworkUrl100) {
+            const hiRes = res.results[0].artworkUrl100.replace("100x100bb", "400x400bb");
+            setCovers(hiRes);
+          } else {
+            setCovers(validDefaultCover);
+          }
+        },
+        error: function() {
+          setCovers(validDefaultCover);
         }
-      } catch (_) {}
-
-      const entry = {
-        city,
-        countryCode,
-        ip,
-        time: nowStamp()
-      };
-
-      nodes = [entry, ...nodes].slice(0, 25);
-      persistNodes();
-      focusNode(0);
+      });
     }
 
-    function wipeNodes() {
-      nodes = [];
-      activeIdx = -1;
-      persistNodes();
-      focusNode(-1);
-    }
-
-    vortexStage.addEventListener("click", detectCityRift);
-    btnOpenRift.addEventListener("click", detectCityRift);
-    topScanBtn.addEventListener("click", detectCityRift);
-    btnWipeRift.addEventListener("click", wipeNodes);
-
-    riftCycleBtn.addEventListener("click", () => {
-      if (!nodes.length) {
-        detectCityRift();
-      } else {
-        focusNode(activeIdx + 1);
-      }
-    });
-
-    clockBtn.addEventListener("click", () => {
-      format12h = !format12h;
-      updateClock();
-    });
-
-    setInterval(updateClock, 1000);
-    updateClock();
-    restoreNodes();
+    visualizeBass();
   </script>
 
 </body>
