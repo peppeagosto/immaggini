@@ -44,11 +44,11 @@
     }
 
     /* =========================================================
-       COMANDI IN ALTO: PLAY A SINISTRA, EQ LUNGO SENZA BOX, SLIDER A DESTRA
+       COMANDI IN ALTO: ABBASSATI E CON SLIDER POCHISSIMO PIU ALTO DI PLAY
        ========================================================= */
     #top-controls {
       position: fixed;
-      top: 14px;
+      top: 56px;
       left: 18px;
       right: 18px;
       display: flex;
@@ -106,6 +106,7 @@
     .top-volume-box {
       pointer-events: auto;
       flex-shrink: 0;
+      transform: translateY(-6px);
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -204,7 +205,7 @@
 
     #left-panel {
       position: fixed;
-      top: 76px;
+      top: 118px;
       left: 20px;
       z-index: 200;
     }
@@ -719,7 +720,7 @@
 </head>
 <body>
 
-  <!-- COMANDI IN ALTO: PLAY A SINISTRA, EQ LUNGO SENZA BOX, SLIDER VOLUME A DESTRA -->
+  <!-- COMANDI IN ALTO: ABBASSATI E CON SLIDER POCHISSIMO PIU ALTO DI PLAY -->
   <div id="top-controls">
     <button type="button" id="topPlayBtn" class="top-play-btn" title="Play / Pausa">▶</button>
 
