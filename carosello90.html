@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -24,6 +25,7 @@
       width: 100%;
       overflow: hidden;
       touch-action: none;
+      pointer-events: auto;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
@@ -151,6 +153,8 @@
       justify-content: center;
       align-items: center;
       transform-style: preserve-3d;
+      pointer-events: auto;
+      cursor: pointer;
       z-index: 5;
     }
 
@@ -164,6 +168,7 @@
       height: 220px;
       transform-style: preserve-3d;
       transform: rotateX(-18deg);
+      pointer-events: auto;
     }
 
     #spin-container img {
@@ -177,6 +182,7 @@
       border: 1.5px solid rgba(255, 240, 153, 0.75);
       backface-visibility: visible;
       transform-style: preserve-3d;
+      pointer-events: auto;
       cursor: pointer;
       transition: all 0.5s ease;
       -webkit-box-reflect: below 10px linear-gradient(transparent, transparent 60%, rgba(250, 210, 1, 0.22));
@@ -254,6 +260,7 @@
       width: 95%;
       max-width: 1100px;
       white-space: nowrap;
+      pointer-events: none;
       z-index: 10;
     }
 
@@ -261,6 +268,7 @@
     #widget-box {
       display: none;
       position: relative;
+      pointer-events: auto;
       z-index: 50;
       width: 920px;
       max-width: calc(100vw - 110px);
@@ -968,30 +976,14 @@
         });
       }
 
-      document.querySelectorAll("#spin-container img").forEach((img) => {
-        let moved = false;
-        let startX = 0;
-        let startY = 0;
-
-        img.addEventListener("pointerdown", (e) => {
-          moved = false;
-          startX = e.clientX;
-          startY = e.clientY;
-        });
-
-        img.addEventListener("pointermove", (e) => {
-          if (Math.abs(e.clientX - startX) > 6 || Math.abs(e.clientY - startY) > 6) {
-            moved = true;
-          }
-        });
-
-        img.addEventListener("click", (e) => {
-          if (moved) return;
-          e.preventDefault();
-          e.stopPropagation();
-          applyPlayWidgetState(!playWidgetOpen);
-        });
-      });
+      // Ascoltatore in cattura: se il widget e' chiuso e clicchi sul carosello o sulle foto, si apre subito
+      document.addEventListener("click", (e) => {
+        if (playWidgetOpen) return;
+        if (e.target.closest("#right-panel .circle-toggle[data-link]")) return;
+        if (e.target.closest("#drag-container") || e.target.closest("#spin-container") || e.target.tagName === "IMG") {
+          applyPlayWidgetState(true);
+        }
+      }, true);
 
       document.querySelectorAll("#right-panel .circle-toggle[data-link]").forEach((btn) => {
         btn.addEventListener("pointerdown", (e) => {
