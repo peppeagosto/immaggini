@@ -36,7 +36,7 @@
         radial-gradient(circle at 50% 45%, rgba(255, 240, 153, 0.18) 0%, rgba(212, 155, 0, 0.10) 36%, rgba(110, 72, 0, 0.06) 62%, #070501 90%);
       background-color: #070501;
       perspective: 2200px;
-      perspective-origin: 50% 38%;
+      perspective-origin: 50% 42%;
       transform-style: preserve-3d;
     }
 
@@ -155,17 +155,27 @@
         0 0 32px rgba(250, 210, 1, 0.75);
     }
 
+    /* 1. CAROSELLO ABBASSATO LEGGERMENTE + 2. ROTAZIONE LIBERA */
     #drag-container {
       position: relative;
       width: 100%;
       height: 100%;
+      padding-top: 55px;
       display: flex;
       justify-content: center;
       align-items: center;
       transform-style: preserve-3d;
+      transform: rotateX(15deg) rotateY(0deg);
       pointer-events: auto;
-      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
       z-index: 5;
+    }
+
+    #drag-container:active {
+      cursor: grabbing;
     }
 
     #drag-container.hidden-carousel {
@@ -181,6 +191,7 @@
       pointer-events: auto;
     }
 
+    /* 3. ZOOM FLUIDO QUANDO TI AVVICINI A UNA FOTO */
     #spin-container img {
       position: absolute;
       left: 0;
@@ -192,9 +203,12 @@
       border: 1.5px solid rgba(255, 240, 153, 0.75);
       backface-visibility: visible;
       transform-style: preserve-3d;
+      transform: var(--base-transform, rotateY(0deg) translateZ(340px));
       pointer-events: auto;
+      user-select: none;
+      -webkit-user-drag: none;
       cursor: pointer;
-      transition: all 0.5s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
       -webkit-box-reflect: below 10px linear-gradient(transparent, transparent 60%, rgba(250, 210, 1, 0.22));
       box-shadow:
         0 0 16px 4px var(--gold-glow),
@@ -224,8 +238,10 @@
       animation-delay: 3s;
     }
 
-    #spin-container img:hover {
-      transform: scale(1.35) translateZ(130px);
+    #spin-container img:hover,
+    #spin-container img.zoomed-photo {
+      transform: var(--base-transform) translateZ(110px) scale(1.38) !important;
+      transition-delay: 0s !important;
       border-color: #ffffff;
       box-shadow:
         0 0 30px 10px #fff8cc,
@@ -239,7 +255,7 @@
       position: absolute;
       width: 1000px;
       height: 1000px;
-      top: 52%;
+      top: 56%;
       left: 50%;
       transform: translate(-50%, -50%) rotateX(90deg);
       background: radial-gradient(
@@ -922,18 +938,18 @@
 
   <div id="drag-container">
     <div id="spin-container">
-      <img src="https://xatimg.com/image/nKOr1Q7Xb7DZ.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
-      <img src="https://xatimg.com/image/IrQLWJMrQCvp.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
-      <img src="https://xatimg.com/image/M22ZpiAutWz7.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
-      <img src="https://xatimg.com/image/DI38GC7Q4Oq1.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
-      <img src="https://xatimg.com/image/SSuYDvSYC52k.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
-      <img src="https://xatimg.com/image/O5kqCiVsbPgD.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
-      <img src="https://xatimg.com/image/d1o5eebviD0t.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
-      <img src="https://xatimg.com/image/2RPFCg33Rg3G.png?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
-      <img src="https://xatimg.com/image/7x1MQuJUC4eu.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
-      <img src="https://xatimg.com/image/1IHZ20NFG85l.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
-      <img src="https://xatimg.com/image/AqHwsR0JUHEF.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
-      <img src="https://xatimg.com/image/Lp0QoVYgSaFR.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/nKOr1Q7Xb7DZ.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/IrQLWJMrQCvp.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/M22ZpiAutWz7.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/DI38GC7Q4Oq1.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/SSuYDvSYC52k.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/O5kqCiVsbPgD.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/d1o5eebviD0t.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/2RPFCg33Rg3G.png?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/7x1MQuJUC4eu.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/1IHZ20NFG85l.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/AqHwsR0JUHEF.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/Lp0QoVYgSaFR.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="" />
 
       <div class="carousel-center-title">EL DIABLO</div>
     </div>
@@ -1231,17 +1247,27 @@
 
     let tX = 0, tY = -15;
     let desX = 0, desY = 0;
+    let isDragging = false;
+
+    function applyDragTransform() {
+      odrag.style.transform = `rotateX(${-tY}deg) rotateY(${tX}deg)`;
+    }
 
     function init(delayTime = 0) {
       const angleStep = 360 / aEle.length;
       aEle.forEach((el, i) => {
-        el.style.transform = `rotateY(${i * angleStep}deg) translateZ(${radius}px)`;
-        el.style.transition = "all 1.1s ease-out";
-        el.style.transitionDelay = (delayTime + i * 0.09) + "s";
+        const baseTransform = `rotateY(${i * angleStep}deg) translateZ(${radius}px)`;
+        el.style.setProperty("--base-transform", baseTransform);
+        el.style.transitionDelay = (delayTime + i * 0.06) + "s";
       });
+      setTimeout(() => {
+        aEle.forEach((el) => {
+          el.style.transitionDelay = "0s";
+        });
+      }, (delayTime + aEle.length * 0.06 + 0.4) * 1000);
     }
 
-    setTimeout(() => init(0.4), 100);
+    setTimeout(() => init(0.2), 100);
 
     if (autoRotate) {
       const dir = rotateSpeed > 0 ? "spin" : "spinRevert";
@@ -1249,37 +1275,64 @@
       ospin.style.animation = `${dir} ${speed}s infinite linear`;
     }
 
+    // Zoom su foto al passaggio mouse o tocco diretto
+    aEle.forEach((img) => {
+      img.addEventListener("pointerenter", () => {
+        if (!isDragging) {
+          ospin.style.animationPlayState = "paused";
+          img.classList.add("zoomed-photo");
+        }
+      });
+      img.addEventListener("pointerleave", () => {
+        img.classList.remove("zoomed-photo");
+        if (autoRotate && !isDragging) {
+          ospin.style.animationPlayState = "running";
+        }
+      });
+    });
+
+    // Rotazione libera in ogni direzione con mouse o touch
     document.addEventListener("pointerdown", (e) => {
       if (e.target.closest("#right-panel") || e.target.closest("#left-panel") || e.target.closest("#widget-box") || e.target.closest("#module-drawer")) return;
 
+      isDragging = true;
       clearInterval(odrag.timer);
-      let sX = e.clientX, sY = e.clientY;
+      ospin.style.animationPlayState = "paused";
 
-      function onPointerMove(e) {
-        const nX = e.clientX, nY = e.clientY;
+      let sX = e.clientX, sY = e.clientY;
+      desX = 0;
+      desY = 0;
+
+      function onPointerMove(ev) {
+        const nX = ev.clientX, nY = ev.clientY;
         desX = nX - sX;
         desY = nY - sY;
-        tX += desX * 0.28;
-        tY += desY * 0.14;
-        odrag.style.transform = `rotateX(${-tY}deg) rotateY(${tX}deg)`;
+        tX += desX * 0.35;
+        tY += desY * 0.35;
+        applyDragTransform();
         sX = nX;
         sY = nY;
       }
 
       function onPointerUp() {
-        odrag.timer = setInterval(() => {
-          desX *= 0.93;
-          desY *= 0.93;
-          tX += desX * 0.28;
-          tY += desY * 0.14;
-          odrag.style.transform = `rotateX(${-tY}deg) rotateY(${tX}deg)`;
-
-          if (Math.abs(desX) < 0.7 && Math.abs(desY) < 0.7) {
-            clearInterval(odrag.timer);
-          }
-        }, 16);
+        isDragging = false;
         document.removeEventListener("pointermove", onPointerMove);
         document.removeEventListener("pointerup", onPointerUp);
+
+        odrag.timer = setInterval(() => {
+          desX *= 0.94;
+          desY *= 0.94;
+          tX += desX * 0.35;
+          tY += desY * 0.35;
+          applyDragTransform();
+
+          if (Math.abs(desX) < 0.3 && Math.abs(desY) < 0.3) {
+            clearInterval(odrag.timer);
+            if (autoRotate) {
+              ospin.style.animationPlayState = "running";
+            }
+          }
+        }, 16);
       }
 
       document.addEventListener("pointermove", onPointerMove);
@@ -1289,7 +1342,7 @@
     document.addEventListener("wheel", (e) => {
       const newRadius = radius + (e.deltaY > 0 ? -25 : 25);
       radius = Math.max(220, Math.min(480, newRadius));
-      init(0.1);
+      init(0);
     }, { passive: true });
 
     const stage = document.getElementById('stage');
@@ -1742,7 +1795,7 @@
       desX = 0;
       desY = 0;
       clearInterval(odrag.timer);
-      odrag.style.transform = "rotateX(0deg) rotateY(0deg)";
+      applyDragTransform();
       radius = 340;
       init(0);
 
