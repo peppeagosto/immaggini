@@ -59,30 +59,28 @@
        ========================================================= */
     #top-controls {
       position: fixed;
-      top: 56px;
-      left: 20px;
-      right: 20px;
+      top: 14px;
+      left: 16px;
+      right: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       z-index: 950;
-      isolation: isolate;
       pointer-events: none;
     }
 
     .top-play-btn {
       pointer-events: auto;
       flex-shrink: 0;
-      transform: translateY(6px);
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: 2px solid var(--top-gold);
       background: radial-gradient(circle at 30% 25%, rgba(255, 240, 153, 0.25), rgba(14, 12, 18, 0.94) 72%);
       color: var(--top-gold);
       font-family: 'Orbitron', sans-serif;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
       cursor: pointer;
       display: inline-flex;
@@ -93,7 +91,7 @@
     }
 
     .top-play-btn:hover {
-      transform: translateY(6px) scale(1.07);
+      transform: scale(1.07);
       box-shadow: 0 0 24px rgba(255, 215, 0, 0.75);
     }
 
@@ -108,8 +106,8 @@
       flex: 1;
       width: 100%;
       min-width: 0;
-      margin: 0 28px;
-      height: 42px;
+      margin: 0 18px;
+      height: 38px;
       display: block;
       background: transparent;
       border: none;
@@ -119,10 +117,9 @@
     #topVolumeSlider {
       pointer-events: auto;
       flex-shrink: 0;
-      transform: translateY(8px);
       -webkit-appearance: none;
       appearance: none;
-      width: 126px;
+      width: 115px;
       height: 8px;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--top-cyan) 0%, var(--main-color) 100%);
@@ -201,43 +198,45 @@
 
     #left-panel {
       position: fixed;
-      top: 118px;
-      left: 20px;
+      top: 70px;
+      left: 16px;
       z-index: 200;
       pointer-events: none;
     }
 
     #right-panel {
       position: fixed;
-      top: 118px;
-      right: 18px;
+      top: 66px;
+      right: 14px;
+      bottom: 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 5px;
       z-index: 960;
-      isolation: isolate;
       pointer-events: auto;
     }
 
     .circle-toggle {
       position: relative;
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 1;
       border-radius: 50%;
       border: 2px solid var(--top-gold);
       background: radial-gradient(circle at 30% 25%, rgba(255, 240, 153, 0.24), rgba(145, 102, 0, 0.30) 58%, rgba(16, 11, 2, 0.96) 100%);
       color: var(--top-gold);
       font-family: 'Orbitron', sans-serif;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 1px;
       transition: all 0.25s ease;
       box-shadow:
         0 4px 12px rgba(0, 0, 0, 0.8),
@@ -247,14 +246,31 @@
       touch-action: manipulation;
     }
 
+    @media (max-height: 460px) {
+      #right-panel {
+        flex-direction: row;
+        top: auto;
+        bottom: 48px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        gap: 6px;
+      }
+      .circle-toggle {
+        width: 38px;
+        height: 38px;
+        font-size: 8px;
+      }
+    }
+
     .circle-toggle span {
       pointer-events: none;
     }
 
     .circle-toggle .state-text {
-      font-size: 7.5px;
+      font-size: 7px;
       opacity: 0.9;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .circle-toggle.active {
@@ -276,19 +292,19 @@
     }
 
     /* =========================================================
-       CAROSELLO 3D CENTRATO (SENZA LASTRA 3D CHE TAGLIA QUANDO ABBASSI)
+       CAROSELLO 3D PURO (PRESERVE-3D SENZA GENITORI CHE LO APPIATTISCONO)
        ========================================================= */
     #drag-container {
       position: fixed;
       inset: 0;
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
       perspective: 1400px;
       perspective-origin: 50% 50%;
-      isolation: isolate;
+      transform-style: preserve-3d;
       pointer-events: auto;
       touch-action: none;
       cursor: grab;
@@ -303,21 +319,10 @@
       display: none !important;
     }
 
-    #carousel-stage {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      transform-style: preserve-3d;
-      pointer-events: auto;
-    }
-
     #spin-container {
       position: relative;
-      width: 130px;
-      height: 185px;
+      width: 126px;
+      height: 178px;
       transform-style: preserve-3d;
       transform-origin: center center;
       transform: rotateX(-12deg) rotateY(0deg);
@@ -339,7 +344,7 @@
       pointer-events: auto;
       -webkit-user-drag: none;
       cursor: pointer;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
       -webkit-box-reflect: below 8px linear-gradient(transparent, transparent 62%, rgba(250, 210, 1, 0.22));
       box-shadow:
         0 0 14px 3px var(--gold-glow),
@@ -376,7 +381,7 @@
 
     #spin-container img:hover,
     #spin-container img.zoomed-photo {
-      transform: var(--base-transform) translateZ(85px) scale(1.34) !important;
+      transform: var(--base-transform) translateZ(80px) scale(1.32) !important;
       transition-delay: 0s !important;
       border-color: var(--top-cyan);
       box-shadow:
@@ -412,9 +417,9 @@
       left: 50%;
       transform: translate(-50%, -50%);
       font-family: 'Orbitron', sans-serif;
-      font-size: 2.35rem;
+      font-size: 2.15rem;
       font-weight: 900;
-      letter-spacing: 6px;
+      letter-spacing: 5px;
       text-transform: uppercase;
       white-space: nowrap;
       background: linear-gradient(180deg, #ffffff 0%, var(--top-gold) 45%, var(--main-color) 100%);
@@ -444,11 +449,11 @@
       display: none;
       position: relative;
       z-index: 60;
-      margin-top: 24px;
+      margin-top: 16px;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 14px;
       font-family: 'Orbitron', sans-serif;
       pointer-events: auto;
     }
@@ -458,8 +463,8 @@
     }
 
     .nvidia-skin {
-      width: 380px;
-      height: 380px;
+      width: min(340px, 58vh);
+      height: min(340px, 58vh);
       background: #000;
       border-radius: 50%;
       position: relative;
@@ -503,7 +508,7 @@
     .track-scroller-box {
       width: 390px;
       max-width: calc(100vw - 130px);
-      height: 34px;
+      height: 32px;
       overflow: hidden;
       background: rgba(10, 10, 16, 0.92);
       border: 1.5px solid var(--top-cyan);
@@ -529,7 +534,7 @@
 
     #bottom-track-bar {
       position: fixed;
-      bottom: 10px;
+      bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 900;
@@ -558,7 +563,7 @@
       transform: translate(-50%, -50%);
       width: 720px;
       max-width: calc(100vw - 110px);
-      max-height: 90vh;
+      max-height: 86vh;
       overflow-y: auto;
       background: linear-gradient(180deg, #12070b 0%, #090c14 100%);
       border: 2px solid var(--top-gold);
@@ -566,7 +571,6 @@
       padding: 16px;
       color: #ffffff;
       z-index: 980;
-      isolation: isolate;
       box-shadow: 0 0 35px rgba(0,0,0,0.95), 0 0 20px var(--main-color);
       font-family: 'Orbitron', sans-serif;
       font-size: 12px;
@@ -758,7 +762,7 @@
   <div id="top-controls">
     <button type="button" id="topPlayBtn" class="top-play-btn" title="Play / Pausa">▶</button>
 
-    <canvas id="topEqCanvas" width="760" height="42" title="Equalizer Audio Reale"></canvas>
+    <canvas id="topEqCanvas" width="760" height="38" title="Equalizer Audio Reale"></canvas>
 
     <input type="range" id="topVolumeSlider" min="0" max="1" step="0.01" value="0.5" title="Volume" aria-label="Volume" />
   </div>
@@ -804,23 +808,21 @@
 
   <!-- CAROSELLO 3D CENTRATO (12 FOTO DI DEFAULT -> 12 COVER QUANDO C'È IL BRANO) -->
   <div id="drag-container">
-    <div id="carousel-stage">
-      <div id="spin-container">
-        <img draggable="false" src="https://xatimg.com/image/BJjMQ4WfoclH.png" alt="" />
-        <img draggable="false" src="https://xatimg.com/image/AGR7CnahLbqc.png" alt="" />
-        <img draggable="false" src="https://xatimg.com/image/8p6AVFJrZ5jt.png" alt="" />
-        <img draggable="false" src="https://xatimg.com/image/mFT4p8S2ZY0H.png" alt="" />
-        <img draggable="false" src="https://xatimg.com/image/YESkP092Yskg.png" alt="" />
-        <img draggable="false" src="https://xatimg.com/image/O3q5iTK6BIPa.png" alt="" />
-        <img draggable="false" src="https://xatimg.com/image/SQjdHSiPec5V.png" alt="" />
-        <img draggable="false" src="https://xatimg.com/image/Vp52Xx1KR3bY.png" alt="" />
-        <img draggable="false" src="https://xatimg.com/image/CjLbEOOJTRkH.png" alt="" />
-        <img draggable="false" src="https://xatimg.com/image/DRIReI1ZWnfU.png" alt="" />
-        <img draggable="false" src="https://xatimg.com/image/vZ3Cvgx9VSiC.png" alt="" />
-        <img draggable="false" src="https://xatimg.com/image/AavfmugLflG1.png" alt="" />
+    <div id="spin-container">
+      <img draggable="false" src="https://xatimg.com/image/BJjMQ4WfoclH.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/AGR7CnahLbqc.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/8p6AVFJrZ5jt.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/mFT4p8S2ZY0H.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/YESkP092Yskg.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/O3q5iTK6BIPa.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/SQjdHSiPec5V.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/Vp52Xx1KR3bY.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/CjLbEOOJTRkH.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/DRIReI1ZWnfU.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/vZ3Cvgx9VSiC.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/AavfmugLflG1.png" alt="" />
 
-        <div class="carousel-center-title">EL DIABLO</div>
-      </div>
+      <div class="carousel-center-title">EL DIABLO</div>
     </div>
   </div>
 
@@ -1016,7 +1018,6 @@
       const fixBtn = document.getElementById("circle-8");
       const rightPanel = document.getElementById("right-panel");
       const dragContainer = document.getElementById("drag-container");
-      const carouselStage = document.getElementById("carousel-stage");
       const spinContainer = document.getElementById("spin-container");
       const nvidiaWrap = document.getElementById("nvidia-widget-wrap");
       const bottomTrackBar = document.getElementById("bottom-track-bar");
@@ -1062,7 +1063,7 @@
       function syncEqCanvasResolution() {
         const rect = eqCanvas.getBoundingClientRect();
         const targetW = Math.max(140, Math.round(rect.width));
-        const targetH = Math.max(30, Math.round(rect.height));
+        const targetH = Math.max(28, Math.round(rect.height));
         if (eqCanvas.width !== targetW || eqCanvas.height !== targetH) {
           eqCanvas.width = targetW;
           eqCanvas.height = targetH;
@@ -1183,9 +1184,9 @@
       }
 
       /* =========================================================
-         CAROSELLO 3D ADATTIVO ALL'ALTEZZA DELL'IFRAME
+         CAROSELLO 3D PURO ADATTIVO (SENZA ROMPERE PRESERVE-3D)
          ========================================================= */
-      let radius = 275;
+      let radius = 265;
 
       function getCarouselImgs() {
         return Array.from(spinContainer.querySelectorAll("img"));
@@ -1194,12 +1195,15 @@
       function layoutCarousel() {
         const vw = window.innerWidth || 750;
         const vh = window.innerHeight || 600;
-        const minSide = Math.min(vw, vh);
+        const ratio = Math.max(0.55, Math.min(1, Math.min(vw / 680, vh / 460)));
 
-        // Adatta raggio e scala così anche abbassando la finestra non si taglia mai
-        radius = Math.max(155, Math.min(275, Math.round(minSide * 0.42)));
-        const stageScale = Math.max(0.62, Math.min(1, vh / 560));
-        carouselStage.style.transform = `scale(${stageScale})`;
+        // Ridimensiona direttamente card e raggio: preserva al 100% preserve-3d!
+        const cardW = Math.round(126 * ratio);
+        const cardH = Math.round(178 * ratio);
+        radius = Math.round(265 * ratio);
+
+        spinContainer.style.width = cardW + "px";
+        spinContainer.style.height = cardH + "px";
 
         const imgs = getCarouselImgs();
         const total = imgs.length;
