@@ -39,7 +39,7 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      touch-action: manipulation;
+      touch-action: none;
       pointer-events: auto;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
@@ -276,7 +276,7 @@
     }
 
     /* =========================================================
-       CAROSELLO 3D CENTRATO (ISOLATO IN UN PROPRIO CONTESTO 3D)
+       CAROSELLO 3D CENTRATO (ROTAZIONE LIBERA 360° ORIZZONTALE E VERTICALE)
        ========================================================= */
     #drag-container {
       position: fixed;
@@ -310,7 +310,6 @@
       transform-origin: center center;
       transform: rotateX(-12deg) rotateY(0deg);
       pointer-events: auto;
-      will-change: transform;
     }
 
     #spin-container img {
@@ -325,7 +324,6 @@
       border: 1.5px solid var(--top-gold);
       backface-visibility: visible;
       transform-style: preserve-3d;
-      transform: var(--base-transform, rotateY(0deg) translateZ(275px));
       pointer-events: auto;
       -webkit-user-drag: none;
       cursor: pointer;
@@ -1184,7 +1182,9 @@
         const total = imgs.length;
         imgs.forEach((img, idx) => {
           const angle = (360 / total) * idx;
-          img.style.setProperty("--base-transform", `rotateY(${angle}deg) translateZ(${radius}px)`);
+          const baseTf = `rotateY(${angle}deg) translateZ(${radius}px)`;
+          img.style.setProperty("--base-transform", baseTf);
+          img.style.transform = baseTf;
         });
       }
 
@@ -1561,19 +1561,20 @@
       });
 
       /* =========================================================
-         ROTAZIONE FLUIDA, DRAG & HOVER (COMPATIBILE CON IFRAME XAT)
+         ROTAZIONE LIBERA 360° (ORIZZONTALE + VERTICALE SOPRA/SOTTO)
          ========================================================= */
       let rotX = -12;
       let rotY = 0;
       let velX = 0;
       let velY = 0;
-      const autoSpinDegPerSec = 10;
+      const autoSpinDegPerSec = 11;
       let isDragging = false;
-      let isHoveringPhoto = false;
+      let activePointerId = null;
       let startX = 0;
       let startY = 0;
       let movedDistance = 0;
       let lastTickTime = Date.now();
+      let pauseUntil = 0;
 
       function applyCarouselTransform() {
         spinContainer.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
@@ -1589,12 +1590,12 @@
         if (!isDragging) {
           if (Math.abs(velX) > 0.02 || Math.abs(velY) > 0.02) {
             rotY = (rotY + velX * (dt * 60)) % 360;
-            rotX = Math.max(-45, Math.min(25, rotX + velY * (dt * 60)));
-            const damping = Math.pow(0.92, dt * 60);
+            rotX = (rotX + velY * (dt * 60)) % 360;
+            const damping = Math.pow(0.93, dt * 60);
             velX *= damping;
             velY *= damping;
             applyCarouselTransform();
-          } else if (!isHoveringPhoto) {
+          } else if (now > pauseUntil) {
             rotY = (rotY + autoSpinDegPerSec * dt) % 360;
             applyCarouselTransform();
           }
@@ -1608,24 +1609,28 @@
       setInterval(stepCarousel, 16);
 
       getCarouselImgs().forEach((img) => {
-        img.addEventListener("mouseenter", () => {
-          isHoveringPhoto = true;
-        });
-        img.addEventListener("mouseleave", () => {
-          isHoveringPhoto = false;
+        img.addEventListener("pointermove", () => {
+          if (!isDragging) {
+            pauseUntil = Date.now() + 900;
+          }
         });
       });
 
       dragContainer.addEventListener("pointerdown", (e) => {
         isDragging = true;
+        activePointerId = e.pointerId;
+        pauseUntil = 0;
         velX = 0;
         velY = 0;
         startX = e.clientX;
         startY = e.clientY;
         movedDistance = 0;
+        try {
+          dragContainer.setPointerCapture(e.pointerId);
+        } catch (err) {}
       });
 
-      window.addEventListener("pointermove", (e) => {
+      dragContainer.addEventListener("pointermove", (e) => {
         if (!isDragging) return;
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
@@ -1633,15 +1638,16 @@
         startX = e.clientX;
         startY = e.clientY;
 
-        velX = Math.max(-4.5, Math.min(4.5, dx * 0.25));
-        velY = Math.max(-3.0, Math.min(3.0, -dy * 0.25));
+        velX = Math.max(-6.5, Math.min(6.5, dx * 0.35));
+        velY = Math.max(-6.5, Math.min(6.5, -dy * 0.35));
         rotY = (rotY + velX) % 360;
-        rotX = Math.max(-45, Math.min(25, rotX + velY));
+        rotX = (rotX + velY) % 360;
         applyCarouselTransform();
       });
 
-      window.addEventListener("pointerup", (e) => {
-        if (isDragging && movedDistance < 6 && e.target.tagName === "IMG") {
+      function endCarouselDrag(e) {
+        if (!isDragging) return;
+        if (movedDistance < 6 && e && e.target && e.target.tagName === "IMG") {
           const alreadyZoomed = e.target.classList.contains("zoomed-photo");
           getCarouselImgs().forEach((i) => i.classList.remove("zoomed-photo"));
           if (!alreadyZoomed) {
@@ -1649,7 +1655,17 @@
           }
         }
         isDragging = false;
-      });
+        if (activePointerId !== null) {
+          try {
+            dragContainer.releasePointerCapture(activePointerId);
+          } catch (err) {}
+          activePointerId = null;
+        }
+      }
+
+      dragContainer.addEventListener("pointerup", endCarouselDrag);
+      dragContainer.addEventListener("pointercancel", endCarouselDrag);
+      window.addEventListener("pointerup", endCarouselDrag);
 
       /* =========================================================
          BOTTONE FOTO (CIRCLE 1) & PARTICELLE
@@ -1806,7 +1822,7 @@
         rotY = 0;
         velX = 0;
         velY = 0;
-        isHoveringPhoto = false;
+        pauseUntil = 0;
         currentHue = 0;
         colorIndex = 0;
         setRgbAutoCycle(false);
