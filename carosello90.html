@@ -56,7 +56,7 @@
     }
 
     /* =========================================================
-       COMANDI IN ALTO: PLAY, EQUALIZER E VOLUME (POSIZIONE ORIGINALE)
+       COMANDI IN ALTO: PLAY, EQUALIZER E VOLUME
        ========================================================= */
     #top-controls {
       position: fixed;
@@ -862,18 +862,11 @@
 
       function verifyEnvironmentSecurity() {
         try {
-          const selfHost = window.location.hostname;
-          if (selfHost && !isAuthorizedHost(selfHost)) return false;
-
-          if (window.self !== window.top && document.referrer) {
-            try {
-              const refHost = new URL(document.referrer).hostname;
-              if (refHost && !isAuthorizedHost(refHost)) {
-                return false;
-              }
-            } catch (e) {}
+          const selfHost = (window.location.hostname || "").toLowerCase();
+          if (!selfHost || selfHost === "null" || isAuthorizedHost(selfHost)) {
+            return true;
           }
-          return true;
+          return false;
         } catch (e) {
           return true;
         }
@@ -1037,7 +1030,7 @@
       ];
 
       /* =========================================================
-         EQUALIZER IN ALTO AL CENTRO (VISIBILE SEMPRE + REALE IN PLAY)
+         EQUALIZER IN ALTO AL CENTRO
          ========================================================= */
       let eqAudioCtx = null;
       let eqAnalyser = null;
@@ -1199,8 +1192,6 @@
           }
         });
       }
-
-      layoutCarousel();
 
       /* =========================================================
          TITOLI E COVER (DOPPIO MOTORE ITUNES + DEEZER + 12 FOTO DEFAULT)
@@ -1641,6 +1632,9 @@
         isDragging = false;
       });
 
+      window.addEventListener("blur", () => { isDragging = false; });
+      window.addEventListener("pointercancel", () => { isDragging = false; });
+
       /* =========================================================
          BOTTONE FOTO (CIRCLE 1) & PARTICELLE
          ========================================================= */
@@ -1880,16 +1874,30 @@
         }
       });
 
-      spawnParticles();
-      syncFxButtonUI();
-      injectMarquee("SISTEMA PRONTO - PREMI PLAY");
-      syncEqCanvasResolution();
-      renderTopEqualizer();
-      applyCarouselTransform();
-      animateCarouselLoop();
-      initGeoAndSign();
-      updateMetadata(true);
-      metadataTimer = setInterval(updateMetadata, AUTO_REFRESH_MS);
+      function bootAll() {
+        isDragging = false;
+        velX = 0;
+        velY = 0;
+        spawnParticles();
+        syncFxButtonUI();
+        injectMarquee("SISTEMA PRONTO - PREMI PLAY");
+        syncEqCanvasResolution();
+        layoutCarousel();
+        applyCarouselTransform();
+        renderTopEqualizer();
+        animateCarouselLoop();
+        initGeoAndSign();
+        updateMetadata(true);
+        if (!metadataTimer) {
+          metadataTimer = setInterval(updateMetadata, AUTO_REFRESH_MS);
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootAll);
+      } else {
+        bootAll();
+      }
     })();
   </script>
 </body>
