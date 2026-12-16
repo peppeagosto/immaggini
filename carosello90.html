@@ -45,14 +45,13 @@
     }
 
     body {
+      position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
       background:
         radial-gradient(circle at 50% 50%, rgba(255, 240, 153, 0.18) 0%, rgba(212, 155, 0, 0.10) 36%, rgba(110, 72, 0, 0.06) 62%, #070501 90%);
       background-color: #070501;
-      perspective: 1800px;
-      perspective-origin: 50% 50%;
     }
 
     /* =========================================================
@@ -68,7 +67,7 @@
       justify-content: space-between;
       gap: 12px;
       z-index: 950;
-      transform: translateZ(1px);
+      isolation: isolate;
       pointer-events: none;
     }
 
@@ -205,22 +204,24 @@
       top: 118px;
       left: 20px;
       z-index: 200;
+      pointer-events: none;
     }
 
     #right-panel {
       position: fixed;
       top: 118px;
       right: 18px;
-      transform: translateZ(1px);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      z-index: 950;
+      z-index: 960;
+      isolation: isolate;
       pointer-events: auto;
     }
 
     .circle-toggle {
+      position: relative;
       width: 46px;
       height: 46px;
       border-radius: 50%;
@@ -243,6 +244,11 @@
         0 0 10px rgba(184, 134, 11, 0.32),
         inset 0 0 8px rgba(212, 155, 0, 0.22);
       pointer-events: auto;
+      touch-action: manipulation;
+    }
+
+    .circle-toggle span {
+      pointer-events: none;
     }
 
     .circle-toggle .state-text {
@@ -270,7 +276,7 @@
     }
 
     /* =========================================================
-       CAROSELLO 3D CENTRATO (12 FOTO DEFAULT O 12 COVER BRANO)
+       CAROSELLO 3D CENTRATO (ISOLATO IN UN PROPRIO CONTESTO 3D)
        ========================================================= */
     #drag-container {
       position: fixed;
@@ -279,11 +285,13 @@
       justify-content: center;
       align-items: center;
       padding-top: 28px;
-      transform-style: preserve-3d;
+      perspective: 1800px;
+      perspective-origin: 50% 50%;
+      isolation: isolate;
       pointer-events: auto;
       touch-action: none;
       cursor: grab;
-      z-index: 5;
+      z-index: 10;
     }
 
     #drag-container:active {
@@ -513,7 +521,7 @@
       position: fixed;
       bottom: 10px;
       left: 50%;
-      transform: translateX(-50%) translateZ(1px);
+      transform: translateX(-50%);
       z-index: 900;
       width: 440px;
       max-width: calc(100vw - 130px);
@@ -536,7 +544,7 @@
       position: fixed;
       top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%) translateZ(2px);
+      transform: translate(-50%, -50%);
       width: 720px;
       max-width: calc(100vw - 110px);
       max-height: 90vh;
@@ -547,6 +555,7 @@
       padding: 16px;
       color: #ffffff;
       z-index: 980;
+      isolation: isolate;
       box-shadow: 0 0 35px rgba(0,0,0,0.95), 0 0 20px var(--main-color);
       font-family: 'Orbitron', sans-serif;
       font-size: 12px;
@@ -747,7 +756,7 @@
   <div id="left-panel"></div>
 
   <div id="right-panel">
-    <button type="button" class="circle-toggle" id="circle-1" title="Mostra / Nascondi Foto">
+    <button type="button" class="circle-toggle" id="circle-1" data-action="foto" title="Mostra / Nascondi Foto">
       <span>FOTO</span>
       <span class="state-text">OFF</span>
     </button>
@@ -837,9 +846,9 @@
       "use strict";
 
       /* =========================================================================
-         SICUREZZA ANTI-COPIA, BLOCCO ISPEZIONE E CONTROLLO DOMINIO XAT / GITHUB
+         SICUREZZA ANTI-COPIA E CONTROLLO DOMINIO XAT / GITHUB (IFRAME SAFE)
          ========================================================================= */
-      const ALLOWED_HOSTS = ["xat.com", "xatradio.com", "github.io", "localhost", "127.0.0.1"];
+      const ALLOWED_HOSTS = ["xat.com", "xatradio.com", "xat.me", "xatproject.com", "github.io", "localhost", "127.0.0.1"];
 
       function isAuthorizedHost(hostname) {
         const clean = String(hostname || "").toLowerCase().trim();
@@ -850,28 +859,15 @@
       function verifyEnvironmentSecurity() {
         try {
           const selfHost = window.location.hostname;
-          if (!isAuthorizedHost(selfHost)) return false;
+          if (selfHost && !isAuthorizedHost(selfHost)) return false;
 
-          if (window.self !== window.top) {
-            if (window.location.ancestorOrigins && window.location.ancestorOrigins.length > 0) {
-              for (let i = 0; i < window.location.ancestorOrigins.length; i++) {
-                try {
-                  const val = window.location.ancestorOrigins[i];
-                  if (!val || val === "null") continue;
-                  const originHost = new URL(val).hostname;
-                  if (originHost && !isAuthorizedHost(originHost)) {
-                    return false;
-                  }
-                } catch (e) {}
+          if (window.self !== window.top && document.referrer) {
+            try {
+              const refHost = new URL(document.referrer).hostname;
+              if (refHost && !isAuthorizedHost(refHost)) {
+                return false;
               }
-            } else if (document.referrer) {
-              try {
-                const refHost = new URL(document.referrer).hostname;
-                if (refHost && !isAuthorizedHost(refHost)) {
-                  return false;
-                }
-              } catch (e) {}
-            }
+            } catch (e) {}
           }
           return true;
         } catch (e) {
@@ -935,13 +931,6 @@
             return false;
           }
         });
-
-        setInterval(function() {
-          try {
-            console.clear();
-            console.log("%cEL DIABLO WIDGET - CODICE PROTETTO", "color:#ffd700;font-size:14px;font-weight:bold;");
-          } catch (e) {}
-        }, 4000);
 
         if (!verifyEnvironmentSecurity()) {
           const lockEl = document.getElementById("security-lock-screen");
@@ -1261,7 +1250,9 @@
         const fullText = lastDedicaText && !cleanText.startsWith("DEDICA:")
           ? `DEDICA: ${lastDedicaText}  •  ${cleanText}`
           : cleanText;
-        $(".track-title-sync").text(fullText);
+        document.querySelectorAll(".track-title-sync").forEach((el) => {
+          el.textContent = fullText;
+        });
       }
 
       function sanitizeSearchTerm(raw) {
@@ -1278,7 +1269,7 @@
 
       function queryItunes(term, entity) {
         const q = sanitizeSearchTerm(term);
-        if (!q || q.length < 2) return Promise.resolve(null);
+        if (!q || q.length < 2 || typeof $ === "undefined") return Promise.resolve(null);
         const entParam = entity ? "&entity=" + encodeURIComponent(entity) : "";
         return new Promise((resolve) => {
           $.ajax({
@@ -1306,7 +1297,7 @@
 
       function queryDeezer(term) {
         const q = sanitizeSearchTerm(term);
-        if (!q || q.length < 2) return Promise.resolve(null);
+        if (!q || q.length < 2 || typeof $ === "undefined") return Promise.resolve(null);
         return new Promise((resolve) => {
           $.ajax({
             url: "https://api.deezer.com/search?q=" + encodeURIComponent(q) + "&limit=5&output=jsonp",
@@ -1393,7 +1384,7 @@
       }
 
       function updateMetadata(force = false) {
-        if (isStarting && !force) return;
+        if ((isStarting && !force) || typeof $ === "undefined") return;
         $.ajax({
           url: streamConfig.url + "/stats?sid=" + streamConfig.sid + "&json=1&callback=?",
           dataType: "jsonp",
@@ -1469,12 +1460,14 @@
          CITTÀ & METEO REALE (CITTA GEO)
          ========================================================= */
       function initGeoAndSign() {
-        $.getJSON("https://ipapi.co/json/", function(d) {
-          if (d) {
-            geoData.city = d.city ? String(d.city).toUpperCase() : "TORINO";
-            geoData.ip = d.ip || "0.0.0.0";
-          }
-        });
+        if (typeof $ !== "undefined") {
+          $.getJSON("https://ipapi.co/json/", function(d) {
+            if (d) {
+              geoData.city = d.city ? String(d.city).toUpperCase() : "TORINO";
+              geoData.ip = d.ip || "0.0.0.0";
+            }
+          });
+        }
 
         const d = new Date();
         geoData.date = d.toLocaleDateString("it-IT", { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
@@ -1608,7 +1601,6 @@
         }
       }
 
-      // Doppio motore (rAF + setInterval) così gira sempre anche dentro iframe xat
       function animateCarouselRAF() {
         stepCarousel();
         requestAnimationFrame(animateCarouselRAF);
@@ -1673,11 +1665,6 @@
           updateMetadata(true);
         }
       }
-
-      widBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        setWidgetVisibility(!widgetVisible);
-      });
 
       function spawnParticles() {
         particlesLayer.innerHTML = "";
@@ -1845,16 +1832,15 @@
         }, 1200);
       }
 
-      rightPanel.addEventListener("pointerdown", function(e) {
-        e.stopPropagation();
-      });
-
-      rightPanel.addEventListener("click", function(e) {
+      function handleRightPanelAction(e) {
         const btn = e.target.closest("[data-action]");
         if (!btn) return;
+        e.preventDefault();
         e.stopPropagation();
         const act = btn.getAttribute("data-action");
-        if (act === "color") {
+        if (act === "foto") {
+          setWidgetVisibility(!widgetVisible);
+        } else if (act === "color") {
           toggleQuickColor();
         } else if (act === "module") {
           openModule(btn.getAttribute("data-mod"));
@@ -1863,7 +1849,12 @@
         } else if (act === "fix") {
           runRealFix();
         }
+      }
+
+      rightPanel.addEventListener("pointerdown", function(e) {
+        e.stopPropagation();
       });
+      rightPanel.addEventListener("click", handleRightPanelAction);
 
       moduleDrawer.addEventListener("pointerdown", function(e) {
         e.stopPropagation();
@@ -1899,7 +1890,6 @@
         }
       });
 
-      // Avvio immediato senza dipendere dal ready di jQuery
       spawnParticles();
       syncFxButtonUI();
       injectMarquee("SISTEMA PRONTO - PREMI PLAY");
