@@ -292,7 +292,7 @@
     }
 
     /* =========================================================
-       CAROSELLO 3D PURO (PRESERVE-3D SENZA GENITORI CHE LO APPIATTISCONO)
+       CAROSELLO 3D PURO CON INCLINAZIONE PROTETTA (-75° / +75°)
        ========================================================= */
     #drag-container {
       position: fixed;
@@ -1184,9 +1184,10 @@
       }
 
       /* =========================================================
-         CAROSELLO 3D PURO ADATTIVO (SENZA ROMPERE PRESERVE-3D)
+         CAROSELLO 3D PURO ADATTIVO + ROTELLINA MOUSE
          ========================================================= */
       let radius = 265;
+      let userZoomOffset = 0;
 
       function getCarouselImgs() {
         return Array.from(spinContainer.querySelectorAll("img"));
@@ -1197,10 +1198,9 @@
         const vh = window.innerHeight || 600;
         const ratio = Math.max(0.55, Math.min(1, Math.min(vw / 680, vh / 460)));
 
-        // Ridimensiona direttamente card e raggio: preserva al 100% preserve-3d!
         const cardW = Math.round(126 * ratio);
         const cardH = Math.round(178 * ratio);
-        radius = Math.round(265 * ratio);
+        radius = Math.max(130, Math.min(380, Math.round(265 * ratio) + userZoomOffset));
 
         spinContainer.style.width = cardW + "px";
         spinContainer.style.height = cardH + "px";
@@ -1593,8 +1593,10 @@
       });
 
       /* =========================================================
-         ROTAZIONE LIBERA 360° (ORIZZONTALE + VERTICALE SOPRA/SOTTO)
+         ROTAZIONE 3D CON BLOCCO SICURO (-75° / +75°) E ROTELLINA MOUSE
          ========================================================= */
+      const MIN_ROT_X = -75;
+      const MAX_ROT_X = 75;
       let rotX = -12;
       let rotY = 0;
       let velX = 0;
@@ -1608,7 +1610,12 @@
       let lastTickTime = Date.now();
       let pauseUntil = 0;
 
+      function clampRotX(val) {
+        return Math.max(MIN_ROT_X, Math.min(MAX_ROT_X, val));
+      }
+
       function applyCarouselTransform() {
+        rotX = clampRotX(rotX);
         spinContainer.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
       }
 
@@ -1622,7 +1629,7 @@
         if (!isDragging) {
           if (Math.abs(velX) > 0.02 || Math.abs(velY) > 0.02) {
             rotY = (rotY + velX * (dt * 60)) % 360;
-            rotX = (rotX + velY * (dt * 60)) % 360;
+            rotX = clampRotX(rotX + velY * (dt * 60));
             const damping = Math.pow(0.93, dt * 60);
             velX *= damping;
             velY *= damping;
@@ -1647,6 +1654,15 @@
           }
         });
       });
+
+      // Rotellina mouse: regola zoom raggio senza mai superare -75° / +75°
+      dragContainer.addEventListener("wheel", (e) => {
+        if (dragContainer.classList.contains("hidden-carousel")) return;
+        e.preventDefault();
+        const delta = e.deltaY > 0 ? -15 : 15;
+        userZoomOffset = Math.max(-90, Math.min(110, userZoomOffset + delta));
+        layoutCarousel();
+      }, { passive: false });
 
       function startCarouselDrag(e) {
         if (dragContainer.classList.contains("hidden-carousel")) return;
@@ -1673,9 +1689,9 @@
         startY = e.clientY;
 
         velX = Math.max(-6.5, Math.min(6.5, dx * 0.35));
-        velY = Math.max(-6.5, Math.min(6.5, -dy * 0.35));
+        velY = Math.max(-5.0, Math.min(5.0, -dy * 0.30));
         rotY = (rotY + velX) % 360;
-        rotX = (rotX + velY) % 360;
+        rotX = clampRotX(rotX + velY);
         applyCarouselTransform();
       }
 
@@ -1857,6 +1873,7 @@
         rotY = 0;
         velX = 0;
         velY = 0;
+        userZoomOffset = 0;
         pauseUntil = 0;
         currentHue = 0;
         colorIndex = 0;
