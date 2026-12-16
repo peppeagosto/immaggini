@@ -50,7 +50,7 @@
       justify-content: center;
       align-items: center;
       background:
-        radial-gradient(circle at 50% 50%, rgba(255, 240, 153, 0.18) 0%, rgba(212, 155, 0, 0.10) 36%, rgba(110, 72, 0, 0.06) 62%, #070501 90%);
+        radial-gradient(circle at 50% 56%, rgba(255, 240, 153, 0.18) 0%, rgba(212, 155, 0, 0.10) 36%, rgba(110, 72, 0, 0.06) 62%, #070501 90%);
       background-color: #070501;
     }
 
@@ -58,8 +58,8 @@
        COMANDI IN ALTO: PLAY, EQUALIZER E VOLUME
        ========================================================= */
     #top-controls {
-      position: fixed;
-      top: 14px;
+      position: absolute;
+      top: 16px;
       left: 16px;
       right: 16px;
       display: flex;
@@ -154,7 +154,7 @@
        PARTICELLE E PANNELLI LATERALI
        ========================================================= */
     #particles-layer {
-      position: fixed;
+      position: absolute;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
@@ -197,7 +197,7 @@
     }
 
     #left-panel {
-      position: fixed;
+      position: absolute;
       top: 70px;
       left: 16px;
       z-index: 200;
@@ -205,8 +205,8 @@
     }
 
     #right-panel {
-      position: fixed;
-      top: 66px;
+      position: absolute;
+      top: 68px;
       right: 14px;
       bottom: 48px;
       display: flex;
@@ -292,13 +292,14 @@
     }
 
     /* =========================================================
-       CAROSELLO 3D PURO CON INCLINAZIONE PROTETTA (-75° / +75°)
+       CAROSELLO 3D POSIZIONATO NELLA ZONA LIBERA DI XAT (SENZA SCROLL)
        ========================================================= */
     #drag-container {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      position: absolute;
+      top: 54px;
+      left: 0;
+      right: 0;
+      bottom: 42px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -393,10 +394,10 @@
     }
 
     #ground {
-      position: fixed;
+      position: absolute;
       width: 520px;
       height: 520px;
-      top: 50%;
+      top: 54%;
       left: 50%;
       transform: translate(-50%, -50%);
       background: radial-gradient(
@@ -449,7 +450,7 @@
       display: none;
       position: relative;
       z-index: 60;
-      margin-top: 16px;
+      margin-top: 28px;
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -533,7 +534,7 @@
     }
 
     #bottom-track-bar {
-      position: fixed;
+      position: absolute;
       bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
@@ -557,8 +558,8 @@
        ========================================================= */
     #module-drawer {
       display: none;
-      position: fixed;
-      top: 50%;
+      position: absolute;
+      top: 52%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 720px;
@@ -695,7 +696,7 @@
        ========================================================= */
     #security-lock-screen {
       display: none;
-      position: fixed;
+      position: absolute;
       inset: 0;
       background: #050204;
       color: var(--top-gold);
@@ -806,7 +807,7 @@
     </button>
   </div>
 
-  <!-- CAROSELLO 3D CENTRATO (12 FOTO DI DEFAULT -> 12 COVER QUANDO C'È IL BRANO) -->
+  <!-- CAROSELLO 3D CENTRATO NELLA ZONA LIBERA -->
   <div id="drag-container">
     <div id="spin-container">
       <img draggable="false" src="https://xatimg.com/image/BJjMQ4WfoclH.png" alt="" />
@@ -1655,7 +1656,6 @@
         });
       });
 
-      // Rotellina mouse: regola zoom raggio senza mai superare -75° / +75°
       dragContainer.addEventListener("wheel", (e) => {
         if (dragContainer.classList.contains("hidden-carousel")) return;
         e.preventDefault();
