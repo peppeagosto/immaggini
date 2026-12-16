@@ -276,16 +276,17 @@
     }
 
     /* =========================================================
-       CAROSELLO 3D CENTRATO (ROTAZIONE LIBERA 360° ORIZZONTALE E VERTICALE)
+       CAROSELLO 3D CENTRATO (SENZA LASTRA 3D CHE TAGLIA QUANDO ABBASSI)
        ========================================================= */
     #drag-container {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding-top: 28px;
-      perspective: 1800px;
+      perspective: 1400px;
       perspective-origin: 50% 50%;
       isolation: isolate;
       pointer-events: auto;
@@ -300,6 +301,17 @@
 
     #drag-container.hidden-carousel {
       display: none !important;
+    }
+
+    #carousel-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform-style: preserve-3d;
+      pointer-events: auto;
     }
 
     #spin-container {
@@ -376,22 +388,22 @@
     }
 
     #ground {
-      position: absolute;
-      width: 680px;
-      height: 680px;
+      position: fixed;
+      width: 520px;
+      height: 520px;
       top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%) rotateX(90deg) translateZ(-105px);
+      transform: translate(-50%, -50%);
       background: radial-gradient(
         circle at center,
-        rgba(255, 240, 153, 0.28) 0%,
-        rgba(250, 210, 1, 0.16) 30%,
-        rgba(153, 106, 0, 0.08) 56%,
+        rgba(255, 240, 153, 0.16) 0%,
+        rgba(250, 210, 1, 0.08) 34%,
+        rgba(153, 106, 0, 0.03) 58%,
         transparent 75%
       );
       border-radius: 50%;
-      box-shadow: inset 0 0 55px rgba(212, 155, 0, 0.16);
       pointer-events: none;
+      z-index: 1;
     }
 
     .carousel-center-title {
@@ -523,6 +535,7 @@
       z-index: 900;
       width: 440px;
       max-width: calc(100vw - 130px);
+      pointer-events: none;
     }
 
     #bottom-track-bar.hidden-bar {
@@ -751,6 +764,7 @@
   </div>
 
   <div id="particles-layer"></div>
+  <div id="ground"></div>
   <div id="left-panel"></div>
 
   <div id="right-panel">
@@ -790,22 +804,23 @@
 
   <!-- CAROSELLO 3D CENTRATO (12 FOTO DI DEFAULT -> 12 COVER QUANDO C'È IL BRANO) -->
   <div id="drag-container">
-    <div id="spin-container">
-      <img draggable="false" src="https://xatimg.com/image/BJjMQ4WfoclH.png" alt="" />
-      <img draggable="false" src="https://xatimg.com/image/AGR7CnahLbqc.png" alt="" />
-      <img draggable="false" src="https://xatimg.com/image/8p6AVFJrZ5jt.png" alt="" />
-      <img draggable="false" src="https://xatimg.com/image/mFT4p8S2ZY0H.png" alt="" />
-      <img draggable="false" src="https://xatimg.com/image/YESkP092Yskg.png" alt="" />
-      <img draggable="false" src="https://xatimg.com/image/O3q5iTK6BIPa.png" alt="" />
-      <img draggable="false" src="https://xatimg.com/image/SQjdHSiPec5V.png" alt="" />
-      <img draggable="false" src="https://xatimg.com/image/Vp52Xx1KR3bY.png" alt="" />
-      <img draggable="false" src="https://xatimg.com/image/CjLbEOOJTRkH.png" alt="" />
-      <img draggable="false" src="https://xatimg.com/image/DRIReI1ZWnfU.png" alt="" />
-      <img draggable="false" src="https://xatimg.com/image/vZ3Cvgx9VSiC.png" alt="" />
-      <img draggable="false" src="https://xatimg.com/image/AavfmugLflG1.png" alt="" />
+    <div id="carousel-stage">
+      <div id="spin-container">
+        <img draggable="false" src="https://xatimg.com/image/BJjMQ4WfoclH.png" alt="" />
+        <img draggable="false" src="https://xatimg.com/image/AGR7CnahLbqc.png" alt="" />
+        <img draggable="false" src="https://xatimg.com/image/8p6AVFJrZ5jt.png" alt="" />
+        <img draggable="false" src="https://xatimg.com/image/mFT4p8S2ZY0H.png" alt="" />
+        <img draggable="false" src="https://xatimg.com/image/YESkP092Yskg.png" alt="" />
+        <img draggable="false" src="https://xatimg.com/image/O3q5iTK6BIPa.png" alt="" />
+        <img draggable="false" src="https://xatimg.com/image/SQjdHSiPec5V.png" alt="" />
+        <img draggable="false" src="https://xatimg.com/image/Vp52Xx1KR3bY.png" alt="" />
+        <img draggable="false" src="https://xatimg.com/image/CjLbEOOJTRkH.png" alt="" />
+        <img draggable="false" src="https://xatimg.com/image/DRIReI1ZWnfU.png" alt="" />
+        <img draggable="false" src="https://xatimg.com/image/vZ3Cvgx9VSiC.png" alt="" />
+        <img draggable="false" src="https://xatimg.com/image/AavfmugLflG1.png" alt="" />
 
-      <div class="carousel-center-title">EL DIABLO</div>
-      <div id="ground"></div>
+        <div class="carousel-center-title">EL DIABLO</div>
+      </div>
     </div>
   </div>
 
@@ -1001,6 +1016,7 @@
       const fixBtn = document.getElementById("circle-8");
       const rightPanel = document.getElementById("right-panel");
       const dragContainer = document.getElementById("drag-container");
+      const carouselStage = document.getElementById("carousel-stage");
       const spinContainer = document.getElementById("spin-container");
       const nvidiaWrap = document.getElementById("nvidia-widget-wrap");
       const bottomTrackBar = document.getElementById("bottom-track-bar");
@@ -1052,8 +1068,6 @@
           eqCanvas.height = targetH;
         }
       }
-
-      window.addEventListener("resize", syncEqCanvasResolution);
 
       function initRealAudioAnalyser() {
         try {
@@ -1169,15 +1183,24 @@
       }
 
       /* =========================================================
-         CAROSELLO 3D CENTRATO (12 IMMAGINI) + AGGIORNAMENTO COVER SU TUTTE E 12
+         CAROSELLO 3D ADATTIVO ALL'ALTEZZA DELL'IFRAME
          ========================================================= */
-      const radius = 275;
+      let radius = 275;
 
       function getCarouselImgs() {
         return Array.from(spinContainer.querySelectorAll("img"));
       }
 
       function layoutCarousel() {
+        const vw = window.innerWidth || 750;
+        const vh = window.innerHeight || 600;
+        const minSide = Math.min(vw, vh);
+
+        // Adatta raggio e scala così anche abbassando la finestra non si taglia mai
+        radius = Math.max(155, Math.min(275, Math.round(minSide * 0.42)));
+        const stageScale = Math.max(0.62, Math.min(1, vh / 560));
+        carouselStage.style.transform = `scale(${stageScale})`;
+
         const imgs = getCarouselImgs();
         const total = imgs.length;
         imgs.forEach((img, idx) => {
@@ -1187,6 +1210,11 @@
           img.style.transform = baseTf;
         });
       }
+
+      window.addEventListener("resize", () => {
+        syncEqCanvasResolution();
+        layoutCarousel();
+      });
 
       function setCarouselAllCovers(imgUrl) {
         const imgs = getCarouselImgs();
@@ -1611,12 +1639,14 @@
       getCarouselImgs().forEach((img) => {
         img.addEventListener("pointermove", () => {
           if (!isDragging) {
-            pauseUntil = Date.now() + 900;
+            pauseUntil = Date.now() + 800;
           }
         });
       });
 
-      dragContainer.addEventListener("pointerdown", (e) => {
+      function startCarouselDrag(e) {
+        if (dragContainer.classList.contains("hidden-carousel")) return;
+        if (e.target.closest("#right-panel") || e.target.closest("#top-controls") || e.target.closest("#module-drawer")) return;
         isDragging = true;
         activePointerId = e.pointerId;
         pauseUntil = 0;
@@ -1628,9 +1658,9 @@
         try {
           dragContainer.setPointerCapture(e.pointerId);
         } catch (err) {}
-      });
+      }
 
-      dragContainer.addEventListener("pointermove", (e) => {
+      function moveCarouselDrag(e) {
         if (!isDragging) return;
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
@@ -1643,7 +1673,7 @@
         rotY = (rotY + velX) % 360;
         rotX = (rotX + velY) % 360;
         applyCarouselTransform();
-      });
+      }
 
       function endCarouselDrag(e) {
         if (!isDragging) return;
@@ -1663,9 +1693,10 @@
         }
       }
 
-      dragContainer.addEventListener("pointerup", endCarouselDrag);
-      dragContainer.addEventListener("pointercancel", endCarouselDrag);
+      dragContainer.addEventListener("pointerdown", startCarouselDrag);
+      window.addEventListener("pointermove", moveCarouselDrag);
       window.addEventListener("pointerup", endCarouselDrag);
+      window.addEventListener("pointercancel", endCarouselDrag);
 
       /* =========================================================
          BOTTONE FOTO (CIRCLE 1) & PARTICELLE
@@ -1831,6 +1862,7 @@
         syncFxButtonUI();
         closeModule();
         getCarouselImgs().forEach((i) => i.classList.remove("zoomed-photo"));
+        layoutCarousel();
         applyCarouselTransform();
         clearCoverArt();
         updateMetadata(true);
