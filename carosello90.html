@@ -39,48 +39,50 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      touch-action: none;
+      touch-action: manipulation;
       pointer-events: auto;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
-      position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
       background:
-        radial-gradient(circle at 50% 56%, rgba(255, 240, 153, 0.18) 0%, rgba(212, 155, 0, 0.10) 36%, rgba(110, 72, 0, 0.06) 62%, #070501 90%);
+        radial-gradient(circle at 50% 50%, rgba(255, 240, 153, 0.18) 0%, rgba(212, 155, 0, 0.10) 36%, rgba(110, 72, 0, 0.06) 62%, #070501 90%);
       background-color: #070501;
+      perspective: 1800px;
+      perspective-origin: 50% 50%;
     }
 
     /* =========================================================
-       COMANDI IN ALTO: PLAY, EQUALIZER E VOLUME
+       COMANDI IN ALTO: PLAY, EQUALIZER E VOLUME (POSIZIONE ORIGINALE)
        ========================================================= */
     #top-controls {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      right: 16px;
+      position: fixed;
+      top: 56px;
+      left: 20px;
+      right: 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      z-index: 950;
+      gap: 12px;
+      z-index: 9500;
       pointer-events: none;
     }
 
     .top-play-btn {
       pointer-events: auto;
       flex-shrink: 0;
-      width: 44px;
-      height: 44px;
+      transform: translateY(6px);
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       border: 2px solid var(--top-gold);
       background: radial-gradient(circle at 30% 25%, rgba(255, 240, 153, 0.25), rgba(14, 12, 18, 0.94) 72%);
       color: var(--top-gold);
       font-family: 'Orbitron', sans-serif;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 900;
       cursor: pointer;
       display: inline-flex;
@@ -91,7 +93,7 @@
     }
 
     .top-play-btn:hover {
-      transform: scale(1.07);
+      transform: translateY(6px) scale(1.07);
       box-shadow: 0 0 24px rgba(255, 215, 0, 0.75);
     }
 
@@ -105,9 +107,9 @@
       pointer-events: none;
       flex: 1;
       width: 100%;
-      min-width: 0;
-      margin: 0 18px;
-      height: 38px;
+      min-width: 120px;
+      margin: 0 28px;
+      height: 42px;
       display: block;
       background: transparent;
       border: none;
@@ -117,9 +119,10 @@
     #topVolumeSlider {
       pointer-events: auto;
       flex-shrink: 0;
+      transform: translateY(8px);
       -webkit-appearance: none;
       appearance: none;
-      width: 115px;
+      width: 126px;
       height: 8px;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--top-cyan) 0%, var(--main-color) 100%);
@@ -154,7 +157,7 @@
        PARTICELLE E PANNELLI LATERALI
        ========================================================= */
     #particles-layer {
-      position: absolute;
+      position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
@@ -197,70 +200,48 @@
     }
 
     #left-panel {
-      position: absolute;
-      top: 70px;
-      left: 16px;
+      position: fixed;
+      top: 118px;
+      left: 20px;
       z-index: 200;
       pointer-events: none;
     }
 
     #right-panel {
-      position: absolute;
-      top: 68px;
-      right: 14px;
-      bottom: 48px;
+      position: fixed;
+      top: 118px;
+      right: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 5px;
-      z-index: 960;
+      gap: 6px;
+      z-index: 9999;
       pointer-events: auto;
     }
 
     .circle-toggle {
-      position: relative;
-      width: 42px;
-      height: 42px;
-      flex-shrink: 1;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: 2px solid var(--top-gold);
       background: radial-gradient(circle at 30% 25%, rgba(255, 240, 153, 0.24), rgba(145, 102, 0, 0.30) 58%, rgba(16, 11, 2, 0.96) 100%);
       color: var(--top-gold);
       font-family: 'Orbitron', sans-serif;
-      font-size: 8.5px;
+      font-size: 9px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1px;
+      gap: 2px;
       transition: all 0.25s ease;
       box-shadow:
         0 4px 12px rgba(0, 0, 0, 0.8),
         0 0 10px rgba(184, 134, 11, 0.32),
         inset 0 0 8px rgba(212, 155, 0, 0.22);
       pointer-events: auto;
-      touch-action: manipulation;
-    }
-
-    @media (max-height: 460px) {
-      #right-panel {
-        flex-direction: row;
-        top: auto;
-        bottom: 48px;
-        left: 50%;
-        right: auto;
-        transform: translateX(-50%);
-        gap: 6px;
-      }
-      .circle-toggle {
-        width: 38px;
-        height: 38px;
-        font-size: 8px;
-      }
     }
 
     .circle-toggle span {
@@ -268,9 +249,9 @@
     }
 
     .circle-toggle .state-text {
-      font-size: 7px;
+      font-size: 7.5px;
       opacity: 0.9;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
     }
 
     .circle-toggle.active {
@@ -292,24 +273,20 @@
     }
 
     /* =========================================================
-       CAROSELLO 3D POSIZIONATO NELLA ZONA LIBERA DI XAT (SENZA SCROLL)
+       CAROSELLO 3D CENTRATO (12 FOTO DEFAULT O 12 COVER BRANO)
        ========================================================= */
     #drag-container {
-      position: absolute;
-      top: 54px;
-      left: 0;
-      right: 0;
-      bottom: 42px;
+      position: fixed;
+      inset: 0;
       display: flex;
       justify-content: center;
       align-items: center;
-      perspective: 1400px;
-      perspective-origin: 50% 50%;
+      padding-top: 28px;
       transform-style: preserve-3d;
       pointer-events: auto;
       touch-action: none;
       cursor: grab;
-      z-index: 10;
+      z-index: 5;
     }
 
     #drag-container:active {
@@ -322,8 +299,8 @@
 
     #spin-container {
       position: relative;
-      width: 126px;
-      height: 178px;
+      width: 130px;
+      height: 185px;
       transform-style: preserve-3d;
       transform-origin: center center;
       transform: rotateX(-12deg) rotateY(0deg);
@@ -342,10 +319,11 @@
       border: 1.5px solid var(--top-gold);
       backface-visibility: visible;
       transform-style: preserve-3d;
+      transform: var(--base-transform, rotateY(0deg) translateZ(275px));
       pointer-events: auto;
       -webkit-user-drag: none;
       cursor: pointer;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
       -webkit-box-reflect: below 8px linear-gradient(transparent, transparent 62%, rgba(250, 210, 1, 0.22));
       box-shadow:
         0 0 14px 3px var(--gold-glow),
@@ -382,7 +360,7 @@
 
     #spin-container img:hover,
     #spin-container img.zoomed-photo {
-      transform: var(--base-transform) translateZ(80px) scale(1.32) !important;
+      transform: var(--base-transform) translateZ(85px) scale(1.34) !important;
       transition-delay: 0s !important;
       border-color: var(--top-cyan);
       box-shadow:
@@ -395,21 +373,21 @@
 
     #ground {
       position: absolute;
-      width: 520px;
-      height: 520px;
-      top: 54%;
+      width: 680px;
+      height: 680px;
+      top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%) rotateX(90deg) translateZ(-105px);
       background: radial-gradient(
         circle at center,
-        rgba(255, 240, 153, 0.16) 0%,
-        rgba(250, 210, 1, 0.08) 34%,
-        rgba(153, 106, 0, 0.03) 58%,
+        rgba(255, 240, 153, 0.28) 0%,
+        rgba(250, 210, 1, 0.16) 30%,
+        rgba(153, 106, 0, 0.08) 56%,
         transparent 75%
       );
       border-radius: 50%;
+      box-shadow: inset 0 0 55px rgba(212, 155, 0, 0.16);
       pointer-events: none;
-      z-index: 1;
     }
 
     .carousel-center-title {
@@ -418,9 +396,9 @@
       left: 50%;
       transform: translate(-50%, -50%);
       font-family: 'Orbitron', sans-serif;
-      font-size: 2.15rem;
+      font-size: 2.35rem;
       font-weight: 900;
-      letter-spacing: 5px;
+      letter-spacing: 6px;
       text-transform: uppercase;
       white-space: nowrap;
       background: linear-gradient(180deg, #ffffff 0%, var(--top-gold) 45%, var(--main-color) 100%);
@@ -450,11 +428,11 @@
       display: none;
       position: relative;
       z-index: 60;
-      margin-top: 28px;
+      margin-top: 24px;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 18px;
       font-family: 'Orbitron', sans-serif;
       pointer-events: auto;
     }
@@ -464,8 +442,8 @@
     }
 
     .nvidia-skin {
-      width: min(340px, 58vh);
-      height: min(340px, 58vh);
+      width: 380px;
+      height: 380px;
       background: #000;
       border-radius: 50%;
       position: relative;
@@ -509,7 +487,7 @@
     .track-scroller-box {
       width: 390px;
       max-width: calc(100vw - 130px);
-      height: 32px;
+      height: 34px;
       overflow: hidden;
       background: rgba(10, 10, 16, 0.92);
       border: 1.5px solid var(--top-cyan);
@@ -534,11 +512,11 @@
     }
 
     #bottom-track-bar {
-      position: absolute;
-      bottom: 8px;
+      position: fixed;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 900;
+      z-index: 9000;
       width: 440px;
       max-width: calc(100vw - 130px);
       pointer-events: none;
@@ -558,20 +536,20 @@
        ========================================================= */
     #module-drawer {
       display: none;
-      position: absolute;
-      top: 52%;
+      position: fixed;
+      top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 720px;
       max-width: calc(100vw - 110px);
-      max-height: 86vh;
+      max-height: 90vh;
       overflow-y: auto;
       background: linear-gradient(180deg, #12070b 0%, #090c14 100%);
       border: 2px solid var(--top-gold);
       border-radius: 16px;
       padding: 16px;
       color: #ffffff;
-      z-index: 980;
+      z-index: 10000;
       box-shadow: 0 0 35px rgba(0,0,0,0.95), 0 0 20px var(--main-color);
       font-family: 'Orbitron', sans-serif;
       font-size: 12px;
@@ -696,7 +674,7 @@
        ========================================================= */
     #security-lock-screen {
       display: none;
-      position: absolute;
+      position: fixed;
       inset: 0;
       background: #050204;
       color: var(--top-gold);
@@ -763,13 +741,12 @@
   <div id="top-controls">
     <button type="button" id="topPlayBtn" class="top-play-btn" title="Play / Pausa">▶</button>
 
-    <canvas id="topEqCanvas" width="760" height="38" title="Equalizer Audio Reale"></canvas>
+    <canvas id="topEqCanvas" width="760" height="42" title="Equalizer Audio Reale"></canvas>
 
     <input type="range" id="topVolumeSlider" min="0" max="1" step="0.01" value="0.5" title="Volume" aria-label="Volume" />
   </div>
 
   <div id="particles-layer"></div>
-  <div id="ground"></div>
   <div id="left-panel"></div>
 
   <div id="right-panel">
@@ -807,7 +784,7 @@
     </button>
   </div>
 
-  <!-- CAROSELLO 3D CENTRATO NELLA ZONA LIBERA -->
+  <!-- CAROSELLO 3D CENTRATO (12 FOTO DI DEFAULT -> 12 COVER QUANDO C'È IL BRANO) -->
   <div id="drag-container">
     <div id="spin-container">
       <img draggable="false" src="https://xatimg.com/image/BJjMQ4WfoclH.png" alt="" />
@@ -824,6 +801,7 @@
       <img draggable="false" src="https://xatimg.com/image/AavfmugLflG1.png" alt="" />
 
       <div class="carousel-center-title">EL DIABLO</div>
+      <div id="ground"></div>
     </div>
   </div>
 
@@ -862,9 +840,19 @@
       "use strict";
 
       /* =========================================================================
-         SICUREZZA ANTI-COPIA E CONTROLLO DOMINIO XAT / GITHUB (IFRAME SAFE)
+         SICUREZZA ANTI-COPIA E CONTROLLO DOMINIO XAT / GITHUB
          ========================================================================= */
-      const ALLOWED_HOSTS = ["xat.com", "xatradio.com", "xat.me", "xatproject.com", "github.io", "localhost", "127.0.0.1"];
+      const ALLOWED_HOSTS = [
+        "xat.com",
+        "xatradio.com",
+        "xat.me",
+        "xatproject.com",
+        "xatimg.com",
+        "github.io",
+        "googleusercontent.com",
+        "localhost",
+        "127.0.0.1"
+      ];
 
       function isAuthorizedHost(hostname) {
         const clean = String(hostname || "").toLowerCase().trim();
@@ -1049,7 +1037,7 @@
       ];
 
       /* =========================================================
-         EQUALIZER CORTO SENZA BOX TRA PLAY E SLIDER VOLUME
+         EQUALIZER IN ALTO AL CENTRO (VISIBILE SEMPRE + REALE IN PLAY)
          ========================================================= */
       let eqAudioCtx = null;
       let eqAnalyser = null;
@@ -1057,19 +1045,21 @@
       let eqFreqData = null;
 
       const eqBarCount = 56;
-      const eqSmoothHeights = new Array(eqBarCount).fill(0);
-      const eqPeakHeights = new Array(eqBarCount).fill(0);
+      const eqSmoothHeights = new Array(eqBarCount).fill(4);
+      const eqPeakHeights = new Array(eqBarCount).fill(5);
       let eqPhase = 0;
 
       function syncEqCanvasResolution() {
         const rect = eqCanvas.getBoundingClientRect();
-        const targetW = Math.max(140, Math.round(rect.width));
-        const targetH = Math.max(28, Math.round(rect.height));
+        const targetW = Math.max(140, Math.round(rect.width || 400));
+        const targetH = Math.max(30, Math.round(rect.height || 42));
         if (eqCanvas.width !== targetW || eqCanvas.height !== targetH) {
           eqCanvas.width = targetW;
           eqCanvas.height = targetH;
         }
       }
+
+      window.addEventListener("resize", syncEqCanvasResolution);
 
       function initRealAudioAnalyser() {
         try {
@@ -1093,7 +1083,7 @@
       }
 
       function readRealAudioLevels() {
-        const levels = new Array(eqBarCount).fill(0);
+        const levels = new Array(eqBarCount).fill(0.1);
         if (!isAudioPlaying) {
           return levels;
         }
@@ -1134,10 +1124,6 @@
         const h = eqCanvas.height;
         eqCtx.clearRect(0, 0, w, h);
 
-        if (!isAudioPlaying) {
-          return;
-        }
-
         const targetLevels = readRealAudioLevels();
         const mainColor = getComputedStyle(document.documentElement).getPropertyValue("--main-color").trim() || "#ff0033";
         const goldColor = getComputedStyle(document.documentElement).getPropertyValue("--top-gold").trim() || "#ffd700";
@@ -1149,7 +1135,8 @@
         const maxBarHeight = h - 7;
 
         for (let i = 0; i < eqBarCount; i++) {
-          const targetH = Math.max(3, targetLevels[i] * maxBarHeight);
+          const minIdleH = isAudioPlaying ? 3 : 4;
+          const targetH = Math.max(minIdleH, targetLevels[i] * maxBarHeight);
           if (targetH > eqSmoothHeights[i]) {
             eqSmoothHeights[i] += (targetH - eqSmoothHeights[i]) * 0.44;
           } else {
@@ -1160,7 +1147,7 @@
           if (currentH >= eqPeakHeights[i]) {
             eqPeakHeights[i] = currentH;
           } else {
-            eqPeakHeights[i] = Math.max(0, eqPeakHeights[i] - 0.55);
+            eqPeakHeights[i] = Math.max(minIdleH, eqPeakHeights[i] - 0.55);
           }
 
           const x = i * (barWidth + gap);
@@ -1172,9 +1159,7 @@
           grad.addColorStop(1, cyanColor);
 
           eqCtx.fillStyle = grad;
-          eqCtx.beginPath();
-          eqCtx.roundRect(x, y, barWidth, currentH, 3);
-          eqCtx.fill();
+          eqCtx.fillRect(x, y, barWidth, currentH);
 
           if (eqPeakHeights[i] > 3) {
             const peakY = Math.max(2, h - 6 - eqPeakHeights[i]);
@@ -1185,41 +1170,22 @@
       }
 
       /* =========================================================
-         CAROSELLO 3D PURO ADATTIVO + ROTELLINA MOUSE
+         CAROSELLO 3D CENTRATO (12 IMMAGINI) + COVER SU TUTTE E 12
          ========================================================= */
-      let radius = 265;
-      let userZoomOffset = 0;
+      let radius = 275;
 
       function getCarouselImgs() {
         return Array.from(spinContainer.querySelectorAll("img"));
       }
 
       function layoutCarousel() {
-        const vw = window.innerWidth || 750;
-        const vh = window.innerHeight || 600;
-        const ratio = Math.max(0.55, Math.min(1, Math.min(vw / 680, vh / 460)));
-
-        const cardW = Math.round(126 * ratio);
-        const cardH = Math.round(178 * ratio);
-        radius = Math.max(130, Math.min(380, Math.round(265 * ratio) + userZoomOffset));
-
-        spinContainer.style.width = cardW + "px";
-        spinContainer.style.height = cardH + "px";
-
         const imgs = getCarouselImgs();
         const total = imgs.length;
         imgs.forEach((img, idx) => {
           const angle = (360 / total) * idx;
-          const baseTf = `rotateY(${angle}deg) translateZ(${radius}px)`;
-          img.style.setProperty("--base-transform", baseTf);
-          img.style.transform = baseTf;
+          img.style.setProperty("--base-transform", `rotateY(${angle}deg) translateZ(${radius}px)`);
         });
       }
-
-      window.addEventListener("resize", () => {
-        syncEqCanvasResolution();
-        layoutCarousel();
-      });
 
       function setCarouselAllCovers(imgUrl) {
         const imgs = getCarouselImgs();
@@ -1594,25 +1560,20 @@
       });
 
       /* =========================================================
-         ROTAZIONE 3D CON BLOCCO SICURO (-75° / +75°) E ROTELLINA MOUSE
+         ROTAZIONE & DRAG DEL CAROSELLO 3D (CON BLOCCO -75° / +75° E ROTELLINA)
          ========================================================= */
-      const MIN_ROT_X = -75;
-      const MAX_ROT_X = 75;
       let rotX = -12;
       let rotY = 0;
       let velX = 0;
       let velY = 0;
-      const autoSpinDegPerSec = 11;
+      const autoSpinSpeed = 0.28;
       let isDragging = false;
-      let activePointerId = null;
       let startX = 0;
       let startY = 0;
       let movedDistance = 0;
-      let lastTickTime = Date.now();
-      let pauseUntil = 0;
 
-      function clampRotX(val) {
-        return Math.max(MIN_ROT_X, Math.min(MAX_ROT_X, val));
+      function clampRotX(v) {
+        return Math.max(-75, Math.min(75, v));
       }
 
       function applyCarouselTransform() {
@@ -1620,67 +1581,41 @@
         spinContainer.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
       }
 
-      function stepCarousel() {
-        const now = Date.now();
-        const dt = Math.min(0.05, Math.max(0.005, (now - lastTickTime) / 1000));
-        lastTickTime = now;
-
+      function animateCarouselLoop() {
+        requestAnimationFrame(animateCarouselLoop);
         if (dragContainer.classList.contains("hidden-carousel")) return;
 
         if (!isDragging) {
-          if (Math.abs(velX) > 0.02 || Math.abs(velY) > 0.02) {
-            rotY = (rotY + velX * (dt * 60)) % 360;
-            rotX = clampRotX(rotX + velY * (dt * 60));
-            const damping = Math.pow(0.93, dt * 60);
-            velX *= damping;
-            velY *= damping;
-            applyCarouselTransform();
-          } else if (now > pauseUntil) {
-            rotY = (rotY + autoSpinDegPerSec * dt) % 360;
-            applyCarouselTransform();
+          if (Math.abs(velX) > 0.01 || Math.abs(velY) > 0.01) {
+            rotY = (rotY + velX) % 360;
+            rotX = clampRotX(rotX + velY);
+            velX *= 0.94;
+            velY *= 0.94;
+          } else {
+            rotY = (rotY + autoSpinSpeed) % 360;
           }
+          applyCarouselTransform();
         }
       }
-
-      function animateCarouselRAF() {
-        stepCarousel();
-        requestAnimationFrame(animateCarouselRAF);
-      }
-      setInterval(stepCarousel, 16);
-
-      getCarouselImgs().forEach((img) => {
-        img.addEventListener("pointermove", () => {
-          if (!isDragging) {
-            pauseUntil = Date.now() + 800;
-          }
-        });
-      });
 
       dragContainer.addEventListener("wheel", (e) => {
         if (dragContainer.classList.contains("hidden-carousel")) return;
         e.preventDefault();
-        const delta = e.deltaY > 0 ? -15 : 15;
-        userZoomOffset = Math.max(-90, Math.min(110, userZoomOffset + delta));
+        radius = Math.max(170, Math.min(390, radius + (e.deltaY > 0 ? -16 : 16)));
         layoutCarousel();
       }, { passive: false });
 
-      function startCarouselDrag(e) {
-        if (dragContainer.classList.contains("hidden-carousel")) return;
+      dragContainer.addEventListener("pointerdown", (e) => {
         if (e.target.closest("#right-panel") || e.target.closest("#top-controls") || e.target.closest("#module-drawer")) return;
         isDragging = true;
-        activePointerId = e.pointerId;
-        pauseUntil = 0;
         velX = 0;
         velY = 0;
         startX = e.clientX;
         startY = e.clientY;
         movedDistance = 0;
-        try {
-          dragContainer.setPointerCapture(e.pointerId);
-        } catch (err) {}
-      }
+      });
 
-      function moveCarouselDrag(e) {
+      window.addEventListener("pointermove", (e) => {
         if (!isDragging) return;
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
@@ -1688,16 +1623,15 @@
         startX = e.clientX;
         startY = e.clientY;
 
-        velX = Math.max(-6.5, Math.min(6.5, dx * 0.35));
-        velY = Math.max(-5.0, Math.min(5.0, -dy * 0.30));
+        velX = dx * 0.38;
+        velY = -dy * 0.38;
         rotY = (rotY + velX) % 360;
         rotX = clampRotX(rotX + velY);
         applyCarouselTransform();
-      }
+      });
 
-      function endCarouselDrag(e) {
-        if (!isDragging) return;
-        if (movedDistance < 6 && e && e.target && e.target.tagName === "IMG") {
+      window.addEventListener("pointerup", (e) => {
+        if (isDragging && movedDistance < 6 && e.target.tagName === "IMG") {
           const alreadyZoomed = e.target.classList.contains("zoomed-photo");
           getCarouselImgs().forEach((i) => i.classList.remove("zoomed-photo"));
           if (!alreadyZoomed) {
@@ -1705,18 +1639,7 @@
           }
         }
         isDragging = false;
-        if (activePointerId !== null) {
-          try {
-            dragContainer.releasePointerCapture(activePointerId);
-          } catch (err) {}
-          activePointerId = null;
-        }
-      }
-
-      dragContainer.addEventListener("pointerdown", startCarouselDrag);
-      window.addEventListener("pointermove", moveCarouselDrag);
-      window.addEventListener("pointerup", endCarouselDrag);
-      window.addEventListener("pointercancel", endCarouselDrag);
+      });
 
       /* =========================================================
          BOTTONE FOTO (CIRCLE 1) & PARTICELLE
@@ -1873,8 +1796,7 @@
         rotY = 0;
         velX = 0;
         velY = 0;
-        userZoomOffset = 0;
-        pauseUntil = 0;
+        radius = 275;
         currentHue = 0;
         colorIndex = 0;
         setRgbAutoCycle(false);
@@ -1901,7 +1823,11 @@
         }, 1200);
       }
 
-      function handleRightPanelAction(e) {
+      rightPanel.addEventListener("pointerdown", function(e) {
+        e.stopPropagation();
+      });
+
+      rightPanel.addEventListener("click", function(e) {
         const btn = e.target.closest("[data-action]");
         if (!btn) return;
         e.preventDefault();
@@ -1918,12 +1844,7 @@
         } else if (act === "fix") {
           runRealFix();
         }
-      }
-
-      rightPanel.addEventListener("pointerdown", function(e) {
-        e.stopPropagation();
       });
-      rightPanel.addEventListener("click", handleRightPanelAction);
 
       moduleDrawer.addEventListener("pointerdown", function(e) {
         e.stopPropagation();
@@ -1965,7 +1886,7 @@
       syncEqCanvasResolution();
       renderTopEqualizer();
       applyCarouselTransform();
-      requestAnimationFrame(animateCarouselRAF);
+      animateCarouselLoop();
       initGeoAndSign();
       updateMetadata(true);
       metadataTimer = setInterval(updateMetadata, AUTO_REFRESH_MS);
