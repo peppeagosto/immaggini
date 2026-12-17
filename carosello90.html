@@ -1,1 +1,1922 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>CARUSEL EL DIABLO - TOP BAR WIDGET</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Orbitron:wght@500;700;900&display=swap');
 
+    :root {
+      --main-color: #ff0033;
+      --top-gold: #ffd700;
+      --top-cyan: #00ffff;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    input,
+    textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    html,
+    body {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      touch-action: manipulation;
+      pointer-events: auto;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 240, 153, 0.18) 0%, rgba(212, 155, 0, 0.10) 36%, rgba(110, 72, 0, 0.06) 62%, #070501 90%);
+      background-color: #070501;
+    }
+
+    /* =========================================================
+       COMANDI IN ALTO: PLAY, EQUALIZER E VOLUME
+       ========================================================= */
+    #top-controls {
+      position: absolute;
+      top: 56px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 9500;
+      pointer-events: none;
+    }
+
+    .top-play-btn {
+      pointer-events: auto;
+      flex-shrink: 0;
+      transform: translateY(6px);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--top-gold);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 240, 153, 0.25), rgba(14, 12, 18, 0.94) 72%);
+      color: var(--top-gold);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(255, 215, 0, 0.35), inset 0 0 8px rgba(255, 215, 0, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .top-play-btn:hover {
+      transform: translateY(6px) scale(1.07);
+      box-shadow: 0 0 24px rgba(255, 215, 0, 0.75);
+    }
+
+    .top-play-btn.playing {
+      background: radial-gradient(circle at 30% 25%, #fff7c2, #ffd700 55%, #a87400 100%);
+      color: #1c1200;
+      box-shadow: 0 0 26px rgba(255, 215, 0, 0.9);
+    }
+
+    #topEqCanvas {
+      pointer-events: none;
+      flex: 1;
+      width: 100%;
+      min-width: 120px;
+      margin: 0 28px;
+      height: 42px;
+      display: block;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    #topVolumeSlider {
+      pointer-events: auto;
+      flex-shrink: 0;
+      transform: translateY(8px);
+      -webkit-appearance: none;
+      appearance: none;
+      width: 126px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--top-cyan) 0%, var(--main-color) 100%);
+      outline: none;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
+    }
+
+    #topVolumeSlider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #000000;
+      box-shadow: 0 0 10px var(--top-gold);
+      cursor: pointer;
+    }
+
+    #topVolumeSlider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #000000;
+      box-shadow: 0 0 10px var(--top-gold);
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       PARTICELLE E PANNELLI LATERALI
+       ========================================================= */
+    #particles-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    #particles-layer.hidden-fx {
+      display: none;
+    }
+
+    .gold-particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #fff4b8 32%, var(--top-gold) 68%, var(--main-color) 100%);
+      box-shadow: 0 0 10px #ffffff, 0 0 18px var(--top-gold), 0 0 28px var(--main-color);
+      opacity: 0;
+      animation: particleFloat var(--dur, 7s) linear infinite, particleTwinkle var(--twinkle, 2s) ease-in-out infinite alternate;
+    }
+
+    .gold-star {
+      position: absolute;
+      width: var(--size, 12px);
+      height: var(--size, 12px);
+      background: linear-gradient(135deg, #ffffff 0%, var(--top-gold) 48%, var(--main-color) 100%);
+      clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+      filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 16px var(--top-gold)) drop-shadow(0 0 24px var(--main-color));
+      opacity: 0;
+      animation: starDrift var(--dur, 8s) ease-in-out infinite, starPulse var(--twinkle, 2.2s) ease-in-out infinite alternate;
+    }
+
+    .music-note {
+      position: absolute;
+      font-size: var(--size, 20px);
+      font-weight: 900;
+      color: var(--note-color, var(--top-gold));
+      text-shadow: 0 0 10px #fff4b8, 0 0 20px var(--note-color, var(--top-gold)), 0 0 32px var(--main-color);
+      pointer-events: none;
+      opacity: 0;
+      animation: noteFloat var(--dur, 8.5s) ease-in-out infinite, noteGlow var(--twinkle, 2.4s) ease-in-out infinite alternate;
+    }
+
+    #left-panel {
+      position: absolute;
+      top: 118px;
+      left: 20px;
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    #right-panel {
+      position: absolute;
+      top: 118px;
+      right: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 9999;
+      pointer-events: auto;
+    }
+
+    .circle-toggle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid var(--top-gold);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 240, 153, 0.24), rgba(145, 102, 0, 0.30) 58%, rgba(16, 11, 2, 0.96) 100%);
+      color: var(--top-gold);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.25s ease;
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.8),
+        0 0 10px rgba(184, 134, 11, 0.32),
+        inset 0 0 8px rgba(212, 155, 0, 0.22);
+      pointer-events: auto;
+    }
+
+    .circle-toggle span {
+      pointer-events: none;
+    }
+
+    .circle-toggle .state-text {
+      font-size: 7.5px;
+      opacity: 0.9;
+      letter-spacing: 0.5px;
+    }
+
+    .circle-toggle.active {
+      border-color: #ffffff;
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, var(--top-gold) 45%, var(--main-color) 100%);
+      color: #14080c;
+      box-shadow:
+        0 0 16px var(--top-gold),
+        0 0 30px var(--main-color),
+        inset 0 0 10px rgba(255, 255, 255, 0.8);
+    }
+
+    .circle-toggle:hover {
+      transform: scale(1.08);
+      border-color: var(--top-cyan);
+      box-shadow:
+        0 0 18px var(--top-cyan),
+        0 0 32px rgba(250, 210, 1, 0.75);
+    }
+
+    /* =========================================================
+       CAROSELLO 3D CENTRATO (ABSOLUTE + ISOLATO DAGLI 8 TASTI)
+       ========================================================= */
+    #drag-container {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 28px;
+      perspective: 1800px;
+      perspective-origin: 50% 50%;
+      pointer-events: auto;
+      touch-action: none;
+      cursor: grab;
+      z-index: 5;
+    }
+
+    #drag-container:active {
+      cursor: grabbing;
+    }
+
+    #drag-container.hidden-carousel {
+      display: none !important;
+    }
+
+    #drag-container.drawer-open {
+      pointer-events: none;
+    }
+
+    #spin-container {
+      position: relative;
+      width: 130px;
+      height: 185px;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      transform: rotateX(-12deg) rotateY(0deg);
+      pointer-events: auto;
+    }
+
+    #spin-container img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      border-radius: 12px;
+      border: 1.5px solid var(--top-gold);
+      backface-visibility: visible;
+      transform-style: preserve-3d;
+      transform: var(--base-transform, rotateY(0deg) translateZ(275px));
+      pointer-events: auto;
+      -webkit-user-drag: none;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      -webkit-box-reflect: below 8px linear-gradient(transparent, transparent 62%, rgba(250, 210, 1, 0.22));
+      box-shadow:
+        0 0 14px 3px var(--gold-glow),
+        0 0 28px 6px var(--gold-deep),
+        inset 0 0 14px 2px rgba(255, 245, 185, 0.5);
+      animation: goldPulse 4s ease-in-out infinite alternate;
+    }
+
+    #spin-container img.has-song-cover {
+      object-position: center center;
+      background: #000;
+    }
+
+    #spin-container img:nth-child(4n+1) {
+      --gold-glow: rgba(255, 242, 166, 0.9);
+      --gold-deep: var(--main-color);
+      animation-delay: 0s;
+    }
+    #spin-container img:nth-child(4n+2) {
+      --gold-glow: var(--top-gold);
+      --gold-deep: rgba(153, 106, 0, 0.65);
+      animation-delay: 1s;
+    }
+    #spin-container img:nth-child(4n+3) {
+      --gold-glow: var(--top-cyan);
+      --gold-deep: rgba(122, 82, 0, 0.65);
+      animation-delay: 2s;
+    }
+    #spin-container img:nth-child(4n+4) {
+      --gold-glow: rgba(255, 226, 112, 0.9);
+      --gold-deep: var(--main-color);
+      animation-delay: 3s;
+    }
+
+    #spin-container img:hover,
+    #spin-container img.zoomed-photo {
+      transform: var(--base-transform) translateZ(85px) scale(1.34) !important;
+      transition-delay: 0s !important;
+      border-color: var(--top-cyan);
+      box-shadow:
+        0 0 26px 8px var(--top-gold),
+        0 0 60px 22px var(--main-color),
+        0 0 100px 38px rgba(166, 114, 0, 0.75),
+        inset 0 0 28px 8px rgba(255, 250, 205, 0.8);
+      z-index: 999;
+    }
+
+    #ground {
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotateX(90deg) translateZ(-105px);
+      background: radial-gradient(
+        circle at center,
+        rgba(255, 240, 153, 0.28) 0%,
+        rgba(250, 210, 1, 0.16) 30%,
+        rgba(153, 106, 0, 0.08) 56%,
+        transparent 75%
+      );
+      border-radius: 50%;
+      box-shadow: inset 0 0 55px rgba(212, 155, 0, 0.16);
+      pointer-events: none;
+    }
+
+    .carousel-center-title {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.35rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: linear-gradient(180deg, #ffffff 0%, var(--top-gold) 45%, var(--main-color) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 12px var(--top-gold)) drop-shadow(0 0 28px var(--main-color));
+      pointer-events: none;
+      z-index: 12;
+      animation: diabloCenterPulse 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes diabloCenterPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0.97);
+        filter: drop-shadow(0 0 10px var(--top-gold)) drop-shadow(0 0 20px var(--main-color));
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.04);
+        filter: drop-shadow(0 0 18px var(--top-cyan)) drop-shadow(0 0 34px var(--main-color));
+      }
+    }
+
+    /* =========================================================
+       WIDGET FISSO (FOTO ON)
+       ========================================================= */
+    #nvidia-widget-wrap {
+      display: none;
+      position: relative;
+      z-index: 60;
+      margin-top: 24px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-family: 'Orbitron', sans-serif;
+      pointer-events: auto;
+    }
+
+    #nvidia-widget-wrap.visible {
+      display: flex !important;
+    }
+
+    .nvidia-skin {
+      width: 380px;
+      height: 380px;
+      background: #000;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      box-shadow: 0 0 50px rgba(255, 255, 255, 0.12), 0 0 28px var(--main-color);
+      overflow: hidden;
+    }
+
+    .rotating-border {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 12px;
+      background: conic-gradient(from 0deg, #333, var(--top-cyan), var(--main-color), var(--top-gold), #333);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinBorder 2.5s linear infinite;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    #fallback-photo-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      border-radius: 50%;
+      z-index: 5;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .track-scroller-box {
+      width: 390px;
+      max-width: calc(100vw - 130px);
+      height: 34px;
+      overflow: hidden;
+      background: rgba(10, 10, 16, 0.92);
+      border: 1.5px solid var(--top-cyan);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 0 16px rgba(0, 255, 255, 0.25), inset 0 0 10px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+    }
+
+    .track-scroller-text {
+      color: var(--top-cyan);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding-left: 100%;
+      display: inline-block;
+      animation: titleScrollerOut 13s linear infinite;
+    }
+
+    #bottom-track-bar {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9000;
+      width: 440px;
+      max-width: calc(100vw - 130px);
+      pointer-events: none;
+    }
+
+    #bottom-track-bar.hidden-bar {
+      display: none;
+    }
+
+    @keyframes titleScrollerOut {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* =========================================================
+       DRAWER MODULI LATERALI
+       ========================================================= */
+    #module-drawer {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 720px;
+      max-width: calc(100vw - 110px);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #12070b 0%, #090c14 100%);
+      border: 2px solid var(--top-gold);
+      border-radius: 16px;
+      padding: 16px;
+      color: #ffffff;
+      z-index: 10000;
+      box-shadow: 0 0 35px rgba(0,0,0,0.95), 0 0 20px var(--main-color);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      pointer-events: auto;
+    }
+
+    #module-drawer.open { display: block; }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+    }
+
+    .drawer-title {
+      color: var(--top-gold);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .drawer-close {
+      background: var(--main-color);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .drawer-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .drawer-btn {
+      background: var(--top-gold);
+      color: #120508;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .drawer-input {
+      flex: 1;
+      min-width: 180px;
+      background: #070a10;
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .convert-frame-wrap {
+      margin-top: 12px;
+      width: 100%;
+      height: 360px;
+      background: #04060a;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 215, 0, 0.35);
+    }
+
+    .convert-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .stat-label { color: var(--top-gold); font-size: 10px; margin-bottom: 4px; }
+    .stat-val { font-size: 14px; font-weight: 900; color: #00ff88; word-break: break-word; }
+    .stat-muted { font-size: 11px; color: #ffcc66; }
+
+    .app-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .app-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================
+       SCHERMATA BLOCCO DOMINI NON AUTORIZZATI
+       ========================================================= */
+    #security-lock-screen {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: #050204;
+      color: var(--top-gold);
+      font-family: 'Orbitron', sans-serif;
+      z-index: 99999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 12px;
+    }
+
+    #security-lock-screen.locked {
+      display: flex !important;
+    }
+
+    @keyframes goldPulse {
+      0% { filter: brightness(0.95); }
+      100% { filter: brightness(1.09); }
+    }
+
+    @keyframes particleFloat {
+      0% { transform: translateY(30px) translateX(0px) scale(0.75); }
+      50% { transform: translateY(-35px) translateX(var(--drift, 22px)) scale(1.25); }
+      100% { transform: translateY(-100px) translateX(calc(var(--drift, 22px) * -0.6)) scale(0.75); }
+    }
+
+    @keyframes particleTwinkle {
+      0% { opacity: 0.25; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes starDrift {
+      0% { transform: translateY(25px) rotate(0deg) scale(0.8); }
+      50% { transform: translateY(-30px) rotate(120deg) scale(1.3); }
+      100% { transform: translateY(-85px) rotate(240deg) scale(0.8); }
+    }
+
+    @keyframes starPulse {
+      0% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes noteFloat {
+      0% { transform: translateY(35px) translateX(0px) rotate(-12deg) scale(0.8); }
+      50% { transform: translateY(-30px) translateX(var(--drift, 25px)) rotate(14deg) scale(1.2); }
+      100% { transform: translateY(-95px) translateX(calc(var(--drift, 25px) * -0.5)) rotate(-8deg) scale(0.85); }
+    }
+
+    @keyframes noteGlow {
+      0% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes spinBorder {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COMANDI IN ALTO: PLAY, EQUALIZER E VOLUME -->
+  <div id="top-controls">
+    <button type="button" id="topPlayBtn" class="top-play-btn" title="Play / Pausa">▶</button>
+
+    <canvas id="topEqCanvas" width="760" height="42" title="Equalizer Audio Reale"></canvas>
+
+    <input type="range" id="topVolumeSlider" min="0" max="1" step="0.01" value="0.5" title="Volume" aria-label="Volume" />
+  </div>
+
+  <div id="particles-layer"></div>
+  <div id="left-panel"></div>
+
+  <div id="right-panel">
+    <button type="button" class="circle-toggle" id="circle-1" data-action="foto" title="Mostra / Nascondi Foto">
+      <span>FOTO</span>
+      <span class="state-text">OFF</span>
+    </button>
+    <button type="button" class="circle-toggle" id="circle-2" data-action="color" title="Cambio colore / RGB">
+      <span>COL</span>
+      <span class="state-text">RGB</span>
+    </button>
+    <button type="button" class="circle-toggle" id="circle-3" data-action="module" data-mod="dj" title="DJ & Dediche">
+      <span>DJ</span>
+      <span class="state-text">DED</span>
+    </button>
+    <button type="button" class="circle-toggle active" id="circle-4" data-action="fx" title="Accendi / Spegni FX">
+      <span>FX</span>
+      <span class="state-text">ON</span>
+    </button>
+    <button type="button" class="circle-toggle" id="circle-5" data-action="module" data-mod="ascolti" title="Ascolti reali">
+      <span>ASC</span>
+      <span class="state-text">LIVE</span>
+    </button>
+    <button type="button" class="circle-toggle" id="circle-6" data-action="module" data-mod="citta" title="Città & Meteo reale">
+      <span>CITTA</span>
+      <span class="state-text">GEO</span>
+    </button>
+    <button type="button" class="circle-toggle" id="circle-7" data-action="module" data-mod="pc" title="Convertitore e strumenti">
+      <span>PC</span>
+      <span class="state-text">CONV</span>
+    </button>
+    <button type="button" class="circle-toggle" id="circle-8" data-action="fix" title="Ripristino e sincronizzazione">
+      <span>FIX</span>
+      <span class="state-text">SYNC</span>
+    </button>
+  </div>
+
+  <!-- CAROSELLO 3D CENTRATO (12 FOTO DI DEFAULT -> 12 COVER QUANDO C'È IL BRANO) -->
+  <div id="drag-container">
+    <div id="spin-container">
+      <img draggable="false" src="https://xatimg.com/image/BJjMQ4WfoclH.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/AGR7CnahLbqc.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/8p6AVFJrZ5jt.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/mFT4p8S2ZY0H.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/YESkP092Yskg.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/O3q5iTK6BIPa.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/SQjdHSiPec5V.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/Vp52Xx1KR3bY.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/CjLbEOOJTRkH.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/DRIReI1ZWnfU.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/vZ3Cvgx9VSiC.png" alt="" />
+      <img draggable="false" src="https://xatimg.com/image/AavfmugLflG1.png" alt="" />
+
+      <div class="carousel-center-title">EL DIABLO</div>
+      <div id="ground"></div>
+    </div>
+  </div>
+
+  <!-- BARRA TITOLI VISIBILE QUANDO IL WIDGET CIRCOLARE È CHIUSO -->
+  <div id="bottom-track-bar" class="track-scroller-box">
+    <span class="track-scroller-text track-title-sync">SISTEMA PRONTO - PREMI PLAY</span>
+  </div>
+
+  <!-- WIDGET FISSO (FOTO ON): SOLO ROTAZIONE DELLE 12 FOTO DI DEFAULT -->
+  <div id="nvidia-widget-wrap">
+    <div class="nvidia-skin" id="skin">
+      <div class="rotating-border"></div>
+      <img id="fallback-photo-art" draggable="false" src="https://xatimg.com/image/BJjMQ4WfoclH.png" alt="" />
+    </div>
+
+    <div id="widget-title-bar" class="track-scroller-box">
+      <span id="track-title" class="track-scroller-text track-title-sync">SISTEMA PRONTO - PREMI PLAY</span>
+    </div>
+  </div>
+
+  <div id="module-drawer">
+    <div class="drawer-head">
+      <span class="drawer-title" id="drawerTitle">MODULO</span>
+      <button type="button" class="drawer-close" id="drawerCloseBtn">CHIUDI</button>
+    </div>
+    <div id="drawerBody"></div>
+  </div>
+
+  <div id="security-lock-screen">
+    <div style="font-size: 20px; font-weight: 900; color: #ff0033;">ACCESSO NON AUTORIZZATO</div>
+    <div style="font-size: 12px; color: #ffd700;">WIDGET PROTETTO - EL DIABLO</div>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      /* =========================================================================
+         SICUREZZA ANTI-COPIA E CONTROLLO DOMINIO XAT / GITHUB
+         ========================================================================= */
+      const ALLOWED_HOSTS = [
+        "xat.com",
+        "xatradio.com",
+        "xat.me",
+        "xatproject.com",
+        "xatimg.com",
+        "github.io",
+        "googleusercontent.com",
+        "localhost",
+        "127.0.0.1"
+      ];
+
+      function isAuthorizedHost(hostname) {
+        const clean = String(hostname || "").toLowerCase().trim();
+        if (!clean || clean === "null") return true;
+        return ALLOWED_HOSTS.some((d) => clean === d || clean.endsWith("." + d));
+      }
+
+      function verifyEnvironmentSecurity() {
+        try {
+          const selfHost = (window.location.hostname || "").toLowerCase();
+          if (!selfHost || selfHost === "null" || isAuthorizedHost(selfHost)) {
+            return true;
+          }
+          return false;
+        } catch (e) {
+          return true;
+        }
+      }
+
+      function initAntiCopyShield(audioInstance) {
+        document.addEventListener("contextmenu", function(e) {
+          e.preventDefault();
+          return false;
+        });
+
+        document.addEventListener("dragstart", function(e) {
+          e.preventDefault();
+          return false;
+        });
+
+        document.addEventListener("selectstart", function(e) {
+          if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) {
+            return true;
+          }
+          e.preventDefault();
+          return false;
+        });
+
+        document.addEventListener("copy", function(e) {
+          if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) {
+            return true;
+          }
+          e.preventDefault();
+          return false;
+        });
+
+        document.addEventListener("cut", function(e) {
+          if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) {
+            return true;
+          }
+          e.preventDefault();
+          return false;
+        });
+
+        document.addEventListener("keydown", function(e) {
+          const k = String(e.key || "").toUpperCase();
+          const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+          if (k === "F12") {
+            e.preventDefault();
+            return false;
+          }
+          if (ctrlOrMeta && e.shiftKey && (k === "I" || k === "J" || k === "C" || k === "K")) {
+            e.preventDefault();
+            return false;
+          }
+          if (ctrlOrMeta && (k === "U" || k === "S" || k === "P")) {
+            e.preventDefault();
+            return false;
+          }
+          if (ctrlOrMeta && k === "A" && !(e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA"))) {
+            e.preventDefault();
+            return false;
+          }
+        });
+
+        if (!verifyEnvironmentSecurity()) {
+          const lockEl = document.getElementById("security-lock-screen");
+          if (lockEl) lockEl.classList.add("locked");
+          try {
+            if (audioInstance) {
+              audioInstance.pause();
+              audioInstance.src = "";
+            }
+          } catch (e) {}
+          return false;
+        }
+        return true;
+      }
+
+      /* =========================================================================
+         CONFIGURAZIONE STREAM UNICO (stm2.srvif.com:7198) + COVER ITUNES / DEEZER
+         ========================================================================= */
+      const streamConfig = {
+        url: "https://stm2.srvif.com:7198",
+        sid: 1
+      };
+      const CONVERT_URL = "https://xat.com/convert";
+      const AUTO_REFRESH_MS = 10000;
+
+      const CAROUSEL_12_PHOTOS = [
+        "https://xatimg.com/image/BJjMQ4WfoclH.png",
+        "https://xatimg.com/image/AGR7CnahLbqc.png",
+        "https://xatimg.com/image/8p6AVFJrZ5jt.png",
+        "https://xatimg.com/image/mFT4p8S2ZY0H.png",
+        "https://xatimg.com/image/YESkP092Yskg.png",
+        "https://xatimg.com/image/O3q5iTK6BIPa.png",
+        "https://xatimg.com/image/SQjdHSiPec5V.png",
+        "https://xatimg.com/image/Vp52Xx1KR3bY.png",
+        "https://xatimg.com/image/CjLbEOOJTRkH.png",
+        "https://xatimg.com/image/DRIReI1ZWnfU.png",
+        "https://xatimg.com/image/vZ3Cvgx9VSiC.png",
+        "https://xatimg.com/image/AavfmugLflG1.png"
+      ];
+
+      const radio = new Audio(streamConfig.url + "/;type=mp3");
+      radio.crossOrigin = "anonymous";
+      radio.preload = "none";
+
+      if (!initAntiCopyShield(radio)) {
+        return;
+      }
+
+      let isStarting = false;
+      let currentSongTitle = "";
+      let currentCoverUrl = "";
+      let currentListeners = "N/D";
+      let convertFrameVisible = true;
+      let lastDedicaText = "";
+      let fallbackPhotoIndex = 0;
+      let coverSearchToken = 0;
+
+      let geoData = {
+        city: "TORINO",
+        ip: "0.0.0.0",
+        sign: "...",
+        date: "..."
+      };
+
+      const fallbackPhotoArt = document.getElementById("fallback-photo-art");
+      const topPlayBtn = document.getElementById("topPlayBtn");
+      const topVolumeSlider = document.getElementById("topVolumeSlider");
+      const widBtn = document.getElementById("circle-1");
+      const colBtn = document.getElementById("circle-2");
+      const fixBtn = document.getElementById("circle-8");
+      const rightPanel = document.getElementById("right-panel");
+      const dragContainer = document.getElementById("drag-container");
+      const spinContainer = document.getElementById("spin-container");
+      const nvidiaWrap = document.getElementById("nvidia-widget-wrap");
+      const bottomTrackBar = document.getElementById("bottom-track-bar");
+      const particlesLayer = document.getElementById("particles-layer");
+      const moduleDrawer = document.getElementById("module-drawer");
+      const drawerBody = document.getElementById("drawerBody");
+      const drawerCloseBtn = document.getElementById("drawerCloseBtn");
+
+      const eqCanvas = document.getElementById("topEqCanvas");
+      const eqCtx = eqCanvas.getContext("2d");
+
+      radio.volume = parseFloat(topVolumeSlider.value);
+
+      let widgetVisible = false;
+      let isAudioPlaying = false;
+      let metadataTimer = null;
+      let fxEnabled = true;
+      let colorIndex = 0;
+      let rgbAutoMode = false;
+      let rgbCycleTimer = null;
+      let currentHue = 0;
+
+      const COLOR_THEMES = [
+        { label: "ORO", main: "#ff0033", gold: "#ffd700", cyan: "#00ffff" },
+        { label: "CYAN", main: "#0099ff", gold: "#00ffff", cyan: "#ffd700" },
+        { label: "NEON", main: "#ff00aa", gold: "#00ff88", cyan: "#00ffff" },
+        { label: "FIRE", main: "#ff3300", gold: "#ffaa00", cyan: "#ffee88" }
+      ];
+
+      /* =========================================================
+         EQUALIZER IN ALTO AL CENTRO
+         ========================================================= */
+      let eqAudioCtx = null;
+      let eqAnalyser = null;
+      let eqSourceNode = null;
+      let eqFreqData = null;
+
+      const eqBarCount = 56;
+      const eqSmoothHeights = new Array(eqBarCount).fill(4);
+      const eqPeakHeights = new Array(eqBarCount).fill(5);
+      let eqPhase = 0;
+
+      function syncEqCanvasResolution() {
+        const rect = eqCanvas.getBoundingClientRect();
+        const targetW = Math.max(140, Math.round(rect.width || 400));
+        const targetH = Math.max(30, Math.round(rect.height || 42));
+        if (eqCanvas.width !== targetW || eqCanvas.height !== targetH) {
+          eqCanvas.width = targetW;
+          eqCanvas.height = targetH;
+        }
+      }
+
+      window.addEventListener("resize", syncEqCanvasResolution);
+
+      function initRealAudioAnalyser() {
+        try {
+          if (!eqAudioCtx) {
+            const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+            eqAudioCtx = new AudioCtxClass();
+          }
+          if (eqAudioCtx.state === "suspended") {
+            eqAudioCtx.resume();
+          }
+          if (!eqSourceNode) {
+            eqSourceNode = eqAudioCtx.createMediaElementSource(radio);
+            eqAnalyser = eqAudioCtx.createAnalyser();
+            eqAnalyser.fftSize = 256;
+            eqAnalyser.smoothingTimeConstant = 0.78;
+            eqSourceNode.connect(eqAnalyser);
+            eqAnalyser.connect(eqAudioCtx.destination);
+            eqFreqData = new Uint8Array(eqAnalyser.frequencyBinCount);
+          }
+        } catch (e) {}
+      }
+
+      function readRealAudioLevels() {
+        const levels = new Array(eqBarCount).fill(0.1);
+        if (!isAudioPlaying) {
+          return levels;
+        }
+
+        let liveEnergy = 0;
+        if (eqAnalyser && eqFreqData) {
+          eqAnalyser.getByteFrequencyData(eqFreqData);
+          const usableBins = Math.max(1, Math.floor(eqFreqData.length * 0.75));
+          for (let i = 0; i < eqBarCount; i++) {
+            const binIdx = Math.min(usableBins - 1, Math.floor((i / eqBarCount) * usableBins));
+            const norm = eqFreqData[binIdx] / 255;
+            levels[i] = norm;
+            liveEnergy += norm;
+          }
+        }
+
+        if (liveEnergy > 0.4) {
+          return levels;
+        }
+
+        eqPhase += 0.16;
+        const volBoost = Math.max(0.25, parseFloat(topVolumeSlider.value) || 0.5);
+        for (let i = 0; i < eqBarCount; i++) {
+          const edgeFade = Math.sin((i / Math.max(1, eqBarCount - 1)) * Math.PI);
+          const waveA = Math.abs(Math.sin(eqPhase + i * 0.36));
+          const waveB = Math.abs(Math.cos(eqPhase * 0.75 - i * 0.21));
+          const pulse = (waveA * 0.65 + waveB * 0.35) * (0.45 + edgeFade * 0.65) * volBoost;
+          levels[i] = Math.min(1, Math.max(0.08, pulse));
+        }
+        return levels;
+      }
+
+      function renderTopEqualizer() {
+        requestAnimationFrame(renderTopEqualizer);
+        syncEqCanvasResolution();
+
+        const w = eqCanvas.width;
+        const h = eqCanvas.height;
+        eqCtx.clearRect(0, 0, w, h);
+
+        const targetLevels = readRealAudioLevels();
+        const mainColor = getComputedStyle(document.documentElement).getPropertyValue("--main-color").trim() || "#ff0033";
+        const goldColor = getComputedStyle(document.documentElement).getPropertyValue("--top-gold").trim() || "#ffd700";
+        const cyanColor = getComputedStyle(document.documentElement).getPropertyValue("--top-cyan").trim() || "#00ffff";
+
+        const gap = 3;
+        const totalGap = gap * (eqBarCount - 1);
+        const barWidth = Math.max(2, (w - totalGap) / eqBarCount);
+        const maxBarHeight = h - 7;
+
+        for (let i = 0; i < eqBarCount; i++) {
+          const minIdleH = isAudioPlaying ? 3 : 4;
+          const targetH = Math.max(minIdleH, targetLevels[i] * maxBarHeight);
+          if (targetH > eqSmoothHeights[i]) {
+            eqSmoothHeights[i] += (targetH - eqSmoothHeights[i]) * 0.44;
+          } else {
+            eqSmoothHeights[i] += (targetH - eqSmoothHeights[i]) * 0.18;
+          }
+
+          const currentH = eqSmoothHeights[i];
+          if (currentH >= eqPeakHeights[i]) {
+            eqPeakHeights[i] = currentH;
+          } else {
+            eqPeakHeights[i] = Math.max(minIdleH, eqPeakHeights[i] - 0.55);
+          }
+
+          const x = i * (barWidth + gap);
+          const y = h - 3 - currentH;
+
+          const grad = eqCtx.createLinearGradient(0, h - 3, 0, 3);
+          grad.addColorStop(0, mainColor);
+          grad.addColorStop(0.6, goldColor);
+          grad.addColorStop(1, cyanColor);
+
+          eqCtx.fillStyle = grad;
+          eqCtx.fillRect(x, y, barWidth, currentH);
+
+          if (eqPeakHeights[i] > 3) {
+            const peakY = Math.max(2, h - 6 - eqPeakHeights[i]);
+            eqCtx.fillStyle = "#ffffff";
+            eqCtx.fillRect(x, peakY, barWidth, 2);
+          }
+        }
+      }
+
+      /* =========================================================
+         CAROSELLO 3D CENTRATO (12 IMMAGINI) + COVER SU TUTTE E 12
+         ========================================================= */
+      let radius = 275;
+
+      function getCarouselImgs() {
+        return Array.from(spinContainer.querySelectorAll("img"));
+      }
+
+      function layoutCarousel() {
+        const imgs = getCarouselImgs();
+        const total = imgs.length;
+        imgs.forEach((img, idx) => {
+          const angle = (360 / total) * idx;
+          img.style.setProperty("--base-transform", `rotateY(${angle}deg) translateZ(${radius}px)`);
+        });
+      }
+
+      function setCarouselAllCovers(imgUrl) {
+        const imgs = getCarouselImgs();
+        imgs.forEach((img, idx) => {
+          if (imgUrl) {
+            img.src = imgUrl;
+            img.classList.add("has-song-cover");
+          } else {
+            img.src = CAROUSEL_12_PHOTOS[idx] || "";
+            img.classList.remove("has-song-cover");
+          }
+        });
+      }
+
+      /* =========================================================
+         TITOLI E COVER (DOPPIO MOTORE ITUNES + DEEZER + 12 FOTO DEFAULT)
+         ========================================================= */
+      function cycleFallbackPhoto() {
+        if (!CAROUSEL_12_PHOTOS.length) return;
+        fallbackPhotoIndex = (fallbackPhotoIndex + 1) % CAROUSEL_12_PHOTOS.length;
+        fallbackPhotoArt.src = CAROUSEL_12_PHOTOS[fallbackPhotoIndex];
+      }
+
+      setInterval(cycleFallbackPhoto, 3200);
+
+      function applyCoverUrl(imgUrl, backupUrl) {
+        if (!imgUrl) {
+          clearCoverArt();
+          return;
+        }
+        const preloader = new Image();
+        preloader.onload = function() {
+          currentCoverUrl = imgUrl;
+          setCarouselAllCovers(imgUrl);
+        };
+        preloader.onerror = function() {
+          if (backupUrl && backupUrl !== imgUrl) {
+            applyCoverUrl(backupUrl, "");
+          } else {
+            clearCoverArt();
+          }
+        };
+        preloader.src = imgUrl;
+      }
+
+      function clearCoverArt() {
+        currentCoverUrl = "";
+        setCarouselAllCovers("");
+      }
+
+      function decodeHtmlEntities(str) {
+        const txt = document.createElement("textarea");
+        txt.innerHTML = String(str || "");
+        return txt.value;
+      }
+
+      function injectMarquee(text) {
+        const cleanText = decodeHtmlEntities(text).trim();
+        const fullText = lastDedicaText && !cleanText.startsWith("DEDICA:")
+          ? `DEDICA: ${lastDedicaText}  •  ${cleanText}`
+          : cleanText;
+        document.querySelectorAll(".track-title-sync").forEach((el) => {
+          el.textContent = fullText;
+        });
+      }
+
+      function sanitizeSearchTerm(raw) {
+        return decodeHtmlEntities(raw)
+          .replace(/\.(mp3|wav|flac|m4a|ogg)$/i, " ")
+          .replace(/^\s*\d{1,3}[\.\-\)\s]+/, " ")
+          .replace(/[_]+/g, " ")
+          .replace(/\(.*?\)|\[.*?\]/g, " ")
+          .replace(/\b(official|video|audio|lyrics|lyric|remix|edit|radio|live|hd|4k|feat\.?|ft\.?|mp3|hq|full|version)\b/gi, " ")
+          .replace(/[^\w\sÀ-ÿ'-]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function queryItunes(term, entity) {
+        const q = sanitizeSearchTerm(term);
+        if (!q || q.length < 2 || typeof $ === "undefined") return Promise.resolve(null);
+        const entParam = entity ? "&entity=" + encodeURIComponent(entity) : "";
+        return new Promise((resolve) => {
+          $.ajax({
+            url: "https://itunes.apple.com/search?term=" + encodeURIComponent(q) + "&media=music" + entParam + "&limit=5",
+            dataType: "jsonp",
+            timeout: 4500,
+            success: function(res) {
+              const hit = res && Array.isArray(res.results)
+                ? res.results.find((r) => r && r.artworkUrl100)
+                : null;
+              if (hit) {
+                const orig = String(hit.artworkUrl100);
+                const hiRes = orig.replace(/\/\d+x\d+bb\./, "/600x600bb.").replace("100x100", "600x600");
+                resolve({ hiRes: hiRes, backup: orig });
+              } else {
+                resolve(null);
+              }
+            },
+            error: function() {
+              resolve(null);
+            }
+          });
+        });
+      }
+
+      function queryDeezer(term) {
+        const q = sanitizeSearchTerm(term);
+        if (!q || q.length < 2 || typeof $ === "undefined") return Promise.resolve(null);
+        return new Promise((resolve) => {
+          $.ajax({
+            url: "https://api.deezer.com/search?q=" + encodeURIComponent(q) + "&limit=5&output=jsonp",
+            dataType: "jsonp",
+            timeout: 4500,
+            success: function(res) {
+              const item = res && Array.isArray(res.data)
+                ? res.data.find((d) => d && ((d.album && (d.album.cover_big || d.album.cover_medium)) || (d.artist && (d.artist.picture_big || d.artist.picture_medium))))
+                : null;
+              if (item) {
+                const hiRes = (item.album && (item.album.cover_big || item.album.cover_medium))
+                  || (item.artist && (item.artist.picture_big || item.artist.picture_medium))
+                  || "";
+                const backup = (item.album && item.album.cover_medium) || (item.artist && item.artist.picture_medium) || "";
+                resolve(hiRes ? { hiRes: hiRes, backup: backup } : null);
+              } else {
+                resolve(null);
+              }
+            },
+            error: function() {
+              resolve(null);
+            }
+          });
+        });
+      }
+
+      async function searchCoverMultiEngine(rawSongTitle) {
+        const decoded = decodeHtmlEntities(rawSongTitle);
+        const fullClean = sanitizeSearchTerm(decoded);
+        if (!fullClean || /^(SISTEMA PRONTO|STREAM OFFLINE|SISTEMA OFFLINE|EL DIABLO RADIO)$/i.test(fullClean)) {
+          clearCoverArt();
+          return;
+        }
+
+        const myToken = ++coverSearchToken;
+        const parts = decoded.split(/\s*[-–|]\s*/).map(sanitizeSearchTerm).filter((p) => p.length >= 2);
+        const songQueries = [fullClean];
+        if (parts.length >= 3) {
+          songQueries.push(parts[1] + " " + parts[2]);
+          songQueries.push(parts[2]);
+        } else if (parts.length === 2) {
+          songQueries.push(parts[1]);
+        }
+        const uniqueSongQueries = [...new Set(songQueries)];
+
+        for (const q of uniqueSongQueries) {
+          const hit = await queryItunes(q, "song");
+          if (myToken !== coverSearchToken) return;
+          if (hit) {
+            applyCoverUrl(hit.hiRes, hit.backup);
+            return;
+          }
+        }
+
+        for (const q of uniqueSongQueries) {
+          const hit = await queryDeezer(q);
+          if (myToken !== coverSearchToken) return;
+          if (hit) {
+            applyCoverUrl(hit.hiRes, hit.backup);
+            return;
+          }
+        }
+
+        const artistQuery = parts.length >= 3 ? parts[1] : parts[0];
+        if (artistQuery && artistQuery !== fullClean) {
+          const artistItunes = await queryItunes(artistQuery, "");
+          if (myToken !== coverSearchToken) return;
+          if (artistItunes) {
+            applyCoverUrl(artistItunes.hiRes, artistItunes.backup);
+            return;
+          }
+
+          const artistDeezer = await queryDeezer(artistQuery);
+          if (myToken !== coverSearchToken) return;
+          if (artistDeezer) {
+            applyCoverUrl(artistDeezer.hiRes, artistDeezer.backup);
+            return;
+          }
+        }
+
+        if (myToken === coverSearchToken) {
+          clearCoverArt();
+        }
+      }
+
+      function updateMetadata(force = false) {
+        if ((isStarting && !force) || typeof $ === "undefined") return;
+        $.ajax({
+          url: streamConfig.url + "/stats?sid=" + streamConfig.sid + "&json=1&callback=?",
+          dataType: "jsonp",
+          timeout: 4500,
+          success: function(data) {
+            if (data && typeof data.currentlisteners !== "undefined") {
+              currentListeners = String(data.currentlisteners);
+            }
+            const rawTitle = data && (data.songtitle || data.title || data.currentsong)
+              ? decodeHtmlEntities(data.songtitle || data.title || data.currentsong).trim()
+              : "";
+
+            if (rawTitle) {
+              const upperTitle = rawTitle.toUpperCase();
+              if (upperTitle !== currentSongTitle || force || !currentCoverUrl) {
+                currentSongTitle = upperTitle;
+                injectMarquee(upperTitle);
+                searchCoverMultiEngine(rawTitle);
+              }
+            }
+          }
+        });
+      }
+
+      /* =========================================================
+         COLORE & RGB SYNC COMPLETO
+         ========================================================= */
+      function applyThemeColors(theme) {
+        document.documentElement.style.setProperty("--main-color", theme.main);
+        document.documentElement.style.setProperty("--top-gold", theme.gold);
+        document.documentElement.style.setProperty("--top-cyan", theme.cyan);
+      }
+
+      function setRgbAutoCycle(enabled) {
+        rgbAutoMode = Boolean(enabled);
+        if (rgbCycleTimer) {
+          clearInterval(rgbCycleTimer);
+          rgbCycleTimer = null;
+        }
+        if (rgbAutoMode) {
+          colBtn.classList.add("active");
+          colBtn.querySelector(".state-text").textContent = "AUTO";
+          rgbCycleTimer = setInterval(() => {
+            currentHue = (currentHue + 4) % 360;
+            const mainHsl = `hsl(${currentHue}, 100%, 52%)`;
+            const goldHsl = `hsl(${(currentHue + 50) % 360}, 100%, 56%)`;
+            const cyanHsl = `hsl(${(currentHue + 180) % 360}, 100%, 55%)`;
+            document.documentElement.style.setProperty("--main-color", mainHsl);
+            document.documentElement.style.setProperty("--top-gold", goldHsl);
+            document.documentElement.style.setProperty("--top-cyan", cyanHsl);
+          }, 65);
+        } else {
+          const currentTheme = COLOR_THEMES[colorIndex % COLOR_THEMES.length];
+          applyThemeColors(currentTheme);
+          colBtn.classList.toggle("active", colorIndex > 0);
+          colBtn.querySelector(".state-text").textContent = currentTheme.label;
+        }
+      }
+
+      function toggleQuickColor() {
+        if (!rgbAutoMode && colorIndex < COLOR_THEMES.length - 1) {
+          colorIndex++;
+          setRgbAutoCycle(false);
+        } else if (!rgbAutoMode) {
+          setRgbAutoCycle(true);
+        } else {
+          colorIndex = 0;
+          setRgbAutoCycle(false);
+        }
+      }
+
+      /* =========================================================
+         CITTÀ & METEO REALE (CITTA GEO)
+         ========================================================= */
+      function initGeoAndSign() {
+        if (typeof $ !== "undefined") {
+          $.getJSON("https://ipapi.co/json/", function(d) {
+            if (d) {
+              geoData.city = d.city ? String(d.city).toUpperCase() : "TORINO";
+              geoData.ip = d.ip || "0.0.0.0";
+            }
+          });
+        }
+
+        const d = new Date();
+        geoData.date = d.toLocaleDateString("it-IT", { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
+        const signs = [
+          { n: "CAPRICORNO", m: 1, d: 20 },
+          { n: "ACQUARIO", m: 2, d: 19 },
+          { n: "PESCI", m: 3, d: 20 },
+          { n: "ARIETE", m: 4, d: 20 },
+          { n: "TORO", m: 5, d: 20 },
+          { n: "GEMELLI", m: 6, d: 21 },
+          { n: "CANCRO", m: 7, d: 22 },
+          { n: "LEONE", m: 8, d: 23 },
+          { n: "VERGINE", m: 9, d: 22 },
+          { n: "BILANCIA", m: 10, d: 22 },
+          { n: "SCORPIONE", m: 11, d: 22 },
+          { n: "SAGITTARIO", m: 12, d: 21 }
+        ];
+        geoData.sign = (signs.find((s) => (d.getMonth() + 1 < s.m || (d.getMonth() + 1 === s.m && d.getDate() <= s.d))) || signs[0]).n;
+      }
+
+      function renderCityDrawerContent() {
+        if (!drawerBody) return;
+        drawerBody.innerHTML = `
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-label">CITTÀ & IP</div>
+              <div class="stat-val">${geoData.city} — ${geoData.ip}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">SEGNO & DATA</div>
+              <div class="stat-val">${geoData.sign} (${geoData.date})</div>
+            </div>
+          </div>
+          <div class="drawer-row" style="margin-top:12px;">
+            <button type="button" class="drawer-btn" data-drawer-action="refresh-city">AGGIORNA CITTÀ</button>
+          </div>
+        `;
+      }
+
+      /* =========================================================
+         AUDIO & PLAY / PAUSE
+         ========================================================= */
+      function syncTopPlayUI(playing) {
+        isAudioPlaying = Boolean(playing);
+        topPlayBtn.textContent = isAudioPlaying ? "⏸" : "▶";
+        topPlayBtn.classList.toggle("playing", isAudioPlaying);
+      }
+
+      function startRadioPlayback() {
+        if (isStarting) return;
+        isStarting = true;
+        radio.volume = parseFloat(topVolumeSlider.value);
+        initRealAudioAnalyser();
+
+        radio.play().then(() => {
+          isStarting = false;
+          syncTopPlayUI(true);
+          updateMetadata(true);
+        }).catch(() => {
+          isStarting = false;
+          syncTopPlayUI(false);
+          injectMarquee("STREAM OFFLINE");
+        });
+
+        if (!metadataTimer) {
+          metadataTimer = setInterval(updateMetadata, AUTO_REFRESH_MS);
+        }
+      }
+
+      function pauseRadioPlayback() {
+        radio.pause();
+        isStarting = false;
+        syncTopPlayUI(false);
+        injectMarquee("SISTEMA OFFLINE");
+      }
+
+      topPlayBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+      topPlayBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (isAudioPlaying || !radio.paused) {
+          pauseRadioPlayback();
+        } else {
+          startRadioPlayback();
+        }
+      });
+
+      topVolumeSlider.addEventListener("pointerdown", (e) => e.stopPropagation());
+      topVolumeSlider.addEventListener("input", (e) => {
+        radio.volume = parseFloat(e.target.value);
+      });
+
+      /* =========================================================
+         ROTAZIONE & DRAG DEL CAROSELLO 3D (CON SETPOINTERCAPTURE)
+         ========================================================= */
+      let rotX = -12;
+      let rotY = 0;
+      let velX = 0;
+      let velY = 0;
+      const autoSpinSpeed = 0.28;
+      let isDragging = false;
+      let activePointerId = null;
+      let startX = 0;
+      let startY = 0;
+      let movedDistance = 0;
+
+      function clampRotX(v) {
+        return Math.max(-75, Math.min(75, v));
+      }
+
+      function applyCarouselTransform() {
+        rotX = clampRotX(rotX);
+        spinContainer.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      }
+
+      function animateCarouselLoop() {
+        requestAnimationFrame(animateCarouselLoop);
+        if (dragContainer.classList.contains("hidden-carousel")) return;
+
+        if (!isDragging) {
+          if (Math.abs(velX) > 0.01 || Math.abs(velY) > 0.01) {
+            rotY = (rotY + velX) % 360;
+            rotX = clampRotX(rotX + velY);
+            velX *= 0.94;
+            velY *= 0.94;
+          } else {
+            rotY = (rotY + autoSpinSpeed) % 360;
+          }
+          applyCarouselTransform();
+        }
+      }
+
+      dragContainer.addEventListener("wheel", (e) => {
+        if (dragContainer.classList.contains("hidden-carousel")) return;
+        e.preventDefault();
+        radius = Math.max(170, Math.min(390, radius + (e.deltaY > 0 ? -16 : 16)));
+        layoutCarousel();
+      }, { passive: false });
+
+      dragContainer.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("#right-panel") || e.target.closest("#top-controls") || e.target.closest("#module-drawer")) return;
+        isDragging = true;
+        activePointerId = e.pointerId;
+        velX = 0;
+        velY = 0;
+        startX = e.clientX;
+        startY = e.clientY;
+        movedDistance = 0;
+        try { dragContainer.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      function onDragMove(e) {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        movedDistance += Math.abs(dx) + Math.abs(dy);
+        startX = e.clientX;
+        startY = e.clientY;
+
+        velX = dx * 0.38;
+        velY = -dy * 0.38;
+        rotY = (rotY + velX) % 360;
+        rotX = clampRotX(rotX + velY);
+        applyCarouselTransform();
+      }
+
+      function onDragEnd(e) {
+        if (!isDragging) return;
+        if (movedDistance < 6 && e && e.target && e.target.tagName === "IMG") {
+          const alreadyZoomed = e.target.classList.contains("zoomed-photo");
+          getCarouselImgs().forEach((i) => i.classList.remove("zoomed-photo"));
+          if (!alreadyZoomed) {
+            e.target.classList.add("zoomed-photo");
+          }
+        }
+        isDragging = false;
+        if (activePointerId !== null) {
+          try { dragContainer.releasePointerCapture(activePointerId); } catch (err) {}
+          activePointerId = null;
+        }
+      }
+
+      dragContainer.addEventListener("pointermove", onDragMove);
+      dragContainer.addEventListener("pointerup", onDragEnd);
+      dragContainer.addEventListener("pointercancel", onDragEnd);
+      window.addEventListener("pointermove", onDragMove);
+      window.addEventListener("pointerup", onDragEnd);
+      window.addEventListener("blur", () => { isDragging = false; });
+
+      /* =========================================================
+         BOTTONE FOTO (CIRCLE 1) & PARTICELLE
+         ========================================================= */
+      function setWidgetVisibility(show) {
+        widgetVisible = Boolean(show);
+        widBtn.classList.toggle("active", widgetVisible);
+        widBtn.querySelector(".state-text").textContent = widgetVisible ? "ON" : "OFF";
+        nvidiaWrap.classList.toggle("visible", widgetVisible);
+        dragContainer.classList.toggle("hidden-carousel", widgetVisible);
+        bottomTrackBar.classList.toggle("hidden-bar", widgetVisible);
+        if (widgetVisible && !currentSongTitle) {
+          updateMetadata(true);
+        }
+      }
+
+      function spawnParticles() {
+        particlesLayer.innerHTML = "";
+        const notes = ["♪", "♫", "♬", "♩"];
+        for (let i = 0; i < 28; i++) {
+          const kind = i % 3;
+          const el = document.createElement("div");
+          el.style.left = Math.random() * 100 + "%";
+          el.style.top = Math.random() * 100 + "%";
+          el.style.setProperty("--dur", (6 + Math.random() * 6).toFixed(1) + "s");
+          el.style.setProperty("--twinkle", (1.5 + Math.random() * 2).toFixed(1) + "s");
+          el.style.setProperty("--drift", ((Math.random() - 0.5) * 60).toFixed(0) + "px");
+          el.style.animationDelay = (-Math.random() * 8).toFixed(1) + "s";
+
+          if (kind === 0) {
+            el.className = "gold-particle";
+            const sz = (4 + Math.random() * 6).toFixed(1) + "px";
+            el.style.width = sz;
+            el.style.height = sz;
+          } else if (kind === 1) {
+            el.className = "gold-star";
+            el.style.setProperty("--size", (10 + Math.random() * 10).toFixed(1) + "px");
+          } else {
+            el.className = "music-note";
+            el.textContent = notes[i % notes.length];
+            el.style.setProperty("--size", (16 + Math.random() * 10).toFixed(0) + "px");
+            el.style.setProperty("--note-color", i % 2 === 0 ? "var(--top-gold)" : "var(--top-cyan)");
+          }
+          particlesLayer.appendChild(el);
+        }
+      }
+
+      function syncFxButtonUI() {
+        particlesLayer.classList.toggle("hidden-fx", !fxEnabled);
+        const fxBtn = document.getElementById("circle-4");
+        fxBtn.classList.toggle("active", fxEnabled);
+        fxBtn.querySelector(".state-text").textContent = fxEnabled ? "ON" : "OFF";
+        const drawerToggleBtn = document.getElementById("drawerFxToggleBtn");
+        if (drawerToggleBtn) {
+          drawerToggleBtn.textContent = `PARTICELLE & NOTE (${fxEnabled ? "ON" : "OFF"})`;
+        }
+      }
+
+      /* =========================================================
+         MODULI LATERALI & AZIONI
+         ========================================================= */
+      function openModule(name) {
+        const titleEl = document.getElementById("drawerTitle");
+
+        if (name === "dj") {
+          titleEl.textContent = "DJ & DEDICHE LIVE";
+          drawerBody.innerHTML = `
+            <div class="drawer-row">
+              <input type="text" id="dedicaInput" class="drawer-input" placeholder="Scrivi nome o dedica in diretta..." value="${lastDedicaText.replace(/"/g, "&quot;")}" />
+              <button type="button" class="drawer-btn" data-drawer-action="save-dedica">INVIA</button>
+            </div>
+            <div class="stat-muted">La dedica appare in scorrimento nella barra dei titoli.</div>
+          `;
+        } else if (name === "fx") {
+          titleEl.textContent = "EFFETTI VISIVI";
+          drawerBody.innerHTML = `
+            <div class="drawer-row">
+              <button type="button" id="drawerFxToggleBtn" class="drawer-btn" data-drawer-action="toggle-fx">PARTICELLE & NOTE (${fxEnabled ? "ON" : "OFF"})</button>
+              <button type="button" class="drawer-btn" data-drawer-action="toggle-color">CAMBIA COLORE / RGB</button>
+            </div>
+          `;
+        } else if (name === "ascolti") {
+          titleEl.textContent = "ASCOLTI & STATO STREAM";
+          drawerBody.innerHTML = `
+            <div class="stat-grid">
+              <div class="stat-box">
+                <div class="stat-label">ASCOLTATORI ATTIVI</div>
+                <div class="stat-val">${currentListeners}</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">BRANO IN ONDA</div>
+                <div class="stat-val">${currentSongTitle || "EL DIABLO RADIO ONLINE..."}</div>
+              </div>
+            </div>
+            <div class="drawer-row" style="margin-top:12px;">
+              <button type="button" class="drawer-btn" data-drawer-action="refresh-ascolti">AGGIORNA ORA</button>
+            </div>
+          `;
+        } else if (name === "citta") {
+          titleEl.textContent = "CITTÀ & METEO REALE";
+          renderCityDrawerContent();
+          initGeoAndSign();
+        } else if (name === "pc") {
+          titleEl.textContent = "CONVERTITORE & STREAM";
+          drawerBody.innerHTML = `
+            <div class="app-list">
+              <div class="app-item">
+                <span>Server Principale (Srvif :7198)</span>
+                <button type="button" class="drawer-btn" data-drawer-action="reconnect-stream">RICONNETTI</button>
+              </div>
+              <div class="app-item">
+                <span>Convertitore Xat</span>
+                <button type="button" class="drawer-btn" data-drawer-action="toggle-convert">${convertFrameVisible ? "NASCONDI" : "MOSTRA"}</button>
+              </div>
+            </div>
+            ${convertFrameVisible ? `<div class="convert-frame-wrap"><iframe src="${CONVERT_URL}" title="Xat Convert"></iframe></div>` : ""}
+          `;
+        }
+
+        moduleDrawer.classList.add("open");
+        dragContainer.classList.add("drawer-open");
+      }
+
+      function closeModule() {
+        moduleDrawer.classList.remove("open");
+        dragContainer.classList.remove("drawer-open");
+      }
+
+      function saveDedica() {
+        const inp = document.getElementById("dedicaInput");
+        if (!inp) return;
+        lastDedicaText = inp.value.trim();
+        injectMarquee(currentSongTitle || "SISTEMA PRONTO - PREMI PLAY");
+        closeModule();
+      }
+
+      function toggleParticles() {
+        fxEnabled = !fxEnabled;
+        syncFxButtonUI();
+      }
+
+      function reconnectMainStream() {
+        const wasPlaying = isAudioPlaying;
+        radio.src = streamConfig.url + "/;type=mp3";
+        radio.load();
+        currentSongTitle = "";
+        clearCoverArt();
+        updateMetadata(true);
+        if (wasPlaying) {
+          startRadioPlayback();
+        }
+      }
+
+      function runRealFix() {
+        rotX = -12;
+        rotY = 0;
+        velX = 0;
+        velY = 0;
+        radius = 275;
+        currentHue = 0;
+        colorIndex = 0;
+        setRgbAutoCycle(false);
+        fxEnabled = true;
+        spawnParticles();
+        syncFxButtonUI();
+        closeModule();
+        getCarouselImgs().forEach((i) => i.classList.remove("zoomed-photo"));
+        layoutCarousel();
+        applyCarouselTransform();
+        clearCoverArt();
+        updateMetadata(true);
+        initGeoAndSign();
+        syncEqCanvasResolution();
+        if (eqAudioCtx && eqAudioCtx.state === "suspended") {
+          eqAudioCtx.resume().catch(() => {});
+        }
+
+        fixBtn.classList.add("active");
+        fixBtn.querySelector(".state-text").textContent = "OK";
+        setTimeout(() => {
+          fixBtn.classList.remove("active");
+          fixBtn.querySelector(".state-text").textContent = "SYNC";
+        }, 1200);
+      }
+
+      rightPanel.addEventListener("pointerdown", function(e) {
+        e.stopPropagation();
+      });
+
+      rightPanel.addEventListener("click", function(e) {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const act = btn.getAttribute("data-action");
+        if (act === "foto") {
+          setWidgetVisibility(!widgetVisible);
+        } else if (act === "color") {
+          toggleQuickColor();
+        } else if (act === "module") {
+          openModule(btn.getAttribute("data-mod"));
+        } else if (act === "fx") {
+          toggleParticles();
+        } else if (act === "fix") {
+          runRealFix();
+        }
+      });
+
+      moduleDrawer.addEventListener("pointerdown", function(e) {
+        e.stopPropagation();
+      });
+
+      drawerCloseBtn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        closeModule();
+      });
+
+      drawerBody.addEventListener("click", function(e) {
+        const btn = e.target.closest("[data-drawer-action]");
+        if (!btn) return;
+        e.stopPropagation();
+        const act = btn.getAttribute("data-drawer-action");
+        if (act === "save-dedica") {
+          saveDedica();
+        } else if (act === "toggle-fx") {
+          toggleParticles();
+        } else if (act === "toggle-color") {
+          toggleQuickColor();
+        } else if (act === "refresh-ascolti") {
+          updateMetadata(true);
+          openModule("ascolti");
+        } else if (act === "refresh-city") {
+          initGeoAndSign();
+          setTimeout(() => renderCityDrawerContent(), 400);
+        } else if (act === "reconnect-stream") {
+          reconnectMainStream();
+        } else if (act === "toggle-convert") {
+          convertFrameVisible = !convertFrameVisible;
+          openModule("pc");
+        }
+      });
+
+      function bootAll() {
+        isDragging = false;
+        velX = 0;
+        velY = 0;
+        spawnParticles();
+        syncFxButtonUI();
+        injectMarquee("SISTEMA PRONTO - PREMI PLAY");
+        syncEqCanvasResolution();
+        layoutCarousel();
+        applyCarouselTransform();
+        renderTopEqualizer();
+        animateCarouselLoop();
+        initGeoAndSign();
+        updateMetadata(true);
+        if (!metadataTimer) {
+          metadataTimer = setInterval(updateMetadata, AUTO_REFRESH_MS);
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootAll);
+      } else {
+        bootAll();
+      }
+    })();
+  </script>
+</body>
+</html>
