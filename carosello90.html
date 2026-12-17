@@ -45,14 +45,13 @@
     }
 
     body {
+      position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
       background:
         radial-gradient(circle at 50% 50%, rgba(255, 240, 153, 0.18) 0%, rgba(212, 155, 0, 0.10) 36%, rgba(110, 72, 0, 0.06) 62%, #070501 90%);
       background-color: #070501;
-      perspective: 1800px;
-      perspective-origin: 50% 50%;
     }
 
     /* =========================================================
@@ -273,7 +272,7 @@
     }
 
     /* =========================================================
-       CAROSELLO 3D CENTRATO (12 FOTO DEFAULT O 12 COVER BRANO)
+       CAROSELLO 3D CENTRATO (ISOLATO DAGLI 8 TASTI)
        ========================================================= */
     #drag-container {
       position: fixed;
@@ -282,7 +281,8 @@
       justify-content: center;
       align-items: center;
       padding-top: 28px;
-      transform-style: preserve-3d;
+      perspective: 1800px;
+      perspective-origin: 50% 50%;
       pointer-events: auto;
       touch-action: none;
       cursor: grab;
@@ -295,6 +295,10 @@
 
     #drag-container.hidden-carousel {
       display: none !important;
+    }
+
+    #drag-container.drawer-open {
+      pointer-events: none;
     }
 
     #spin-container {
@@ -422,7 +426,7 @@
     }
 
     /* =========================================================
-       WIDGET FISSO (FOTO ON): SOLO ROTAZIONE DELLE 12 FOTO DI DEFAULT
+       WIDGET FISSO (FOTO ON)
        ========================================================= */
     #nvidia-widget-wrap {
       display: none;
@@ -1551,7 +1555,7 @@
       });
 
       /* =========================================================
-         ROTAZIONE & DRAG DEL CAROSELLO 3D (CON BLOCCO -75° / +75° E ROTELLINA)
+         ROTAZIONE & DRAG DEL CAROSELLO 3D (CON SETPOINTERCAPTURE)
          ========================================================= */
       let rotX = -12;
       let rotY = 0;
@@ -1559,6 +1563,7 @@
       let velY = 0;
       const autoSpinSpeed = 0.28;
       let isDragging = false;
+      let activePointerId = null;
       let startX = 0;
       let startY = 0;
       let movedDistance = 0;
@@ -1599,14 +1604,16 @@
       dragContainer.addEventListener("pointerdown", (e) => {
         if (e.target.closest("#right-panel") || e.target.closest("#top-controls") || e.target.closest("#module-drawer")) return;
         isDragging = true;
+        activePointerId = e.pointerId;
         velX = 0;
         velY = 0;
         startX = e.clientX;
         startY = e.clientY;
         movedDistance = 0;
+        try { dragContainer.setPointerCapture(e.pointerId); } catch (err) {}
       });
 
-      window.addEventListener("pointermove", (e) => {
+      function onDragMove(e) {
         if (!isDragging) return;
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
@@ -1619,10 +1626,11 @@
         rotY = (rotY + velX) % 360;
         rotX = clampRotX(rotX + velY);
         applyCarouselTransform();
-      });
+      }
 
-      window.addEventListener("pointerup", (e) => {
-        if (isDragging && movedDistance < 6 && e.target.tagName === "IMG") {
+      function onDragEnd(e) {
+        if (!isDragging) return;
+        if (movedDistance < 6 && e && e.target && e.target.tagName === "IMG") {
           const alreadyZoomed = e.target.classList.contains("zoomed-photo");
           getCarouselImgs().forEach((i) => i.classList.remove("zoomed-photo"));
           if (!alreadyZoomed) {
@@ -1630,10 +1638,18 @@
           }
         }
         isDragging = false;
-      });
+        if (activePointerId !== null) {
+          try { dragContainer.releasePointerCapture(activePointerId); } catch (err) {}
+          activePointerId = null;
+        }
+      }
 
+      dragContainer.addEventListener("pointermove", onDragMove);
+      dragContainer.addEventListener("pointerup", onDragEnd);
+      dragContainer.addEventListener("pointercancel", onDragEnd);
+      window.addEventListener("pointermove", onDragMove);
+      window.addEventListener("pointerup", onDragEnd);
       window.addEventListener("blur", () => { isDragging = false; });
-      window.addEventListener("pointercancel", () => { isDragging = false; });
 
       /* =========================================================
          BOTTONE FOTO (CIRCLE 1) & PARTICELLE
@@ -1754,10 +1770,12 @@
         }
 
         moduleDrawer.classList.add("open");
+        dragContainer.classList.add("drawer-open");
       }
 
       function closeModule() {
         moduleDrawer.classList.remove("open");
+        dragContainer.classList.remove("drawer-open");
       }
 
       function saveDedica() {
