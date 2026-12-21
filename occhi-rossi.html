@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<title>EL DIABLO</title>
+<style>
+body{
+  margin:0;
+  background:transparent;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+.container{
+  position:relative;
+  width:1308px;
+  height:484px;
+  background:transparent;
+}
+/* ===== CONTENITORE VIDEO ===== */
+.video-wrapper{
+  position:absolute;
+  top:0;
+  box-sizing:border-box;
+  width:270px;
+  height:484px;
+  padding:6px;
+  overflow:hidden;
+  z-index:1;
+  background:transparent;
+  border-radius:20px;
+  animation:fuocoGlow 1.6s ease-in-out infinite;
+}
+.left{left:0;}
+.right{right:0;}
+/* ===== BORDI FUOCO 6PX ===== */
+.video-wrapper::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  padding:6px;
+  border-radius:20px;
+  background:linear-gradient(
+    45deg,
+    #5c0000,
+    #b30000,
+    #ff1e00,
+    #ff5e00,
+    #ff9900,
+    #ffe033,
+    #ff5e00,
+    #ff1e00,
+    #b30000,
+    #5c0000
+  );
+  background-size:300% 300%;
+  animation:fuocoBordo 2.5s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+  z-index:2;
+}
+@keyframes fuocoBordo{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+@keyframes fuocoGlow{
+  0%,100%{
+    box-shadow:
+      0 0 8px #ff1e00,
+      0 0 18px #ff4500,
+      0 0 28px #ff8c00;
+  }
+  50%{
+    box-shadow:
+      0 0 12px #ff3300,
+      0 0 24px #ff6600,
+      0 0 38px #ffcc00;
+  }
+}
+/* ===== VIDEO OCCHI-ROSSI ===== */
+.side-video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  border-radius:14px;
+}
+
+/* ===== AREA CENTRALE EL DIABLO 3D ===== */
+.center-area{
+  position:absolute;
+  left:270px;
+  right:270px;
+  top:0;
+  bottom:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  perspective:900px;
+  pointer-events:none;
+  z-index:2;
+  overflow:visible;
+}
+
+/* ===== CANVAS PARTICELLE DI FUOCO ===== */
+.fire-canvas{
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  background:transparent;
+}
+#fireCanvasBack{z-index:1;}
+#fireCanvasFront{z-index:3;}
+
+/* Bagliore morbido di calore dal basso */
+.bottom-heat{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:150px;
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(
+    ellipse 48% 95% at 50% 100%,
+    rgba(255,95,0,0.42) 0%,
+    rgba(220,25,0,0.22) 42%,
+    rgba(255,40,0,0) 76%
+  );
+  animation:heatPulse 2.4s ease-in-out infinite;
+}
+@keyframes heatPulse{
+  0%,100%{opacity:.78;transform:scaleX(1);}
+  50%{opacity:1;transform:scaleX(1.06);}
+}
+
+.diablo-float{
+  position:relative;
+  z-index:2;
+  width:720px;
+  max-width:96%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transform-style:preserve-3d;
+  animation:diabloFloat 4.2s ease-in-out infinite;
+}
+@keyframes diabloFloat{
+  0%,100%{
+    transform:translateY(-15px) rotateX(9deg) rotateY(-4deg) scale(1);
+  }
+  50%{
+    transform:translateY(15px) rotateX(-5deg) rotateY(4deg) scale(1.03);
+  }
+}
+.diablo-svg{
+  width:100%;
+  height:auto;
+  overflow:visible;
+  animation:diabloAura 2.2s ease-in-out infinite;
+}
+@keyframes diabloAura{
+  0%,100%{
+    filter:
+      drop-shadow(0 0 8px rgba(255,40,0,.85))
+      drop-shadow(0 0 22px rgba(255,95,0,.6))
+      drop-shadow(0 16px 18px rgba(0,0,0,.85));
+  }
+  50%{
+    filter:
+      drop-shadow(0 0 14px rgba(255,90,0,1))
+      drop-shadow(0 0 34px rgba(255,165,0,.85))
+      drop-shadow(0 20px 22px rgba(0,0,0,.9));
+  }
+}
+
+/* ===== TESTO BASE SVG ===== */
+.diablo-font{
+  font-family:Impact,"Arial Black","Franklin Gothic Heavy",sans-serif;
+  font-size:150px;
+  font-weight:900;
+  letter-spacing:6px;
+  text-anchor:middle;
+}
+
+/* ===== ANIMAZIONE VENE DI FUOCO ===== */
+.vein-primary{
+  animation:veinPulseA 1.7s ease-in-out infinite;
+}
+.vein-secondary{
+  animation:veinPulseB 2.3s ease-in-out infinite;
+}
+.vein-micro-layer{
+  animation:veinPulseA 2.9s ease-in-out infinite reverse;
+}
+@keyframes veinPulseA{
+  0%,100%{opacity:.78;}
+  50%{opacity:1;}
+}
+@keyframes veinPulseB{
+  0%,100%{opacity:1;}
+  50%{opacity:.55;}
+}
+.lava-sweep{
+  animation:lavaSweep 3.4s linear infinite;
+}
+@keyframes lavaSweep{
+  0%{transform:translateX(-260px);}
+  100%{transform:translateX(260px);}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- occhi-rossi sinistra -->
+  <div class="video-wrapper left" data-name="occhi-rossi">
+    <video
+      id="occhi-rossi-sx"
+      class="side-video occhi-rossi"
+      title="occhi-rossi"
+      aria-label="occhi-rossi"
+      src="https://i.imgur.com/ABjkH14.mp4"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+      referrerpolicy="no-referrer"></video>
+  </div>
+
+  <!-- AREA CENTRALE: PARTICELLE DI FUOCO + TESTO 3D EL DIABLO -->
+  <div class="center-area">
+    <div class="bottom-heat" aria-hidden="true"></div>
+    <canvas id="fireCanvasBack" class="fire-canvas" width="768" height="484" aria-hidden="true"></canvas>
+
+    <div class="diablo-float">
+      <svg class="diablo-svg" viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EL DIABLO">
+        <defs>
+          <text id="diabloShape" class="diablo-font" x="400" y="168">EL DIABLO</text>
+
+          <clipPath id="diabloClip">
+            <use href="#diabloShape"/>
+          </clipPath>
+
+          <linearGradient id="rockFace" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#3a1610"/>
+            <stop offset="22%" stop-color="#1d0b08"/>
+            <stop offset="55%" stop-color="#0d0505"/>
+            <stop offset="85%" stop-color="#220a07"/>
+            <stop offset="100%" stop-color="#4d1100"/>
+          </linearGradient>
+
+          <linearGradient id="rimFire" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffe166"/>
+            <stop offset="35%" stop-color="#ff5e00"/>
+            <stop offset="70%" stop-color="#b80000"/>
+            <stop offset="100%" stop-color="#ff8c00"/>
+          </linearGradient>
+
+          <linearGradient id="lavaSweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="rgba(255,60,0,0)"/>
+            <stop offset="38%" stop-color="rgba(255,40,0,0.08)"/>
+            <stop offset="50%" stop-color="rgba(255,210,70,0.55)"/>
+            <stop offset="62%" stop-color="rgba(255,60,0,0.12)"/>
+            <stop offset="100%" stop-color="rgba(255,60,0,0)"/>
+          </linearGradient>
+
+          <radialGradient id="magmaPool" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff7a00" stop-opacity="0.45"/>
+            <stop offset="55%" stop-color="#c40c00" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+          </radialGradient>
+
+          <pattern id="microVeins" width="96" height="80" patternUnits="userSpaceOnUse">
+            <path d="M0 18 L14 26 L22 14 L38 22 L46 39 L62 32 L78 48 L96 42
+                     M22 14 L26 0 M46 39 L38 58 L24 68 L18 80
+                     M38 58 L54 66 L70 80 M62 32 L74 16 L88 0
+                     M14 26 L6 46 L0 54 M78 48 L84 68 L96 74"
+                  fill="none" stroke="#ff3300" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+            <path d="M0 18 L14 26 L22 14 L38 22 L46 39 L62 32 L78 48 L96 42
+                     M22 14 L26 0 M46 39 L38 58 L24 68 L18 80
+                     M38 58 L54 66 L70 80 M62 32 L74 16 L88 0
+                     M14 26 L6 46 L0 54 M78 48 L84 68 L96 74"
+                  fill="none" stroke="#ff9d00" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+            <path d="M0 18 L14 26 L22 14 L38 22 L46 39 L62 32 L78 48 L96 42
+                     M46 39 L38 58 L24 68 M62 32 L74 16 L88 0"
+                  fill="none" stroke="#fff4a8" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>
+          </pattern>
+
+          <filter id="fireHalo" x="-25%" y="-45%" width="150%" height="190%">
+            <feGaussianBlur stdDeviation="10" result="blur1"/>
+            <feMerge>
+              <feMergeNode in="blur1"/>
+              <feMergeNode in="blur1"/>
+            </feMerge>
+          </filter>
+          <filter id="veinBlur" x="-15%" y="-25%" width="130%" height="150%">
+            <feGaussianBlur stdDeviation="2.8" result="b"/>
+            <feMerge>
+              <feMergeNode in="b"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <filter id="veinCoreBlur" x="-15%" y="-25%" width="130%" height="150%">
+            <feGaussianBlur stdDeviation="0.9" result="b"/>
+            <feMerge>
+              <feMergeNode in="b"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <use href="#diabloShape" x="6" y="8" fill="#ff2600" stroke="#ff5500" stroke-width="12" filter="url(#fireHalo)" opacity="0.65"/>
+
+        <g id="extrusion3d">
+          <use href="#diabloShape" x="16" y="17" fill="#0d0302"/>
+          <use href="#diabloShape" x="15" y="16" fill="#170402"/>
+          <use href="#diabloShape" x="14" y="15" fill="#2b0602"/>
+          <use href="#diabloShape" x="13" y="14" fill="#470900"/>
+          <use href="#diabloShape" x="12" y="13" fill="#1c0503"/>
+          <use href="#diabloShape" x="11" y="12" fill="#7a1500"/>
+          <use href="#diabloShape" x="10" y="11" fill="#240603"/>
+          <use href="#diabloShape" x="9"  y="10" fill="#140403"/>
+          <use href="#diabloShape" x="8"  y="9"  fill="#a81d00"/>
+          <use href="#diabloShape" x="7"  y="8"  fill="#2d0804"/>
+          <use href="#diabloShape" x="6"  y="7"  fill="#1a0604"/>
+          <use href="#diabloShape" x="5"  y="6"  fill="#d93200"/>
+          <use href="#diabloShape" x="4"  y="5"  fill="#330a04"/>
+          <use href="#diabloShape" x="3"  y="4"  fill="#ff5900"/>
+          <use href="#diabloShape" x="2"  y="3"  fill="#4a0f00"/>
+          <use href="#diabloShape" x="1"  y="2"  fill="#ff9e00"/>
+        </g>
+
+        <use href="#diabloShape" fill="url(#rockFace)" stroke="#090202" stroke-width="2.5"/>
+
+        <g clip-path="url(#diabloClip)">
+          <ellipse cx="145" cy="115" rx="95" ry="62" fill="url(#magmaPool)"/>
+          <ellipse cx="320" cy="95"  rx="110" ry="68" fill="url(#magmaPool)"/>
+          <ellipse cx="510" cy="122" rx="125" ry="65" fill="url(#magmaPool)"/>
+          <ellipse cx="675" cy="105" rx="95" ry="60" fill="url(#magmaPool)"/>
+
+          <rect class="vein-micro-layer" x="40" y="30" width="720" height="175" fill="url(#microVeins)"/>
+
+          <g class="vein-primary" fill="none" stroke-linejoin="round" stroke-linecap="round">
+            <path filter="url(#veinBlur)" stroke="#ff2600" stroke-width="9"
+                  d="M78 62 L114 86 L98 112 L144 134 L126 168 L168 182
+                     M114 86 L156 72 L192 92 L228 74 L256 106 L296 86 L334 114 L318 158
+                     M144 134 L196 122 L230 148 L266 126
+                     M302 52 L322 76 L362 66 L396 102 L372 138 L404 176
+                     M396 102 L438 82 L462 50 L496 74 L478 118 L516 144 L488 180
+                     M438 82 L456 132 L430 162
+                     M496 74 L548 64 L578 96 L552 132 L588 168
+                     M578 96 L628 78 L660 112 L636 154 L676 178
+                     M660 112 L704 88 L732 118
+                     M660 112 L678 58 L718 46"/>
+            <path stroke="#ff7a00" stroke-width="4.4"
+                  d="M78 62 L114 86 L98 112 L144 134 L126 168 L168 182
+                     M114 86 L156 72 L192 92 L228 74 L256 106 L296 86 L334 114 L318 158
+                     M144 134 L196 122 L230 148 L266 126
+                     M302 52 L322 76 L362 66 L396 102 L372 138 L404 176
+                     M396 102 L438 82 L462 50 L496 74 L478 118 L516 144 L488 180
+                     M438 82 L456 132 L430 162
+                     M496 74 L548 64 L578 96 L552 132 L588 168
+                     M578 96 L628 78 L660 112 L636 154 L676 178
+                     M660 112 L704 88 L732 118
+                     M660 112 L678 58 L718 46"/>
+            <path filter="url(#veinCoreBlur)" stroke="#fff7b0" stroke-width="1.9"
+                  d="M78 62 L114 86 L98 112 L144 134 L126 168 L168 182
+                     M114 86 L156 72 L192 92 L228 74 L256 106 L296 86 L334 114 L318 158
+                     M144 134 L196 122 L230 148 L266 126
+                     M302 52 L322 76 L362 66 L396 102 L372 138 L404 176
+                     M396 102 L438 82 L462 50 L496 74 L478 118 L516 144 L488 180
+                     M438 82 L456 132 L430 162
+                     M496 74 L548 64 L578 96 L552 132 L588 168
+                     M578 96 L628 78 L660 112 L636 154 L676 178
+                     M660 112 L704 88 L732 118
+                     M660 112 L678 58 L718 46"/>
+          </g>
+
+          <g class="vein-secondary" fill="none" stroke-linejoin="round" stroke-linecap="round">
+            <path filter="url(#veinBlur)" stroke="#ff3300" stroke-width="5.5"
+                  d="M92 150 L118 134 L142 152 M186 58 L178 96 L204 128
+                     M248 168 L272 142 L300 164 M346 46 L360 88 L340 120
+                     M414 48 L428 96 L466 112 M524 102 L542 158 L516 174
+                     M606 54 L616 104 L592 136 M692 136 L712 162 L734 148"/>
+            <path stroke="#ffc933" stroke-width="1.6"
+                  d="M92 150 L118 134 L142 152 M186 58 L178 96 L204 128
+                     M248 168 L272 142 L300 164 M346 46 L360 88 L340 120
+                     M414 48 L428 96 L466 112 M524 102 L542 158 L516 174
+                     M606 54 L616 104 L592 136 M692 136 L712 162 L734 148"/>
+          </g>
+
+          <rect class="lava-sweep" x="150" y="30" width="500" height="175" fill="url(#lavaSweepGrad)" style="mix-blend-mode:screen;"/>
+        </g>
+
+        <use href="#diabloShape" fill="none" stroke="url(#rimFire)" stroke-width="2.6" opacity="0.92"/>
+      </svg>
+    </div>
+
+    <canvas id="fireCanvasFront" class="fire-canvas" width="768" height="484" aria-hidden="true"></canvas>
+  </div>
+
+  <!-- occhi-rossi destra -->
+  <div class="video-wrapper right" data-name="occhi-rossi">
+    <video
+      id="occhi-rossi-dx"
+      class="side-video occhi-rossi"
+      title="occhi-rossi"
+      aria-label="occhi-rossi"
+      src="https://i.imgur.com/ABjkH14.mp4"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+      referrerpolicy="no-referrer"></video>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var backCanvas = document.getElementById("fireCanvasBack");
+  var frontCanvas = document.getElementById("fireCanvasFront");
+  var bCtx = backCanvas.getContext("2d");
+  var fCtx = frontCanvas.getContext("2d");
+  var W = backCanvas.width;
+  var H = backCanvas.height;
+
+  // Quantità particelle (puoi alzarle o abbassarle qui)
+  var BACK_EMBERS = 95;
+  var BACK_SPARKS = 30;
+  var FRONT_PARTICLES = 28;
+
+  // Crea sprite luminosi riutilizzabili per animazione fluida
+  function makeSprite(stops) {
+    var c = document.createElement("canvas");
+    var size = 64;
+    var r = size / 2;
+    c.width = size;
+    c.height = size;
+    var g = c.getContext("2d");
+    var grad = g.createRadialGradient(r, r, 0, r, r, r);
+    for (var i = 0; i < stops.length; i++) {
+      grad.addColorStop(stops[i][0], stops[i][1]);
+    }
+    g.fillStyle = grad;
+    g.fillRect(0, 0, size, size);
+    return c;
+  }
+
+  var sprites = [
+    // Rosso fuoco profondo
+    makeSprite([
+      [0, "rgba(255, 220, 120, 1)"],
+      [0.2, "rgba(255, 90, 0, 0.95)"],
+      [0.5, "rgba(210, 20, 0, 0.55)"],
+      [1, "rgba(120, 0, 0, 0)"]
+    ]),
+    // Arancio vivo incandescente
+    makeSprite([
+      [0, "rgba(255, 250, 190, 1)"],
+      [0.22, "rgba(255, 165, 20, 0.95)"],
+      [0.52, "rgba(255, 65, 0, 0.5)"],
+      [1, "rgba(200, 10, 0, 0)"]
+    ]),
+    // Giallo-bianco scintilla calda
+    makeSprite([
+      [0, "rgba(255, 255, 235, 1)"],
+      [0.25, "rgba(255, 225, 85, 0.95)"],
+      [0.55, "rgba(255, 105, 0, 0.45)"],
+      [1, "rgba(255, 30, 0, 0)"]
+    ])
+  ];
+
+  function rand(min, max) {
+    return min + Math.random() * (max - min);
+  }
+
+  // Distribuzione più ricca verso il centro ma naturale su tutta l'area
+  function spawnX() {
+    var centerSpread = (Math.random() + Math.random()) / 2;
+    return 40 + centerSpread * (W - 80);
+  }
+
+  function createParticle(kind, prewarm) {
+    var isSpark = kind === "spark";
+    var isFront = kind === "front";
+    var p = {
+      kind: kind,
+      x: spawnX(),
+      y: prewarm ? rand(20, H + 10) : H + rand(6, 40),
+      vy: isSpark ? -rand(165, 290) : (isFront ? -rand(75, 165) : -rand(52, 135)),
+      vx: rand(-18, 18),
+      size: isSpark ? rand(1.8, 3.2) : (isFront ? rand(6, 15) : rand(8, 28)),
+      life: 0,
+      maxLife: isSpark ? rand(1.6, 2.8) : rand(2.8, 5.4),
+      swayAmp: isSpark ? rand(18, 45) : rand(14, 38),
+      swayFreq: rand(1.5, 3.6),
+      phase: rand(0, Math.PI * 2),
+      flickerSpeed: rand(6, 14),
+      spriteIdx: Math.floor(Math.random() * sprites.length),
+      baseAlpha: isSpark ? rand(0.85, 1) : (isFront ? rand(0.65, 0.95) : rand(0.55, 0.92)),
+      trail: isSpark ? rand(0.05, 0.095) : 0
+    };
+    if (prewarm) {
+      p.life = rand(0, p.maxLife * 0.85);
+    }
+    return p;
+  }
+
+  var backList = [];
+  var frontList = [];
+  var i;
+
+  for (i = 0; i < BACK_EMBERS; i++) backList.push(createParticle("ember", true));
+  for (i = 0; i < BACK_SPARKS; i++) backList.push(createParticle("spark", true));
+  for (i = 0; i < FRONT_PARTICLES; i++) frontList.push(createParticle("front", true));
+
+  function updateAndDraw(ctx, list, dt, timeSec) {
+    ctx.clearRect(0, 0, W, H);
+
+    for (var idx = 0; idx < list.length; idx++) {
+      var p = list[idx];
+      p.life += dt;
+
+      var waveX = Math.sin(timeSec * p.swayFreq + p.phase) * p.swayAmp;
+      p.x += (p.vx + waveX) * dt;
+      p.y += p.vy * dt;
+
+      // Rinasce dal basso quando esce in alto o termina il ciclo
+      if (p.y < -30 || p.life >= p.maxLife) {
+        list[idx] = createParticle(p.kind, false);
+        continue;
+      }
+
+      // Dissolvenza dolce in ingresso (basso), uscita (alto) e lati
+      var lifeRatio = p.life / p.maxLife;
+      var fadeIn = Math.min(1, lifeRatio / 0.12);
+      var fadeOutTop = Math.min(1, Math.max(0, p.y / 115));
+      var fadeOutLife = Math.min(1, (1 - lifeRatio) / 0.25);
+      var edgeX = Math.min(p.x, W - p.x);
+      var fadeSide = Math.min(1, Math.max(0, edgeX / 48));
+      var flicker = 0.72 + 0.28 * Math.sin(timeSec * p.flickerSpeed + p.phase);
+
+      var alpha = p.baseAlpha * fadeIn * fadeOutTop * fadeOutLife * fadeSide * flicker;
+      if (alpha <= 0.02) continue;
+
+      if (p.kind === "spark") {
+        var curVx = p.vx + waveX;
+        var tailX = p.x - curVx * p.trail;
+        var tailY = p.y - p.vy * p.trail;
+
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.lineCap = "round";
+
+        // Scia arancio
+        ctx.strokeStyle = "rgba(255, 95, 0, " + (alpha * 0.75).toFixed(3) + ")";
+        ctx.lineWidth = p.size * 1.9;
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+
+        // Nucleo giallo-bianco
+        ctx.strokeStyle = "rgba(255, 240, 150, " + alpha.toFixed(3) + ")";
+        ctx.lineWidth = p.size * 0.85;
+        ctx.beginPath();
+        ctx.moveTo(tailX + (p.x - tailX) * 0.35, tailY + (p.y - tailY) * 0.35);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        var shrink = 1 - lifeRatio * 0.42;
+        var drawSize = p.size * shrink;
+        ctx.save();
+        ctx.globalCompositeOperation = p.spriteIdx === 2 ? "lighter" : "source-over";
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(sprites[p.spriteIdx], p.x - drawSize / 2, p.y - drawSize / 2, drawSize, drawSize);
+        ctx.restore();
+      }
+    }
+  }
+
+  var lastTime = performance.now();
+  function tick(now) {
+    var dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+    var t = now / 1000;
+
+    updateAndDraw(bCtx, backList, dt, t);
+    updateAndDraw(fCtx, frontList, dt, t);
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
