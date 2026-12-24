@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -65,6 +64,13 @@ html, body {
     font-size: 11px;
     color: rgba(235, 240, 255, 0.8);
     line-height: 1.45;
+}
+
+.lock-host {
+    margin-top: 10px;
+    font-size: 10px;
+    color: var(--amber);
+    word-break: break-all;
 }
 
 /* Contenitore principale navicella spaziale */
@@ -1425,23 +1431,36 @@ html, body {
 (() => {
   'use strict';
 
-  /* === Controllo dominio intelligente === */
-  const ALLOWED_HOST = 'peppeagosto.github.io';
+  /* === Controllo domini autorizzati (GitHub + xat) === */
+  const ALLOWED_HOST_PATTERNS = [
+    /^peppeagosto\.github\.io$/i,
+    /^([a-z0-9-]+\.)?xat\.com$/i,
+    /^([a-z0-9-]+\.)?xat\.me$/i,
+    /^([a-z0-9-]+\.)?xatradio\.com$/i
+  ];
   const currentHost = (window.location.hostname || '').toLowerCase();
   const isLocalPreview =
     window.location.protocol === 'file:' ||
     currentHost === '' ||
     currentHost === 'localhost' ||
     currentHost === '127.0.0.1';
-  const isAuthorized = currentHost === ALLOWED_HOST;
+  const isAuthorized = ALLOWED_HOST_PATTERNS.some((rx) => rx.test(currentHost));
 
-  /* Su un sito copiato da altri mostra blocco netto e ferma tutto */
   if (!isAuthorized && !isLocalPreview) {
-    document.body.innerHTML =
-      '<div class="lock-screen">' +
-      '<h2>ACCESSO NEGATO</h2>' +
-      '<p>Questo widget 3D è protetto e autorizzato solo per <b>ITALIA_GHOST</b>.<br>Il server blocca automaticamente ogni copia esterna.</p>' +
-      '</div>';
+    document.body.innerHTML = '';
+    const box = document.createElement('div');
+    box.className = 'lock-screen';
+    const h2 = document.createElement('h2');
+    h2.textContent = 'ACCESSO NEGATO';
+    const p = document.createElement('p');
+    p.textContent = 'Questo widget 3D è protetto e autorizzato solo per ITALIA_GHOST.';
+    const info = document.createElement('div');
+    info.className = 'lock-host';
+    info.textContent = 'DOMINIO RILEVATO: ' + currentHost;
+    box.appendChild(h2);
+    box.appendChild(p);
+    box.appendChild(info);
+    document.body.appendChild(box);
     return;
   }
 
@@ -2240,9 +2259,9 @@ html, body {
     setSyncState('PC TEST', true);
     domeStatus.textContent = 'ANTEPRIMA PC';
     cityNameEl.textContent = 'CARICA SU GITHUB';
-    citySubEl.textContent = 'LIVE SOLO SU PEPPEAGOSTO';
-    logListEl.innerHTML = '<div class="empty-msg">Anteprima locale sul PC.<br>Carica il file su <b>peppeagosto.github.io</b> per collegarti al server LIVE.</div>';
-    statsListEl.innerHTML = '<div class="empty-msg">Disponibile online su peppeagosto.github.io</div>';
+    citySubEl.textContent = 'LIVE SU GITHUB E XAT';
+    logListEl.innerHTML = '<div class="empty-msg">Anteprima locale sul PC.<br>Carica il file su <b>peppeagosto.github.io</b> o su <b>xat.com</b> per collegarti al server LIVE.</div>';
+    statsListEl.innerHTML = '<div class="empty-msg">Disponibile online su peppeagosto.github.io e xat.com</div>';
   }
 
   function ingestServerPayload(data, keepSelection = true) {
