@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -97,8 +98,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 4;
+      z-index: 20;
       gap: 10px;
+      pointer-events: auto;
     }
 
     .room-badge {
@@ -147,8 +149,9 @@
 
     .content {
       position: relative;
-      z-index: 3;
+      z-index: 15;
       width: 100%;
+      pointer-events: auto;
     }
 
     .date-text {
@@ -258,22 +261,6 @@
       letter-spacing: 1.2px;
       text-shadow: 0 0 8px rgba(255, 215, 0, 0.45);
     }
-
-    .lock-screen {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 200px;
-      width: 100%;
-      color: #ff4da6;
-      font-weight: 800;
-      font-size: 18px;
-      text-align: center;
-      background: #0b0618;
-      border: 2px solid #ff0055;
-      border-radius: 16px;
-      padding: 24px;
-    }
   </style>
 </head>
 <body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;">
@@ -323,22 +310,7 @@
     (function () {
       'use strict';
 
-      // --- 1. PROTEZIONE DOMINI & WHITELIST ---
-      const allowedHosts = ['peppeagosto.github.io', 'xat.com', 'xatradio.com', 'localhost', '127.0.0.1'];
-      const host = (window.location.hostname || '').toLowerCase();
-      const isLocal = window.location.protocol === 'file:' || host === '';
-      const hostAllowed = isLocal || allowedHosts.some(function (d) { return host.includes(d); });
-
-      function lockWidget(msg) {
-        document.body.innerHTML = '<div class="lock-screen">' + msg + '</div>';
-      }
-
-      if (!hostAllowed) {
-        lockWidget('⛔ Widget protetto • Esclusiva ITALIA_GHOST');
-        return;
-      }
-
-      // --- 2. BLOCCO TASTI DEVTOOLS / COPIA / SALVA ---
+      // --- 1. BLOCCO TASTI DEVTOOLS / COPIA / SALVA ---
       document.addEventListener('contextmenu', function (e) { e.preventDefault(); }, false);
       document.addEventListener('selectstart', function (e) { e.preventDefault(); }, false);
       document.addEventListener('dragstart', function (e) { e.preventDefault(); }, false);
@@ -354,7 +326,7 @@
         }
       }, false);
 
-      // --- 3. LOGICA WIDGET CAPODANNO 2027 ---
+      // --- 2. LOGICA WIDGET CAPODANNO 2027 ---
       const targetStart = new Date(2027, 0, 1, 0, 0, 0).getTime();
       const partyEnd = targetStart + 30 * 60 * 1000;
 
