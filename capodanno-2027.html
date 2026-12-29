@@ -1,0 +1,19 @@
+// --- 1. PROTEZIONE DOMINI & WHITELIST ROOM ---
+const allowedHosts = ['xat.com', 'xatradio.com', 'github.io', 'localhost', '127.0.0.1'];
+const host = (window.location.hostname || '').toLowerCase();
+const ref = (document.referrer || '').toLowerCase();
+const isLocal = window.location.protocol === 'file:' || host === '';
+const hostAllowed = isLocal || allowedHosts.some(function (d) { return host.includes(d); });
+
+// Su xat spesso l'iframe ha un referrer vuoto o diverso (es. xat.com/web_gear/...)
+const refAllowed = !ref || allowedHosts.some(function (d) { return ref.includes(d); }) || ref.includes('220536060');
+
+function lockWidget(msg) {
+  document.body.innerHTML = '<div class="lock-screen">' + msg + '</div>';
+}
+
+// Blocca solo se NON è locale e il dominio non è nella whitelist
+if (!hostAllowed) {
+  lockWidget('⛔ Widget protetto • Esclusiva ITALIA_GHOST');
+  return;
+}
