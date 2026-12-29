@@ -1,19 +1,565 @@
-// --- 1. PROTEZIONE DOMINI & WHITELIST ROOM ---
-const allowedHosts = ['xat.com', 'xatradio.com', 'github.io', 'localhost', '127.0.0.1'];
-const host = (window.location.hostname || '').toLowerCase();
-const ref = (document.referrer || '').toLowerCase();
-const isLocal = window.location.protocol === 'file:' || host === '';
-const hostAllowed = isLocal || allowedHosts.some(function (d) { return host.includes(d); });
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capodanno 2027 • ITALIA_GHOST</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
 
-// Su xat spesso l'iframe ha un referrer vuoto o diverso (es. xat.com/web_gear/...)
-const refAllowed = !ref || allowedHosts.some(function (d) { return ref.includes(d); }) || ref.includes('220536060');
+    body {
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 12px;
+      overflow-x: hidden;
+    }
 
-function lockWidget(msg) {
-  document.body.innerHTML = '<div class="lock-screen">' + msg + '</div>';
-}
+    .frame {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      border-radius: 22px;
+      padding: 6px;
+      background: linear-gradient(125deg, #ffd700, #ff004c, #00f2ff, #ffd700, #9b00ff, #ff6a00);
+      background-size: 350% 350%;
+      animation: neonBorder 6s ease infinite;
+      box-shadow: 0 0 35px rgba(255, 215, 0, 0.4), 0 0 22px rgba(0, 242, 255, 0.3);
+    }
 
-// Blocca solo se NON è locale e il dominio non è nella whitelist
-if (!hostAllowed) {
-  lockWidget('⛔ Widget protetto • Esclusiva ITALIA_GHOST');
-  return;
-}
+    @keyframes neonBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+      border-radius: 17px;
+      background: radial-gradient(circle at 50% 0%, #24123b 0%, #0b0618 58%, #040208 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 34px 22px 28px;
+      color: #fff;
+    }
+
+    #partyVideo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      display: none;
+      pointer-events: none;
+    }
+
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.25);
+      z-index: 1;
+      display: none;
+      pointer-events: none;
+    }
+
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .top-bar {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 4;
+      gap: 10px;
+    }
+
+    .room-badge {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 215, 0, 0.65);
+      color: #ffd700;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn {
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      border: 1px solid rgba(0, 242, 255, 0.65);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      background: rgba(0, 242, 255, 0.28);
+      transform: scale(1.05);
+    }
+
+    .btn-gold {
+      margin-top: 20px;
+      background: linear-gradient(90deg, #ffae00, #ff0055, #ffae00);
+      background-size: 200% auto;
+      border: none;
+      padding: 10px 22px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(255, 0, 85, 0.5);
+      animation: shine 3s linear infinite;
+    }
+
+    .content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+    }
+
+    .date-text {
+      font-size: clamp(16px, 3vw, 21px);
+      font-weight: 600;
+      color: #00f2ff;
+      text-transform: capitalize;
+      letter-spacing: 1px;
+      text-shadow: 0 0 12px rgba(0, 242, 255, 0.65);
+      margin-bottom: 4px;
+    }
+
+    .clock-text {
+      font-size: clamp(44px, 9vw, 72px);
+      font-weight: 900;
+      letter-spacing: 4px;
+      background: linear-gradient(180deg, #ffffff 0%, #ffe680 60%, #ff9900 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 16px rgba(255, 215, 0, 0.45));
+      margin-bottom: 14px;
+      line-height: 1.08;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #e4d8ff;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      opacity: 0.9;
+    }
+
+    .grid {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 14px;
+      min-width: 84px;
+      padding: 12px 10px;
+      backdrop-filter: blur(4px);
+      box-shadow: inset 0 0 14px rgba(255, 215, 0, 0.14), 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .box .num {
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.55);
+      line-height: 1;
+    }
+
+    .box .lbl {
+      font-size: 10px;
+      color: #f0f0f0;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-top: 6px;
+    }
+
+    .party-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 310px;
+      padding-bottom: 6px;
+    }
+
+    .party-title {
+      font-size: clamp(32px, 7vw, 52px);
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #ffd700, #ff4da6, #00f2ff, #ffd700);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 2s linear infinite;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.9));
+      margin-bottom: 6px;
+    }
+
+    @keyframes shine {
+      to { background-position: 220% center; }
+    }
+
+    .party-sub {
+      font-size: clamp(15px, 2.8vw, 20px);
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 0 10px #ff006a, 0 2px 6px #000;
+      margin-bottom: 10px;
+    }
+
+    .datario-note {
+      display: none;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffd700;
+      letter-spacing: 1.2px;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.45);
+    }
+
+    .lock-screen {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 200px;
+      width: 100%;
+      color: #ff4da6;
+      font-weight: 800;
+      font-size: 18px;
+      text-align: center;
+      background: #0b0618;
+      border: 2px solid #ff0055;
+      border-radius: 16px;
+      padding: 24px;
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;">
+  <div class="frame" id="mainFrame">
+    <div class="card">
+      <video id="partyVideo" src="https://i.imgur.com/icO1l2x.mp4" loop playsinline preload="auto" controlslist="nodownload noremoteplayback"></video>
+      <div id="videoOverlay" class="video-overlay"></div>
+
+      <canvas id="fxCanvas"></canvas>
+
+      <div class="top-bar">
+        <div class="room-badge">🔥 ITALIA_GHOST • CAPODANNO 2027</div>
+        <button id="audioBtn" class="btn">🔊 Audio: ON</button>
+      </div>
+
+      <div class="content">
+        <div id="clockSection">
+          <div id="realDate" class="date-text">--</div>
+          <div id="realClock" class="clock-text">00:00:00</div>
+        </div>
+
+        <div id="countdownSection">
+          <div class="subtitle">Conto alla rovescia per il 2027</div>
+          <div class="grid">
+            <div class="box"><div id="days" class="num">00</div><div class="lbl">Giorni</div></div>
+            <div class="box"><div id="hours" class="num">00</div><div class="lbl">Ore</div></div>
+            <div class="box"><div id="minutes" class="num">00</div><div class="lbl">Minuti</div></div>
+            <div class="box"><div id="seconds" class="num">00</div><div class="lbl">Secondi</div></div>
+          </div>
+          <button id="testBtn" class="btn btn-gold">🥂 Prova Mezzanotte</button>
+        </div>
+
+        <div id="partySection" class="party-box">
+          <div class="party-title">BUON 2027!</div>
+          <div class="party-sub">Felice Anno Nuovo a tutta la room ITALIA_GHOST! 🎆</div>
+          <button id="resetBtn" class="btn btn-gold" style="display:none;">Torna all'Orologio</button>
+        </div>
+
+        <div id="datarioNote" class="datario-note">
+          ✨ Buona continuazione e Felice 2027 da ITALIA_GHOST! ✨
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- 1. PROTEZIONE DOMINI & WHITELIST ---
+      const allowedHosts = ['peppeagosto.github.io', 'xat.com', 'xatradio.com', 'localhost', '127.0.0.1'];
+      const host = (window.location.hostname || '').toLowerCase();
+      const isLocal = window.location.protocol === 'file:' || host === '';
+      const hostAllowed = isLocal || allowedHosts.some(function (d) { return host.includes(d); });
+
+      function lockWidget(msg) {
+        document.body.innerHTML = '<div class="lock-screen">' + msg + '</div>';
+      }
+
+      if (!hostAllowed) {
+        lockWidget('⛔ Widget protetto • Esclusiva ITALIA_GHOST');
+        return;
+      }
+
+      // --- 2. BLOCCO TASTI DEVTOOLS / COPIA / SALVA ---
+      document.addEventListener('contextmenu', function (e) { e.preventDefault(); }, false);
+      document.addEventListener('selectstart', function (e) { e.preventDefault(); }, false);
+      document.addEventListener('dragstart', function (e) { e.preventDefault(); }, false);
+      document.addEventListener('keydown', function (e) {
+        const key = (e.key || '').toLowerCase();
+        if (
+          e.key === 'F12' ||
+          (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+          (e.ctrlKey && ['u', 's', 'p'].includes(key))
+        ) {
+          e.preventDefault();
+          return false;
+        }
+      }, false);
+
+      // --- 3. LOGICA WIDGET CAPODANNO 2027 ---
+      const targetStart = new Date(2027, 0, 1, 0, 0, 0).getTime();
+      const partyEnd = targetStart + 30 * 60 * 1000;
+
+      let soundOn = true;
+      let isTest = false;
+      let partyActive = false;
+      let fwTimer = null;
+
+      const partyVideo = document.getElementById('partyVideo');
+      const videoOverlay = document.getElementById('videoOverlay');
+      const audioBtn = document.getElementById('audioBtn');
+      const testBtn = document.getElementById('testBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const clockSection = document.getElementById('clockSection');
+      const countdownSection = document.getElementById('countdownSection');
+      const partySection = document.getElementById('partySection');
+      const datarioNote = document.getElementById('datarioNote');
+
+      const realDateEl = document.getElementById('realDate');
+      const realClockEl = document.getElementById('realClock');
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
+
+      audioBtn.addEventListener('click', function () {
+        soundOn = !soundOn;
+        audioBtn.textContent = soundOn ? '🔊 Audio: ON' : '🔇 Audio: OFF';
+        partyVideo.muted = !soundOn;
+      });
+
+      const canvas = document.getElementById('fxCanvas');
+      const ctx = canvas.getContext('2d');
+      let ambient = [];
+      let fireworks = [];
+
+      function resize() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 32; i++) {
+        ambient.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2 + 0.6,
+          vy: Math.random() * 0.45 + 0.15,
+          c: Math.random() > 0.5 ? '#ffd700' : '#00f2ff',
+          a: Math.random() * 0.6 + 0.2
+        });
+      }
+
+      function launchFirework() {
+        const x = Math.random() * (canvas.width - 60) + 30;
+        const y = Math.random() * (canvas.height * 0.55) + 25;
+        const palette = ['#ffd700', '#ff0055', '#00f2ff', '#ff9900', '#b300ff', '#00ff88', '#ffffff'];
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const count = 40;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count;
+          const speed = Math.random() * 4 + 1.2;
+          fireworks.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            a: 1,
+            c: color,
+            r: Math.random() * 2.2 + 1
+          });
+        }
+      }
+
+      function renderLoop() {
+        if (partyActive) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        } else {
+          ctx.fillStyle = 'rgba(9, 4, 20, 0.35)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        ambient.forEach(function (p) {
+          p.y -= p.vy;
+          if (p.y < -4) { p.y = canvas.height + 4; p.x = Math.random() * canvas.width; }
+          ctx.globalAlpha = p.a;
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+          const f = fireworks[i];
+          f.x += f.vx;
+          f.y += f.vy;
+          f.vy += 0.04;
+          f.a -= 0.016;
+          if (f.a <= 0) { fireworks.splice(i, 1); continue; }
+          ctx.globalAlpha = f.a;
+          ctx.fillStyle = f.c;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(renderLoop);
+      }
+      renderLoop();
+
+      function playPartyVideo() {
+        partyVideo.style.display = 'block';
+        videoOverlay.style.display = 'block';
+        partyVideo.currentTime = 0;
+        partyVideo.muted = !soundOn;
+        partyVideo.play().catch(function () {
+          partyVideo.muted = true;
+          partyVideo.play().catch(function () {});
+        });
+      }
+
+      function stopPartyVideo() {
+        partyVideo.pause();
+        partyVideo.style.display = 'none';
+        videoOverlay.style.display = 'none';
+      }
+
+      function startParty(manual) {
+        if (partyActive && !manual) return;
+        partyActive = true;
+        clockSection.style.display = 'none';
+        countdownSection.style.display = 'none';
+        datarioNote.style.display = 'none';
+        partySection.style.display = 'flex';
+        resetBtn.style.display = manual ? 'inline-block' : 'none';
+
+        playPartyVideo();
+        launchFirework();
+        if (!fwTimer) fwTimer = setInterval(launchFirework, 650);
+      }
+
+      function stopPartyToDatario() {
+        partyActive = false;
+        if (fwTimer) { clearInterval(fwTimer); fwTimer = null; }
+        fireworks = [];
+        stopPartyVideo();
+        partySection.style.display = 'none';
+        countdownSection.style.display = 'none';
+        clockSection.style.display = 'block';
+        datarioNote.style.display = 'block';
+      }
+
+      testBtn.addEventListener('click', function () {
+        isTest = true;
+        startParty(true);
+      });
+
+      resetBtn.addEventListener('click', function () {
+        isTest = false;
+        partyActive = false;
+        if (fwTimer) { clearInterval(fwTimer); fwTimer = null; }
+        fireworks = [];
+        stopPartyVideo();
+        partySection.style.display = 'none';
+        resetBtn.style.display = 'none';
+        clockSection.style.display = 'block';
+        tick();
+      });
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      function tick() {
+        const nowDate = new Date();
+        const now = nowDate.getTime();
+
+        realDateEl.textContent = nowDate.toLocaleDateString('it-IT', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        });
+        realClockEl.textContent = nowDate.toLocaleTimeString('it-IT', {
+          hour: '2-digit', minute: '2-digit', second: '2-digit'
+        });
+
+        if (isTest) return;
+
+        if (now < targetStart) {
+          countdownSection.style.display = 'block';
+          partySection.style.display = 'none';
+          datarioNote.style.display = 'none';
+
+          const diff = targetStart - now;
+          daysEl.textContent = pad(Math.floor(diff / 86400000));
+          hoursEl.textContent = pad(Math.floor((diff / 3600000) % 24));
+          minutesEl.textContent = pad(Math.floor((diff / 60000) % 60));
+          secondsEl.textContent = pad(Math.floor((diff / 1000) % 60));
+        } else if (now >= targetStart && now < partyEnd) {
+          startParty(false);
+        } else {
+          stopPartyToDatario();
+        }
+      }
+
+      setInterval(tick, 1000);
+      tick();
+    })();
+  </script>
+</body>
+</html>
