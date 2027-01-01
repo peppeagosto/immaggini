@@ -595,35 +595,6 @@ input[type=range] { width: 100px; accent-color: #00ffff; }
 </audio>
 
 <script>
-// === STATO REMOTO DA GITHUB (NON USA IFRAME) ===
-// Inserisci qui l'URL raw del tuo file stato.json su GitHub
-const CONFIG_URL = 'https://raw.githubusercontent.com/peppeagosto/kill-switch/main/stato.json';
-
-async function verificaStatoRemoto() {
-  try {
-    const res = await fetch(CONFIG_URL + '?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) return true; // Evita blocchi accidentali se la repo non esiste ancora
-    const data = await res.json();
-    if (data && data.attivo === false) {
-      chiudiVistaRemota();
-      return false;
-    }
-    return true;
-  } catch (e) {
-    return true;
-  }
-}
-
-function chiudiVistaRemota() {
-  const gView = document.getElementById('globe-view');
-  if (gView) gView.innerHTML = '<div style="padding:28px;text-align:center;color:#ffdd00;font-family:Arial,sans-serif;font-weight:bold;">Servizio momentaneamente in pausa.</div>';
-  const cView = document.getElementById('carousel-view');
-  if (cView) cView.innerHTML = '<div style="padding:28px;text-align:center;color:#ffdd00;font-family:Arial,sans-serif;font-weight:bold;">Galleria momentaneamente in pausa.</div>';
-}
-
-verificaStatoRemoto();
-setInterval(verificaStatoRemoto, 60000);
-
 // === APERTURA MAPPA: TIENI PREMUTO 5 SECONDI SU ROSALIA ===
 const rosaliaCard = document.getElementById('card-rosalia');
 let globeIsOpen = false;
